@@ -23,24 +23,27 @@
             </div>
         </a>
 
-        <nav aria-label="Navigation principale" class="header__menu">
-            <input type="checkbox" id="toggle" aria-label="Ouvrir le menu">
-            <label class="header__burger" for="toggle" aria-hidden="true">
-                <span></span><span></span><span></span>
-            </label>
-            <div class="header__pages">
-                <a href="#">Nos réalisations</a>
-                <a href="#">Nos services</a>
-                <a href="#">Nos engagements</a>
-                <a href="#" class="header__contact-menu">Contacter l'équipe</a>
-            </div>
-        </nav>
+        <div class="header__element-droite">
+            <nav aria-label="Navigation principale" class="header__menu">
+                <input type="checkbox" id="toggle" aria-label="Ouvrir le menu">
+                <label class="header__burger" for="toggle" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </label>
+                <div class="header__pages">
+                    <a href="#">Nos réalisations</a>
+                    <a href="#">Nos services</a>
+                    <a href="#">Nos engagements</a>
+                    <a href="#" class="header__contact-menu">Contacter l'équipe</a>
+                </div>
+            </nav>
 
-        <button class="header__mode-nuit" id="modeNuit" type="button" aria-label="Activer le mode nuit" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            </svg>
-        </button>
+        
+            <button class="header__mode-nuit" id="modeNuit" type="button" aria-label="Activer le mode nuit" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+            </button>
 
-        <a href="#" class="header__contact">Ecrire a l'équipe</a>
+            <a href="#" class="header__contact">Ecrire a l'équipe</a>
+        </div>
     </header>
