@@ -23,7 +23,7 @@ require __DIR__ . '/../templates/header.php';
 
         <article class="main__article">
             <h2 class="main__subtitle">
-                Lorem Ipsum
+                Qui sommes-nous ?
             </h2>
             <p class="main__paragraph">
                 
