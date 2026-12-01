@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+body {
+  @include font($font-sora, 400);
+}
+
+h1, h2, h3 {
+  @include font($font-montserrat, 800);
+}

@@ -1,0 +1,250 @@
+@use "sass:map";
+@use '../abstracts' as *;
+
+// -----------------------------------------------------------------------------
+// 1. Alias locaux (mappés sur variables projet)
+// -----------------------------------------------------------------------------
+
+$legal-bg: $bg-day;
+$legal-surface: $grey-4;
+$legal-text: $color-dark;
+$legal-text-muted: $grey-minus-22;
+$legal-border: $dusty-pink;
+$legal-link: $dark-electric-blue;
+$legal-link-hover: $navy-blue;
+$legal-focus: $intense-purple;
+$legal-todo-bg: $golden-yellow;
+$legal-todo-text: $color-dark;
+
+$legal-font-body: $font-montserrat;
+$legal-font-heading: $font-sora;
+
+// Espacements (échelle de 4px) et mise en page propres à ce module
+$legal-space-1: 0.25rem;
+$legal-space-2: 0.5rem;
+$legal-space-3: 0.75rem;
+$legal-space-4: 1rem;
+$legal-space-6: 1.5rem;
+$legal-space-8: 2rem;
+$legal-space-12: 3rem;
+
+$legal-container-width: 48rem;
+$legal-radius: 0.5rem;
+
+// -----------------------------------------------------------------------------
+// 2. Bloc .legal
+// -----------------------------------------------------------------------------
+
+.legal {
+  padding-block: $legal-space-8 $legal-space-12;
+  padding-inline: $legal-space-4;
+  background: $legal-bg;
+  color: $legal-text;
+  font-family: $legal-font-body;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+
+  // --- Élément : conteneur ---------------------------------------------------
+  &__container {
+    max-width: $legal-container-width;
+    margin-inline: auto;
+  }
+
+  // --- Éléments : titres -----------------------------------------------------
+  &__title {
+    margin: 0 0 $legal-space-2;
+    color: $legal-text;
+    font-family: $legal-font-heading;
+    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  &__updated {
+    margin: 0 0 $legal-space-8;
+    color: $legal-text-muted;
+    font-size: 0.875rem;
+  }
+
+  &__heading {
+    margin: 0 0 $legal-space-3;
+    color: $legal-text;
+    font-family: $legal-font-heading;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  &__subheading {
+    margin: $legal-space-6 0 $legal-space-2;
+    color: $legal-text;
+    font-family: $legal-font-heading;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  // --- Élément : section -----------------------------------------------------
+  &__section {
+    margin-top: $legal-space-8;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    // Modificateur : bloc de contact, mis en avant sur fond clair
+    &--contact {
+      padding: $legal-space-4 $legal-space-6;
+      background: $legal-surface;
+      border: 1px solid $legal-border;
+      border-radius: $legal-radius;
+    }
+  }
+
+  // --- Éléments : texte ------------------------------------------------------
+  &__text {
+    margin: 0 0 $legal-space-3;
+
+    &--lead {
+      margin-bottom: $legal-space-6;
+      font-size: 1.0625rem;
+    }
+  }
+
+  &__list {
+    margin: 0 0 $legal-space-3;
+    padding-left: $legal-space-6;
+  }
+
+  &__item {
+    margin-bottom: $legal-space-1;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  // --- Éléments : liste de définitions (libellé / valeur) -------------------
+  &__definitions {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: $legal-space-1 $legal-space-4;
+    margin: 0 0 $legal-space-3;
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+
+  &__term {
+    color: $legal-text;
+    font-weight: 600;
+  }
+
+  &__description {
+    margin: 0;
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      margin-bottom: $legal-space-2;
+    }
+  }
+
+  // --- Élément : lien --------------------------------------------------------
+  &__link {
+    color: $legal-link;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: $legal-link-hover;
+      text-decoration-thickness: 2px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $legal-focus;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  // --- Éléments : tableau (cookies) -----------------------------------------
+  &__table-wrapper {
+    margin: 0 0 $legal-space-4;
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  &__cell {
+    padding: $legal-space-2 $legal-space-3;
+    background: $legal-surface;
+    border: 1px solid $legal-border;
+    text-align: left;
+    vertical-align: top;
+
+    &--head {
+      background: $legal-border;
+      color: $legal-text;
+      font-weight: 600;
+    }
+  }
+
+  // --- Élément : champ à compléter (à supprimer avant mise en ligne) --------
+  &__todo {
+    padding-inline: $legal-space-1;
+    background: $legal-todo-bg;
+    color: $legal-todo-text;
+    border-radius: 2px;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 3. Impression
+// -----------------------------------------------------------------------------
+
+@media print {
+  .legal {
+    padding: 0;
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+
+    &__container {
+      max-width: none;
+    }
+
+    &__section {
+      break-inside: avoid-page;
+
+      &--contact {
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+    }
+
+    &__cell {
+      background: none;
+    }
+
+    &__link {
+      color: inherit;
+      text-decoration: none;
+
+      &[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+      }
+    }
+
+    &__todo {
+      background: none;
+      color: inherit;
+    }
+  }
+}
