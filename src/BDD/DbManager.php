@@ -403,6 +403,7 @@ final class DbManager
                     nom: (string)$option['nom'],
                     nbJourHomme: (float)$option['nbJourHomme'],
                     type: $enumTypeOption,
+                    nbAttribut: $option['compteur'],
                     idOption: (int)$option['idOption'],
                 );
             }
@@ -458,6 +459,7 @@ final class DbManager
                     nom: (string)$optionData['nom'],
                     nbJourHomme: (float)$optionData['nbJourHomme'],
                     type: $enumTypeOption,
+                    nbAttribut: $optionData['compteur'],
                     idOption: (int)$optionData['idOption'],
                 );
             }
