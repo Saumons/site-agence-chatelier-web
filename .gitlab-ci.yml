@@ -176,6 +176,11 @@ deploy:prod:
       fi
 
     - cp "$SSH_PRIVATE_KEY" ~/.ssh/id_deploy
+
+    # Suppression éventuelle des retours chariot Windows
+    - tr -d '\r' < ~/.ssh/id_deploy > ~/.ssh/id_deploy.fixed
+    - mv ~/.ssh/id_deploy.fixed ~/.ssh/id_deploy
+
     - chmod 600 ~/.ssh/id_deploy
 
     - echo "===== DEBUG CLE SSH ====="
@@ -183,7 +188,7 @@ deploy:prod:
     - head -n 1 ~/.ssh/id_deploy || true
     - tail -n 1 ~/.ssh/id_deploy || true
     - wc -l ~/.ssh/id_deploy
-    - cat -A ~/.ssh/id_deploy
+    - od -c ~/.ssh/id_deploy | head
     - ssh-keygen -l -f ~/.ssh/id_deploy || true
     - ssh-keygen -y -f ~/.ssh/id_deploy || true
     - echo "===== FIN DEBUG ====="
