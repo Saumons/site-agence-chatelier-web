@@ -120,7 +120,7 @@ body {
     height: 44px;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 50%;
+    border-radius: $round;
     background: transparent;
     color: var(--fg);
     cursor: pointer;
@@ -196,7 +196,6 @@ nav {
     display: block;
     width: 44px;
     height: 44px;
-    border-radius: 12px;
     color: var(--fg);
     cursor: pointer;
     transition: background-color 0.2s;
@@ -214,7 +213,7 @@ nav {
         left: 11px;
         right: 11px;
         height: 2px;
-        border-radius: 2px;
+        border-radius: $small;
         background: currentColor;
         transition: top 0.3s ease, transform 0.3s ease, opacity 0.2s ease;
 
@@ -287,7 +286,7 @@ nav {
 
     a {
         padding: 1rem 0.9rem;
-        border-radius: 12px;
+        border-radius: $small;
         font-family: var(--font-nav);
         font-size: 1.05rem;
         color: var(--fg);
@@ -356,7 +355,7 @@ nav {
     @media (width >= #{map.get($breakpoints, xmd)}) {
         gap: 1rem;
         padding: 0;
-        border-radius: 999px;
+        border-radius: $round;
         font-size: 0.95rem;
     }
 }
@@ -380,7 +379,7 @@ nav {
         justify-content: center;
         padding: 15px;
         border: 1px solid var(--line);
-        border-radius: 999px;
+        border-radius: $round;
         background: #000000;
         color: #ffffff;
         font-family: var(--font-nav);
