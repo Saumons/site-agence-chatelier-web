@@ -17,24 +17,26 @@ class OptionEntity
     private const NOM_LENGTH = 50;
     private const NBJOUR_LENGTH = 15;
     private const NBJOUR_DECI = 2;
-    private int|null $idOption;     // généré automatiquement en base / int
-    private string $nom;            // varchar(50)
-    private float $nbJourHomme;     // decimal(15,2)
-    private int|null $nbAttribut;   // représente le nombre de pages/attribut sur lequel l'option porte / int
-    private OptionTypeEnum $type;   // enum('webApp','commerce','vitrine','transversal')
+    private int|null $idOption;             // généré automatiquement en base / int
+    private string $nom;                    // varchar(50)
+    private float $nbJourHomme;              // decimal(15,2)
+    private int|null $nbAttribut;            // quantité choisie pour un devis précis (= devis_option.compteur) / int
+    private int|null $compteurParDefaut;     // quantité par défaut du catalogue (= option.compteurParDefaut) / int
+    private OptionTypeEnum $type;            // enum('webApp','commerce','vitrine','transversal')
     #endregion
 
     #region Constructor
 
     /**
      * Instancie un objet de type Option avec un identifiant (optionnelle),
-     *  un nom, un nombre de jours homme et un nombre d'attributs (représente
-     *  le nombre de pages/attribut sur lequel l'option porte)
+     *  un nom, un nombre de jours homme, une quantité par devis et une
+     *  quantité par défaut de catalogue.
      * @param int|null $idOption identifiant de l'option (null si laissé vide)
      * @param string $nom nom de l'option
-     * @param int|null $nbAttribut nombre d'attributs
+     * @param int|null $nbAttribut quantité choisie pour un devis précis (nullable, ne concerne pas le catalogue)
      * @param float $nbJourHomme nombre de jours homme facturé pour l'option
      * @param OptionTypeEnum $type type sur lequel l'option se porte
+     * @param int|null $compteurParDefaut quantité par défaut proposée par le catalogue (nullable ; null = option non quantifiable)
      * @throws InvalidArgumentException si le nombre de jour homme n'est pas un décimal (15,2)
      *  positif, que le nom est vide ou supperieur à 50 caractères
      */
@@ -42,7 +44,8 @@ class OptionEntity
                                 float          $nbJourHomme,
                                 OptionTypeEnum $type,
                                 ?int           $nbAttribut = null,
-                                ?int           $idOption = null)
+                                ?int           $idOption = null,
+                                ?int           $compteurParDefaut = null)
     {
         // test des différentes valeurs
         self::assertNbJourHommeIsValid($nbJourHomme);
@@ -52,6 +55,7 @@ class OptionEntity
         $this->nom = $nom;
         $this->nbJourHomme = $nbJourHomme;
         $this->nbAttribut = $nbAttribut;
+        $this->compteurParDefaut = $compteurParDefaut;
         $this->type = $type;
     }
 
@@ -130,6 +134,27 @@ class OptionEntity
     public function setNbAttribut(?int $nbAttribut): void
     {
         $this->nbAttribut = $nbAttribut;
+    }
+
+    /**
+     * Récupère la quantité par défaut proposée par le catalogue pour
+     * cette option (notion indépendante de tout devis).
+     * @return int|null null si l'option n'est pas quantifiable, sinon
+     *  la valeur à pré-remplir dans le champ quantité.
+     */
+    public function getCompteurParDefaut(): ?int
+    {
+        return $this->compteurParDefaut;
+    }
+
+    /**
+     * Définit la quantité par défaut proposée par le catalogue pour
+     * cette option.
+     * @param int|null $compteurParDefaut null = option non quantifiable.
+     */
+    public function setCompteurParDefaut(?int $compteurParDefaut): void
+    {
+        $this->compteurParDefaut = $compteurParDefaut;
     }
 
     /**

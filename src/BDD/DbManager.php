@@ -377,6 +377,7 @@ final class DbManager
     /**
      * Récupère tous les enregistrements de la
      * table OPTION
+     *
      * @return OptionEntity[] liste des options (OptionEntity)
      */
     public function findAllOption(): array
@@ -403,8 +404,10 @@ final class DbManager
                     nom: (string)$option['nom'],
                     nbJourHomme: (float)$option['nbJourHomme'],
                     type: $enumTypeOption,
-                    nbAttribut: $option['compteur'],
                     idOption: (int)$option['idOption'],
+                    compteurParDefaut: $option['compteurParDefaut'] !== null
+                        ? (int)$option['compteurParDefaut']
+                        : null,
                 );
             }
             return $options;
@@ -430,6 +433,7 @@ final class DbManager
     /**
      * Récupère un enregistrement de la table OPTION
      * à partir de son identifiant
+     *
      * @param int $idOption identifiant de l'option
      * @return OptionEntity|null Option ou null si pas trouvé
      */
@@ -459,8 +463,10 @@ final class DbManager
                     nom: (string)$optionData['nom'],
                     nbJourHomme: (float)$optionData['nbJourHomme'],
                     type: $enumTypeOption,
-                    nbAttribut: $optionData['compteur'],
                     idOption: (int)$optionData['idOption'],
+                    compteurParDefaut: $optionData['compteurParDefaut'] !== null
+                        ? (int)$optionData['compteurParDefaut']
+                        : null,
                 );
             }
         } catch (PDOException $e) {
@@ -752,14 +758,15 @@ final class DbManager
     public function insertOption(OptionEntity $option): void
     {
         try {
-            $sql = "INSERT INTO `OPTION` (nom,type,nbJourHomme)
-                                    VALUES (:nom,:type,:nbJourHomme);";
+            $sql = "INSERT INTO `OPTION` (nom,type,nbJourHomme,compteurParDefaut)
+                                    VALUES (:nom,:type,:nbJourHomme,:compteurParDefaut);";
             $this->connexion
                 ->prepare($sql)
                 ->execute([
                     'nom' => $option->getNom(),
                     'type' => $option->getType()->value,
                     'nbJourHomme' => $option->getNbJourHomme(),
+                    'compteurParDefaut' => $option->getCompteurParDefaut(),   // nullable
                 ]);
 
         } catch (PDOException $e) {
@@ -835,4 +842,3 @@ final class DbManager
 
     #endregion
 }
-
