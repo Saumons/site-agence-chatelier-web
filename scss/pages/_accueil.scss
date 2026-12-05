@@ -19,14 +19,23 @@
 }
 
 .card-member {
-
+  box-sizing: border-box;
   display: flex;
   flex-direction: row;
   align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
 
   .card-member__image {
-    height: 8rem;
-    border-radius: 4rem;
+    flex: 0 0 6rem;
+    width: 6rem;
+    height: 6rem;
+    object-fit: cover;
+    border-radius: 50%;
   }
 
   .card-member__name {
@@ -34,14 +43,12 @@
   }
 
   .card-member__texts {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    min-width: 0;
   }
 }
 
 .card-member--inverted {
   flex-direction: row-reverse;
-  justify-content: space-between;
 }
 
 .card-project {

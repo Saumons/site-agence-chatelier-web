@@ -21,15 +21,17 @@
 
   .main__header {
     padding: 30px 20px 0;
-    .main__title::after {
-      content: "";
-      display: block;
-      width: 3rem;
-      height: 4px;
-      margin: 0.75rem auto 0;
-      border-radius: 3rem;
-      background: $antique-gold;
-    }
+  }
+
+  .main__header .main__title::after,
+  .section__title--underline::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin: 0.75rem auto 0;
+    border-radius: 3rem;
+    background: $antique-gold;
   }
 
   .main__section {
@@ -59,16 +61,6 @@
     font-weight: 700;
     text-align: center;
     line-height: 1.2;
-  }
-
-  .section__title--underline::after {
-    content: "";
-    display: block;
-    width: 3rem;
-    height: 4px;
-    margin: 0.75rem auto 0;
-    border-radius: 3rem;
-    background: $antique-gold;
   }
 
   .main__paragraph {
@@ -143,9 +135,6 @@
 
   .page-background {
     filter: saturate(85%) blur(4px);
-  }
-
-  .page-background {
     position: fixed;
     inset: 0;
     z-index: -1;
