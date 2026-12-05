@@ -86,8 +86,8 @@
     margin: 0 auto;
     padding: 0.75rem 1.25rem;
     border-radius: 0.5rem;
-    background: #000000;
-    color: #ffffff;
+    background: $black;
+    color: $grey-4;
     text-decoration: none;
   }
 }
@@ -148,7 +148,7 @@
     width: min(1200px, calc(100% - 48px));
     margin: 40px auto 60px;
     border-radius: 4rem;
-    background-color: #F2EBEB;
+    background-color: $bg-day;
     overflow: hidden;
 
     .main__header,
