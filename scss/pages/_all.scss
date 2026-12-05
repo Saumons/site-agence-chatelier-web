@@ -1,3 +1,5 @@
+@use '../abstracts' as *;
+
 .page-background {
   display: block;
   position: static;
@@ -15,11 +17,19 @@
     box-sizing: border-box;
     width: 100%;
     margin: 0;
-    background-color: #F2EBEB;
   }
 
   .main__header {
     padding: 30px 20px 0;
+    .main__title::after {
+      content: "";
+      display: block;
+      width: 3rem;
+      height: 4px;
+      margin: 0.75rem auto 0;
+      border-radius: 3rem;
+      background: $antique-gold;
+    }
   }
 
   .main__section {
@@ -38,12 +48,27 @@
     padding-bottom: 1rem;
   }
 
-  .main__subtitle {
-    margin-top: 1rem;
+  .main__title--alt {
+    font-family: $font-sora;
+  }
+
+  .section__title {
+    margin-top: 2rem;
     margin-bottom: 1rem;
     font-size: 2rem;
     font-weight: 700;
+    text-align: center;
     line-height: 1.2;
+  }
+
+  .section__title--underline::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin: 0.75rem auto 0;
+    border-radius: 3rem;
+    background: $antique-gold;
   }
 
   .main__paragraph {
@@ -96,7 +121,7 @@
       font-size: 3rem;
     }
 
-    .main__subtitle {
+    .section__title {
       font-size: clamp(1.4rem, 2.5vw, 2rem);
     }
 
@@ -131,11 +156,15 @@
   }
 
   .main {
+    width: min(1200px, calc(100% - 48px));
     margin: 40px auto 60px;
+    border-radius: 4rem;
+    background-color: #F2EBEB;
+    overflow: hidden;
 
     .main__header,
     .main__section {
-      width: min(1200px, calc(100% - 48px));
+      width: 100%;
     }
 
     .main__header {

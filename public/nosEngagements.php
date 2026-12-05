@@ -19,7 +19,7 @@ require __DIR__ . '/../templates/header.php';
         </header>
 
             <section class="main__section">
-                <h2 class="main__subtitle">
+                <h2 class="section__title">
                     Un atelier, pas une usine
                 </h2>
                 <p class="main__paragraph">
@@ -31,7 +31,7 @@ require __DIR__ . '/../templates/header.php';
             </section>
 
             <section class="main__section">
-                <h2 class="main__subtitle">
+                <h2 class="section__title">
                     Une patte verte
                 </h2>
                 <p class="main__paragraph">
@@ -43,7 +43,7 @@ require __DIR__ . '/../templates/header.php';
             </section>
 
             <section class="main__section">
-                <h2 class="main__subtitle">
+                <h2 class="section__title">
                     Chat, mais humain avant tout
                 </h2>
                 <p class="main__paragraph">

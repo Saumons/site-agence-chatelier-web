@@ -1,3 +1,23 @@
+@use '../abstracts' as *;
+
+.main--home .main__header {
+  background-color: $color-dark;
+  padding: 4rem;
+  .main__title {
+    color: white;
+    font-size: 5rem;
+    margin-bottom: 1rem;
+  }
+  .main__subtitle {
+    text-align: center;
+    color: white;
+    padding-bottom: 1rem;
+    font-family: $font-sora;
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+}
+
 .card-member {
 
   display: flex;
