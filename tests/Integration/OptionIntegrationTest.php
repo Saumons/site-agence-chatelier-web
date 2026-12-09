@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\Group;
  * - Aucune colonne nullable dans OPTION : la catégorie "valeurs nullables"
  *   ne s'applique pas à insertOption() et n'est donc pas testée ici.
  * - OptionEntity::$nbAttribut n'a PAS de colonne correspondante dans la
- *   table OPTION (il correspond à DEVIS_OPTION.compteur) : insertOption()
+ *   table OPTION (il correspond à devis_option.compteur) : insertOption()
  *   ne le persiste jamais, ce qui est cohérent avec le SQL de la méthode.
  * - La validité de nbJourHomme (positif, DECIMAL(13,2)) est déjà garantie
  *   par OptionEntity::__construct() et testée au niveau unitaire : elle
@@ -196,7 +196,7 @@ final class OptionIntegrationTest extends AbstractDatabaseIntegrationTestCase
      */
     public function testFindOptionByIdNonExistentIdReturnsNull(): void
     {
-        $result = $this->dbManager->findOptionById($this->nextNonExistentId('OPTION', 'idOption'));
+        $result = $this->dbManager->findOptionById($this->nextNonExistentId('option', 'idOption'));
 
         self::assertNull($result);
     }

@@ -22,8 +22,8 @@ require __DIR__ . '/configIntegration.php';
  *   SELECT, INSERT, UPDATE, DELETE. Aucune opération DDL (CREATE, DROP,
  *   ALTER, TRUNCATE) n'est donc utilisée nulle part dans cette suite.
  * - La base cible contient déjà un jeu de données de démonstration
- *   (dump chatelier-web_v3.sql : ~80 lignes CONTACT_FORM, ~150 DEVIS_FORM,
- *   26 OPTION, de nombreuses PERSONNE). Ce jeu de données ne doit
+ *   (dump chatelier-web_v3.sql : ~80 lignes contact_form, ~150 devis_form,
+ *   26 OPTION, de nombreuses personne). Ce jeu de données ne doit
  *   JAMAIS être altéré ou purgé par les tests.
  *
  * STRATÉGIE D'ISOLATION
@@ -53,6 +53,9 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
     /** @var string[] */
     private array $trackedPersonneEmails = [];
 
+    /** @var string[] */
+    private array $trackedTypeProjetCodes = [];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -76,7 +79,7 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
 
     protected function uniqueEmail(string $prefix = 'it'): string
     {
-        // Reste < 100 caractères (contrainte PERSONNE.email varchar(100)).
+        // Reste < 100 caractères (contrainte personne.email varchar(100)).
         return sprintf('%s.%s@integration.test', $prefix, bin2hex(random_bytes(6)));
     }
 
@@ -84,6 +87,21 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
     {
         // Reste < 50 caractères (contrainte OPTION.nom varchar(50)).
         return sprintf('%s_%s', $prefix, bin2hex(random_bytes(6)));
+    }
+
+    /**
+     * Code garanti UNIQUE et invalide pour DevisFormTypeEnum (aucune
+     * valeur de 'vitrine'/'commerce'/'webApp' ne peut être générée par
+     * ce préfixe). `code` n'est qu'un varchar(20) en base, sans
+     * contrainte ENUM : ce helper sert uniquement aux tests négatifs
+     * qui vérifient le garde-fou de DbManager::hydrateTypeProjet()
+     * face à une valeur incohérente.
+     *
+     * Reste < 20 caractères (contrainte type_projet.code varchar(20)).
+     */
+    protected function uniqueInvalidTypeProjetCode(string $prefix = 'bad'): string
+    {
+        return sprintf('%s_%s', $prefix, bin2hex(random_bytes(4)));
     }
 
     /**
@@ -113,7 +131,7 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
         bool $estMorale = false
     ): string {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO `PERSONNE` (email, nom, prenom, tel, estMorale)
+            'INSERT INTO `personne` (email, nom, prenom, tel, estMorale)
              VALUES (:email, :nom, :prenom, :tel, :estMorale)'
         );
         $stmt->execute([
@@ -135,7 +153,7 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
         OptionTypeEnum $type = OptionTypeEnum::vitrine
     ): int {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO `OPTION` (nom, nbJourHomme, type) VALUES (:nom, :nbJourHomme, :type)'
+            'INSERT INTO `option` (nom, nbJourHomme, type) VALUES (:nom, :nbJourHomme, :type)'
         );
         $stmt->execute([
             'nom' => $nom,
@@ -155,7 +173,7 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
         string $message = 'Message test'
     ): int {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO `CONTACT_FORM` (objet, message, emailPersonne)
+            'INSERT INTO `contact_form` (objet, message, emailPersonne)
              VALUES (:objet, :message, :emailPersonne)'
         );
         $stmt->execute([
@@ -176,7 +194,7 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
         ?string $infoComplementaire = null
     ): int {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO `DEVIS_FORM`
+            'INSERT INTO `devis_form`
                 (type, nomProjet, descriptionProjet, informationComplementaire, statut, emailPersonne)
              VALUES
                 (:type, :nomProjet, :descriptionProjet, :info, :statut, :emailPersonne)'
@@ -193,10 +211,45 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
         return (int) $this->pdo->lastInsertId();;
     }
 
+    /**
+     * Insère une ligne `type_projet` brute. Réservé aux tests négatifs
+     * (code volontairement invalide pour DevisFormTypeEnum) : la table
+     * n'est jamais alimentée par l'application (catalogue de
+     * référence maintenu directement en base), DbManager n'expose
+     * donc aucune méthode insertTypeProjet().
+     */
+    protected function insertRawTypeProjet(
+        string $code,
+        string $libelle = 'Type Test',
+        float $poidsBase = 1.0,
+        float $tauxJournalier = 100.0,
+        ?int $pagesIncluses = null,
+        ?float $poidsParPage = null
+    ): string {
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO `type_projet`
+                (code, libelle, poidsBase, tauxJournalier, pagesIncluses, poidsParPage)
+             VALUES
+                (:code, :libelle, :poidsBase, :tauxJournalier, :pagesIncluses, :poidsParPage)'
+        );
+        $stmt->execute([
+            'code' => $code,
+            'libelle' => $libelle,
+            'poidsBase' => $poidsBase,
+            'tauxJournalier' => $tauxJournalier,
+            'pagesIncluses' => $pagesIncluses,
+            'poidsParPage' => $poidsParPage,
+        ]);
+
+        $this->trackedTypeProjetCodes[] = $code;
+
+        return $code;
+    }
+
     protected function insertRawDevisOption(int $idDevis, int $idOption, ?int $compteur = null): void
     {
         $stmt = $this->pdo->prepare(
-            'INSERT INTO `DEVIS_OPTION` (idDevis, idOption, compteur)
+            'INSERT INTO `devis_option` (idDevis, idOption, compteur)
              VALUES (:idDevis, :idOption, :compteur)'
         );
         $stmt->execute([
@@ -220,13 +273,18 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
         $this->trackedOptionIds[] = $idOption;
     }
 
+    protected function trackTypeProjetCode(string $code): void
+    {
+        $this->trackedTypeProjetCodes[] = $code;
+    }
+
     #endregion
 
     #region Lecture directe (assertions "boîte blanche" sur l'état réel de la base)
 
     protected function fetchPersonneRow(string $email): array|false
     {
-        $stmt = $this->pdo->prepare('SELECT * FROM `PERSONNE` WHERE email = :email');
+        $stmt = $this->pdo->prepare('SELECT * FROM `personne` WHERE email = :email');
         $stmt->execute(['email' => $email]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
@@ -234,8 +292,16 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
 
     protected function fetchOptionRowByNom(string $nom): array|false
     {
-        $stmt = $this->pdo->prepare('SELECT * FROM `OPTION` WHERE nom = :nom');
+        $stmt = $this->pdo->prepare('SELECT * FROM `option` WHERE nom = :nom');
         $stmt->execute(['nom' => $nom]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    protected function fetchTypeProjetRowByCode(string $code): array|false
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM `type_projet` WHERE code = :code');
+        $stmt->execute(['code' => $code]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
@@ -252,22 +318,22 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
 
     private function cleanupRowsByEmail(string $email): void
     {
-        // CONTACT_FORM
+        // contact_form
         $this->pdo
             ->prepare(
-                'DELETE FROM `CONTACT_FORM`
+                'DELETE FROM `contact_form`
              WHERE emailPersonne = :email'
             )
             ->execute([
                 'email' => $email
             ]);
 
-        // DEVIS_OPTION via les devis de la personne
+        // devis_option via les devis de la personne
         $this->pdo
             ->prepare(
                 'DELETE do
-             FROM `DEVIS_OPTION` do
-             INNER JOIN `DEVIS_FORM` df
+             FROM `devis_option` do
+             INNER JOIN `devis_form` df
                 ON do.idDevis = df.idDevis
              WHERE df.emailPersonne = :email'
             )
@@ -275,20 +341,20 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
                 'email' => $email
             ]);
 
-        // DEVIS_FORM
+        // devis_form
         $this->pdo
             ->prepare(
-                'DELETE FROM `DEVIS_FORM`
+                'DELETE FROM `devis_form`
              WHERE emailPersonne = :email'
             )
             ->execute([
                 'email' => $email
             ]);
 
-        // PERSONNE
+        // personne
         $this->pdo
             ->prepare(
-                'DELETE FROM `PERSONNE`
+                'DELETE FROM `personne`
              WHERE email = :email'
             )
             ->execute([
@@ -305,9 +371,19 @@ abstract class AbstractDatabaseIntegrationTestCase extends TestCase
 
         // OPTION.
         foreach ($this->trackedOptionIds as $idOption) {
-            $this->pdo->prepare('DELETE FROM `OPTION` WHERE idOption = :id')->execute(['id' => $idOption]);
+            $this->pdo->prepare('DELETE FROM `option` WHERE idOption = :id')->execute(['id' => $idOption]);
+        }
+
+        // type_projet : uniquement des codes invalides créés par les
+        // tests négatifs (voir insertRawTypeProjet) ; jamais référencés
+        // par un devis_form, donc toujours supprimables sans violer la
+        // contrainte de clé étrangère devis_form_ibfk_2.
+        foreach (array_unique($this->trackedTypeProjetCodes) as $code) {
+            $this->pdo->prepare('DELETE FROM `type_projet` WHERE code = :code')->execute(['code' => $code]);
         }
 
         $this->trackedPersonneEmails = [];
+        $this->trackedOptionIds = [];
+        $this->trackedTypeProjetCodes = [];
     }
 }

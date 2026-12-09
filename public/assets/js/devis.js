@@ -1,6 +1,4 @@
 import {
-    PROJECT_TYPES,
-    COMMON_OPTIONS,
     CONTACT_TYPES
 } from './devis/config.js';
 
@@ -23,8 +21,22 @@ import {
     calculateProjectSummary
 } from './devis/calculator.js';
 
+import {
+    loadOptions,
+    groupOptions
+} from './devis/optionService.js';
+
+import {
+    loadProjetTypes
+} from './devis/projetTypeService.js';
+
 /**
  * Initialise le simulateur de devis.
+ *
+ * Le catalogue d'options ET les types de projet sont injectés par
+ * devis.php (Presentation Layer) directement dans le DOM au rendu de
+ * la page : ils sont donc déjà disponibles ici, sans attente réseau,
+ * et l'initialisation reste entièrement synchrone.
  *
  * @returns {void}
  */
@@ -33,11 +45,39 @@ const initQuoteSimulator = () => {
         return;
     }
 
-    let currentType = PROJECT_TYPES[dom.projectInput?.value]
-        ? dom.projectInput.value
-        : 'vitrine';
+    let TYPES_PROJET = {};
+    let optionsByType = {};
+    let commonOptions = [];
 
-    // --- Ajout : état du type de demandeur ---
+    try {
+        TYPES_PROJET = loadProjetTypes();
+        const options = loadOptions();
+        ({ byType: optionsByType, common: commonOptions } = groupOptions(options));
+    } catch (error) {
+        // Ne devrait normalement jamais arriver : devis.php dégrade déjà
+        // proprement côté serveur (page d'indisponibilité si les types
+        // de projet manquent, message si seules les options échouent).
+        // Ce garde-fou couvre uniquement une page mal générée (balise
+        // absente/invalide).
+        console.error(error);
+
+        dom.form.insertAdjacentHTML(
+            'afterbegin',
+            '<p class="quote__error">Impossible de charger le formulaire. Merci de réessayer plus tard.</p>'
+        );
+
+        dom.form.querySelector('.quote__submit')?.setAttribute('disabled', 'disabled');
+
+        return;
+    }
+
+    const defaultType = Object.keys(TYPES_PROJET)[0];
+
+    let currentType = TYPES_PROJET[dom.projetInput?.value]
+        ? dom.projetInput.value
+        : defaultType;
+
+    // --- État du type de demandeur ---
     let currentContactType = 'particulier';
 
     /**
@@ -46,21 +86,21 @@ const initQuoteSimulator = () => {
      * Les options sont recherchées exclusivement dans le panneau
      * actif et dans le conteneur des options communes.
      *
-     * Les poids et les libellés proviennent de la configuration,
-     * jamais des attributs HTML modifiables.
+     * Les poids et les libellés proviennent du catalogue injecté par
+     * le serveur, jamais des attributs HTML modifiables.
      *
      * @returns {Object}
      */
-    const getCurrentProjectData = () => {
-        const config = PROJECT_TYPES[currentType];
+    const getCurrentProjetData = () => {
+        const config = TYPES_PROJET[currentType];
 
         const activePanel = getPanel(currentType);
 
         const checkedOptions = [];
 
         const optionConfigurations = [
-            ...config.options,
-            ...COMMON_OPTIONS
+            ...(optionsByType[currentType] ?? []),
+            ...commonOptions
         ];
 
         const checkboxes = [
@@ -118,13 +158,13 @@ const initQuoteSimulator = () => {
      * @returns {void}
      */
     const updateSummary = () => {
-        const data = getCurrentProjectData();
+        const data = getCurrentProjetData();
 
         const summary = calculateProjectSummary(
             currentType,
             data.options,
             data.pages,
-            PROJECT_TYPES
+            TYPES_PROJET
         );
 
         renderSummary(summary);
@@ -136,9 +176,9 @@ const initQuoteSimulator = () => {
      * @param {string} type Nouveau type de projet.
      * @returns {void}
      */
-    const changeProjectType = (type) => {
-        if (!PROJECT_TYPES[type]) {
-            type = 'vitrine';
+    const changeProjetType = (type) => {
+        if (!TYPES_PROJET[type]) {
+            type = defaultType;
         }
 
         currentType = type;
@@ -170,22 +210,22 @@ const initQuoteSimulator = () => {
         renderContactType(currentContactType);
     };
 
-    // Génération initiale des options.
-    Object.entries(PROJECT_TYPES).forEach(([type, config]) => {
-        renderSpecificOptions(type, config);
+    // Génération initiale des options, par type de projet.
+    Object.entries(TYPES_PROJET).forEach(([type, config]) => {
+        renderSpecificOptions(type, config, optionsByType[type] ?? []);
     });
 
-    renderCommonOptions(COMMON_OPTIONS);
+    renderCommonOptions(commonOptions);
 
     // Branchement unique des événements.
     attachEvents(
         updateSummary,
-        changeProjectType,
+        changeProjetType,
         changeContactType
     );
 
     // Rendu initial.
-    changeProjectType(currentType);
+    changeProjetType(currentType);
     changeContactType(currentContactType);
 };
 

@@ -16,12 +16,13 @@ const initializedElements = new WeakSet();
  *
  * @param {Function} onUpdate Callback de mise à jour du résumé.
  * @param {Function} onTypeChange Callback de changement de projet.
+ * @param {Function} onContactTypeChange Callback de changement de type de demandeur.
  * @returns {void}
  */
 export const attachEvents = (
     onUpdate,
     onTypeChange,
-    onContactTypeChange   // <-- nouveau paramètre
+    onContactTypeChange
 ) => {
     if (!dom.form || initializedElements.has(dom.form)) {
         return;
@@ -47,7 +48,7 @@ export const attachEvents = (
             synchronizeQuantity(target);
         }
 
-        // --- Ajout : changement de type de demandeur ---
+        // Changement de type de demandeur (particulier / entreprise).
         if (
             target instanceof HTMLInputElement &&
             target.type === 'radio' &&

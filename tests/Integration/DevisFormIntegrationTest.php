@@ -17,19 +17,19 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * Tests d'intégration de DbManager pour la table DEVIS_FORM :
+ * Tests d'intégration de DbManager pour la table devis_form :
  * - insertDevisForm()
  * - findAllDevisForm()
  * - findDevisFormById()
  *
- * Rappel schéma : DEVIS_FORM(idDevis SMALLINT PK AUTO_INCREMENT,
+ * Rappel schéma : devis_form(idDevis SMALLINT PK AUTO_INCREMENT,
  * type ENUM(...) NOT NULL, nomProjet VARCHAR(50) NULL,
  * descriptionProjet TEXT NOT NULL, informationComplementaire TEXT NULL,
  * statut ENUM(...) NOT NULL,
- * emailPersonne VARCHAR(100) NOT NULL FK -> PERSONNE(email)).
+ * emailPersonne VARCHAR(100) NOT NULL FK -> personne(email)).
  *
- * Comme pour CONTACT_FORM, la contrainte de clé étrangère
- * DEVIS_FORM.emailPersonne n'est pas testable via l'API publique
+ * Comme pour contact_form, la contrainte de clé étrangère
+ * devis_form.emailPersonne n'est pas testable via l'API publique
  * insertDevisForm() : la méthode garantit toujours que la personne
  * existe avant l'INSERT.
  */
@@ -41,7 +41,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
     /**
      * Objectif : vérifier que, pour une nouvelle personne, insertDevisForm()
-     * crée la PERSONNE, la ligne DEVIS_FORM, ET une ligne DEVIS_OPTION par
+     * crée la personne, la ligne devis_form, ET une ligne devis_option par
      * option associée (avec le bon "compteur"), le tout de façon
      * cohérente dans la même transaction.
      *
@@ -51,7 +51,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
      * lastInsertId() pour idDevis.
      *
      * Risque couvert : rupture de la boucle d'insertion des options,
-     * mauvaise valeur de idDevis utilisée pour les liens DEVIS_OPTION.
+     * mauvaise valeur de idDevis utilisée pour les liens devis_option.
      */
     public function testInsertDevisFormWithNewPersonneAndOptionsPersistsEverything(): void
     {
@@ -95,7 +95,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
         $stmt = $this->pdo->prepare(
             'SELECT idDevis
-             FROM DEVIS_FORM
+             FROM devis_form
              WHERE emailPersonne = :email
              ORDER BY idDevis DESC
              LIMIT 1'
@@ -113,13 +113,13 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
         self::assertSame(
             1,
             $this->countRows(
-                'PERSONNE',
+                'personne',
                 'email = :e',
                 ['e' => $email]));
         self::assertSame(
             1,
             $this->countRows(
-                'DEVIS_FORM',
+                'devis_form',
                 'idDevis = :d',
                 ['d' => $idDevis]
             )
@@ -128,25 +128,25 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
         self::assertSame(
             2,
             $this->countRows(
-                'DEVIS_OPTION',
+                'devis_option',
                 'idDevis = :d',
                 ['d' => $idDevis]
             )
         );
 
-        $stmt = $this->pdo->prepare('SELECT compteur FROM `DEVIS_OPTION` WHERE idDevis = :d AND idOption = :o');
+        $stmt = $this->pdo->prepare('SELECT compteur FROM `devis_option` WHERE idDevis = :d AND idOption = :o');
         $stmt->execute(['d' => $idDevis, 'o' => $idOption1]);
         self::assertSame(3, (int) $stmt->fetchColumn());
     }
 
     /**
-     * Objectif : vérifier que les colonnes nullable de DEVIS_FORM
+     * Objectif : vérifier que les colonnes nullable de devis_form
      * (nomProjet, informationComplementaire) sont bien persistées à null,
      * et que, comme pour insertContactForm(), une personne déjà existante
      * n'est pas réinsérée.
      *
      * Risque couvert : mauvais binding des colonnes nullable de
-     * DEVIS_FORM ; duplication de personne.
+     * devis_form ; duplication de personne.
      */
     public function testInsertDevisFormWithExistingPersonneAndNullableFieldsPersistsNulls(): void
     {
@@ -169,11 +169,11 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
         $this->dbManager->insertDevisForm($devisForm);
 
-        self::assertSame(1, $this->countRows('PERSONNE', 'email = :e', ['e' => $email]));
+        self::assertSame(1, $this->countRows('personne', 'email = :e', ['e' => $email]));
 
         $stmt = $this->pdo->prepare(
             'SELECT nomProjet, informationComplementaire
-                     FROM `DEVIS_FORM`
+                     FROM `devis_form`
                      WHERE emailPersonne = :email
                      ORDER BY idDevis DESC
                      LIMIT 1'
@@ -190,7 +190,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
         self::assertSame(
             1,
             $this->countRows(
-                'DEVIS_FORM',
+                'devis_form',
                 'emailPersonne = :email',
                 ['email' => $email]
             )
@@ -204,7 +204,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
     /**
      * Objectif : vérifier qu'un devis sans aucune option (tableau vide,
      * cas valide puisque DevisFormEntity::$options peut être []) est
-     * inséré correctement, sans aucune ligne DEVIS_OPTION créée, et sans
+     * inséré correctement, sans aucune ligne devis_option créée, et sans
      * erreur liée à une boucle vide.
      *
      * Risque couvert : régression sur la boucle foreach de la méthode si
@@ -236,7 +236,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
         self::assertSame(
             1,
             $this->countRows(
-                'PERSONNE',
+                'personne',
                 'email = :email',
                 ['email' => $email]
             )
@@ -245,7 +245,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
         self::assertSame(
             1,
             $this->countRows(
-                'DEVIS_FORM',
+                'devis_form',
                 'emailPersonne = :email',
                 ['email' => $email]
             )
@@ -253,7 +253,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
         $stmt = $this->pdo->prepare(
             'SELECT idDevis
-         FROM `DEVIS_FORM`
+         FROM `devis_form`
          WHERE emailPersonne = :email
          ORDER BY idDevis DESC
          LIMIT 1'
@@ -273,7 +273,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
         self::assertSame(
             0,
             $this->countRows(
-                'DEVIS_OPTION',
+                'devis_option',
                 'idDevis = :idDevis',
                 ['idDevis' => $idDevis]
             )
@@ -299,7 +299,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
      * inexistante), la DatabaseWriteException levée par
      * insertDevisOption() N'EST PAS interceptée par insertDevisForm() :
      * ni rollBack(), ni ré-encapsulation. La transaction reste OUVERTE,
-     * et la ligne PERSONNE / DEVIS_FORM déjà insérée dans cette
+     * et la ligne personne / devis_form déjà insérée dans cette
      * transaction reste ni validée, ni annulée.
      *
      * Ce test prouve :
@@ -307,7 +307,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
      *     l'appelant (message provenant d'insertDevisOption(), inchangé) ;
      *  2. que connexion->inTransaction() est TOUJOURS VRAI juste après
      *     (preuve du défaut : pas de rollback automatique) ;
-     *  3. qu'un rollBack() manuel ultérieur fait disparaître le DEVIS_FORM
+     *  3. qu'un rollBack() manuel ultérieur fait disparaître le devis_form
      *     partiellement inséré, preuve qu'il n'avait jamais été validé.
      *
      * Recommandation : faire en sorte qu'insertDevisForm() intercepte
@@ -362,8 +362,8 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
             $idDevisNonValide = (int) $this->pdo->lastInsertId();
             self::assertSame(
                 1,
-                $this->countRows('DEVIS_FORM', 'idDevis = :d', ['d' => $idDevisNonValide]),
-                'La ligne DEVIS_FORM non validée reste visible dans la transaction en cours.'
+                $this->countRows('devis_form', 'idDevis = :d', ['d' => $idDevisNonValide]),
+                'La ligne devis_form non validée reste visible dans la transaction en cours.'
             );
 
             // 3. Nettoyage explicite + preuve que rien n'était réellement
@@ -372,10 +372,10 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
             self::assertSame(
                 0,
-                $this->countRows('DEVIS_FORM', 'idDevis = :d', ['d' => $idDevisNonValide]),
+                $this->countRows('devis_form', 'idDevis = :d', ['d' => $idDevisNonValide]),
                 "Après rollback manuel, le devis ne doit plus exister : il n'avait jamais été validé."
             );
-            self::assertSame(0, $this->countRows('PERSONNE', 'email = :e', ['e' => $email]));
+            self::assertSame(0, $this->countRows('personne', 'email = :e', ['e' => $email]));
         }
     }
 
@@ -385,7 +385,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
     /**
      * Objectif : vérifier que findAllDevisForm() agrège correctement,
-     * via les LEFT JOIN DEVIS_OPTION / OPTION, toutes les options d'un
+     * via les LEFT JOIN devis_option / option, toutes les options d'un
      * même devis sous un seul DevisFormEntity (pas de doublon par ligne
      * jointe).
      *
@@ -479,15 +479,15 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
         self::assertSame(2, $result->getOptions()[0]->getNbAttribut());
         // Couverture OPTION.type sur findDevisFormById() : l'option
         // jointe doit porter l'OptionTypeEnum réellement persisté
-        // (et pas celui, différent, du DEVIS_FORM lui-même).
+        // (et pas celui, différent, du devis_form lui-même).
         self::assertSame(OptionTypeEnum::commerce, $result->getOptions()[0]->getType());
     }
 
     /**
      * Objectif : valider spécifiquement le pipeline d'hydratation du
-     * type d'option au travers du LEFT JOIN `OPTION` de
+     * type d'option au travers du LEFT JOIN `option` de
      * findDevisFormById() :
-     *     OPTION.type -> LEFT JOIN -> OptionTypeEnum::tryFrom() -> OptionEntity
+     *     option.type -> LEFT JOIN -> OptionTypeEnum::tryFrom() -> OptionEntity
      * pour chacune des quatre valeurs de l'enum, sur un seul devis
      * portant une option de chaque type.
      *
@@ -501,7 +501,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
     public function testFindDevisFormByIdHydratesOptionTypeForEachOptionTypeEnumValue(): void
     {
         $email = $this->insertRawPersonne(email: $this->uniqueEmail('byid-devis-types'));
-        // Le DEVIS_FORM porte un type volontairement différent de toutes
+        // Le devis_form porte un type volontairement différent de toutes
         // les options, pour détecter une confusion entre df.type et
         // o.type AS typeOption.
         $idDevis = $this->insertRawDevisForm($email, type: DevisFormTypeEnum::webApp, nomProjet: 'Projet multi-types');
@@ -539,7 +539,7 @@ final class DevisFormIntegrationTest extends AbstractDatabaseIntegrationTestCase
      */
     public function testFindDevisFormByIdNonExistentIdReturnsNull(): void
     {
-        $result = $this->dbManager->findDevisFormById($this->nextNonExistentId('DEVIS_FORM', 'idDevis'));
+        $result = $this->dbManager->findDevisFormById($this->nextNonExistentId('devis_form', 'idDevis'));
 
         self::assertNull($result);
     }

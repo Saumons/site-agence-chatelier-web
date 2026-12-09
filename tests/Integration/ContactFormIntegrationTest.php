@@ -13,20 +13,20 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * Tests d'intégration de DbManager pour la table CONTACT_FORM :
+ * Tests d'intégration de DbManager pour la table contact_form :
  * - insertContactForm()
  * - findAllContactForm()
  * - findContactFormById()
  *
- * Rappel schéma : CONTACT_FORM(idContact INT PK AUTO_INCREMENT,
+ * Rappel schéma : contact_form(idContact INT PK AUTO_INCREMENT,
  * objet VARCHAR(75) NOT NULL, message TEXT NOT NULL,
- * emailPersonne VARCHAR(100) NOT NULL FK -> PERSONNE(email) ON DELETE/UPDATE RESTRICT).
+ * emailPersonne VARCHAR(100) NOT NULL FK -> personne(email) ON DELETE/UPDATE RESTRICT).
  *
- * - Aucune colonne nullable dans CONTACT_FORM : la catégorie "valeurs
+ * - Aucune colonne nullable dans contact_form : la catégorie "valeurs
  *   nullables" est couverte indirectement via la personne associée
  *   (voir testInsertContactFormWithNewPersonnePersistsBothRowsAtomically),
  *   sans dupliquer le test déjà fait sur insertPersonne() lui-même.
- * - La contrainte de clé étrangère CONTACT_FORM.emailPersonne n'est PAS
+ * - La contrainte de clé étrangère contact_form.emailPersonne n'est PAS
  *   testable via l'API publique insertContactForm() : la méthode
  *   garantit toujours, avant l'INSERT, que la personne existe (création
  *   à la volée si besoin). Ce point est documenté plutôt que contourné
@@ -40,9 +40,9 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
 
     /**
      * Objectif : vérifier que, lorsque la personne n'existe pas encore,
-     * insertContactForm() crée ATOMIQUEMENT la ligne PERSONNE puis la
-     * ligne CONTACT_FORM au sein d'une même transaction validée, et que
-     * les colonnes nullable de PERSONNE (prenom, tel) sont correctement
+     * insertContactForm() crée ATOMIQUEMENT la ligne personne puis la
+     * ligne contact_form au sein d'une même transaction validée, et que
+     * les colonnes nullable de personne (prenom, tel) sont correctement
      * propagées à null dans ce flux en cascade.
      *
      * Utilité : c'est le scénario métier principal de la méthode
@@ -52,7 +52,7 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
      * dédié déjà réalisé sur insertPersonne() isolément.
      *
      * Risque couvert : rupture de l'enchaînement
-     * findPersonneByEmail → insertPersonne → INSERT CONTACT_FORM → commit ;
+     * findPersonneByEmail → insertPersonne → INSERT contact_form → commit ;
      * perte de l'atomicité de la transaction.
      */
     public function testInsertContactFormWithNewPersonnePersistsBothRowsAtomically(): void
@@ -84,7 +84,7 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
         self::assertSame(
             1,
             $this->countRows(
-                'CONTACT_FORM',
+                'contact_form',
                 'emailPersonne = :email',
                 ['email' => $email]
             )
@@ -94,12 +94,12 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
     /**
      * Objectif : vérifier que si la personne existe déjà en base,
      * insertContactForm() NE LA RÉ-INSÈRE PAS (pas de doublon de PK, pas
-     * d'exception) et se contente d'ajouter la ligne CONTACT_FORM, sans
+     * d'exception) et se contente d'ajouter la ligne contact_form, sans
      * jamais écraser les données existantes de la personne.
      *
      * Utilité : vérifie le garde-fou `findPersonneByEmail() === null`
      * avant insertPersonne(), central pour éviter une violation de la PK
-     * PERSONNE.email lors d'un second contact d'une personne déjà connue.
+     * personne.email lors d'un second contact d'une personne déjà connue.
      *
      * Risque couvert : violation de contrainte de clé primaire au second
      * formulaire envoyé par une personne déjà connue ; mise à jour
@@ -136,7 +136,7 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
 
         self::assertSame(
             1,
-            $this->countRows('PERSONNE', 'email = :email', ['email' => $email]),
+            $this->countRows('personne', 'email = :email', ['email' => $email]),
             'La personne ne doit pas être dupliquée.'
         );
     }
@@ -149,13 +149,13 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
      * Objectif : vérifier que le mécanisme try/catch(PDOException)/rollBack()
      * d'insertContactForm() fonctionne réellement : si une PDOException
      * survient après le début de la transaction, aucune ligne (ni
-     * PERSONNE, ni CONTACT_FORM) ne doit rester en base, et la connexion
+     * personne, ni contact_form) ne doit rester en base, et la connexion
      * ne doit plus être en transaction à l'issue de l'appel.
      *
      * Technique utilisée : le schéma et les entités ne laissent aucune
      * voie d'accès publique permettant de provoquer une VRAIE violation
      * de contrainte SQL au milieu du flux (insertContactForm garantit
-     * toujours que la personne existe avant d'insérer CONTACT_FORM, et
+     * toujours que la personne existe avant d'insérer contact_form, et
      * emailPersonne respecte toujours la longueur attendue grâce à la
      * validation de l'entité). On force donc la levée d'une PDOException
      * de façon déterministe et réaliste en ouvrant nous-mêmes une
@@ -167,7 +167,7 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
      * sans dépendre d'une condition de course non reproductible.
      *
      * Risque couvert : transaction laissée ouverte, incohérence entre
-     * PERSONNE et CONTACT_FORM en cas d'erreur en cours de transaction.
+     * personne et contact_form en cas d'erreur en cours de transaction.
      */
     public function testInsertContactFormRollsBackAndThrowsDatabaseWriteExceptionOnPdoException(): void
     {
@@ -194,7 +194,7 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
             if ($this->pdo->inTransaction()) {
                 $this->pdo->rollBack();
             }
-            self::assertSame(0, $this->countRows('PERSONNE', 'email = :e', ['e' => $email]));
+            self::assertSame(0, $this->countRows('personne', 'email = :e', ['e' => $email]));
         }
     }
 
@@ -204,11 +204,11 @@ final class ContactFormIntegrationTest extends AbstractDatabaseIntegrationTestCa
 
     /**
      * Objectif : vérifier que findAllContactForm() hydrate correctement,
-     * via la jointure PERSONNE, à la fois ContactFormEntity et la
+     * via la jointure personne, à la fois ContactFormEntity et la
      * PersonneEntity imbriquée.
      *
      * Risque couvert : erreur de mapping dans la jointure SQL (alias de
-     * colonnes partagés entre CONTACT_FORM et PERSONNE).
+     * colonnes partagés entre contact_form et personne).
      */
     public function testFindAllContactFormContainsInsertedRowWithJoinedPersonne(): void
     {

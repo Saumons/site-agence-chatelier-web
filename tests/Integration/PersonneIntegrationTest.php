@@ -12,12 +12,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 
 /**
- * Tests d'intégration de DbManager pour la table PERSONNE :
+ * Tests d'intégration de DbManager pour la table personne :
  * - insertPersonne()
  * - findAllPersonne()
  * - findPersonneByEmail()
  *
- * Rappel schéma : PERSONNE(email VARCHAR(100) PK, nom VARCHAR(50) NOT NULL,
+ * Rappel schéma : personne(email VARCHAR(100) PK, nom VARCHAR(50) NOT NULL,
  * prenom VARCHAR(50) NULL, tel VARCHAR(15) NULL, estMorale TINYINT(1) NOT NULL).
  * Aucune clé étrangère sortante : pas de scénario de FK manquante à tester
  * pour cette table.
@@ -65,7 +65,7 @@ final class PersonneIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
         $row = $this->fetchPersonneRow($email);
 
-        self::assertNotFalse($row, 'La ligne PERSONNE aurait dû être créée.');
+        self::assertNotFalse($row, 'La ligne personne aurait dû être créée.');
         self::assertSame($email, $row['email']);
         self::assertSame('Durand', $row['nom']);
         self::assertSame('Alice', $row['prenom']);
@@ -88,7 +88,7 @@ final class PersonneIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
     /**
      * Objectif : vérifier que prenom et tel (tous deux nullable en base :
-     * PERSONNE.prenom, PERSONNE.tel DEFAULT NULL) sont bien persistés à
+     * personne.prenom, personne.tel DEFAULT NULL) sont bien persistés à
      * NULL lorsque l'entité les porte à null.
      *
      * Utilité : seul un test contre la vraie base peut garantir qu'un
@@ -126,13 +126,13 @@ final class PersonneIntegrationTest extends AbstractDatabaseIntegrationTestCase
 
     /**
      * Objectif : vérifier qu'un second insertPersonne() avec le même
-     * email (clé primaire PERSONNE.email) échoue avec une
+     * email (clé primaire personne.email) échoue avec une
      * DatabaseWriteException, et que la ligne déjà en base n'est pas
      * altérée par la tentative.
      *
      * Utilité : insertPersonne() ne fait pas d'UPSERT. Ce comportement
      * (doublon -> exception, jamais d'écrasement silencieux) est une
-     * garantie métier importante (intégrité du référentiel PERSONNE)
+     * garantie métier importante (intégrité du référentiel personne)
      * qui ne peut être vérifiée qu'en conditions réelles de base.
      *
      * Risque couvert : régression qui transformerait silencieusement le
@@ -169,7 +169,7 @@ final class PersonneIntegrationTest extends AbstractDatabaseIntegrationTestCase
     }
 
     /**
-     * Objectif : vérifier que la contrainte d'unicité sur PERSONNE.email
+     * Objectif : vérifier que la contrainte d'unicité sur personne.email
      * s'applique également lorsque seule la CASSE diffère, en raison de
      * la collation utf8mb4_general_ci (insensible à la casse) déclarée
      * sur la colonne.

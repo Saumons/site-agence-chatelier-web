@@ -16,11 +16,11 @@ use PHPUnit\Framework\Attributes\Group;
 /**
  * Tests d'intégration de DbManager::insertDevisOption().
  *
- * Rappel schéma : DEVIS_OPTION(idDevis SMALLINT, idOption SMALLINT,
+ * Rappel schéma : devis_option(idDevis SMALLINT, idOption SMALLINT,
  * compteur INT NULL, PRIMARY KEY (idDevis, idOption),
- * FK idOption -> OPTION(idOption), FK idDevis -> DEVIS_FORM(idDevis)).
+ * FK idOption -> OPTION(idOption), FK idDevis -> devis_form(idDevis)).
  *
- * Il n'existe pas de méthode SELECT dédiée à DEVIS_OPTION dans
+ * Il n'existe pas de méthode SELECT dédiée à devis_option dans
  * DbManager : la table n'est consultable qu'indirectement via les
  * LEFT JOIN de findAllDevisForm()/findDevisFormById(), déjà couverts
  * par DevisFormIntegrationTest. Ce fichier se concentre donc uniquement
@@ -41,7 +41,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
     /**
      * Objectif : vérifier l'insertion du lien devis/option, avec un
      * compteur renseigné puis avec un compteur null
-     * (DEVIS_OPTION.compteur est `int DEFAULT NULL`).
+     * (devis_option.compteur est `int DEFAULT NULL`).
      *
      * Utilité : seule colonne nullable de la table, le "compteur"
      * (nombre de pages/attributs facturés pour cette option sur ce
@@ -67,7 +67,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
             )
         );
 
-        $stmt = $this->pdo->prepare('SELECT compteur FROM `DEVIS_OPTION` WHERE idDevis = :d AND idOption = :o');
+        $stmt = $this->pdo->prepare('SELECT compteur FROM `devis_option` WHERE idDevis = :d AND idOption = :o');
         $stmt->execute(['d' => $idDevis, 'o' => $idOption]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -94,7 +94,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
     /**
      * Objectif : vérifier qu'un second insertDevisOption() pour le même
      * couple (idDevis, idOption) - clé primaire composite de
-     * DEVIS_OPTION - échoue avec une DatabaseWriteException, sans créer
+     * devis_option - échoue avec une DatabaseWriteException, sans créer
      * de ligne supplémentaire.
      *
      * Risque couvert : sélection en double de la même option sur un même
@@ -117,7 +117,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
             $this->dbManager->insertDevisOption($idDevis, $option);
         } finally {
             $count = $this->countRows(
-                'DEVIS_OPTION',
+                'devis_option',
                 'idDevis = :d AND idOption = :o',
                 ['d' => $idDevis, 'o' => $idOption]
             );
@@ -143,7 +143,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
     public function testInsertDevisOptionWithNonExistentDevisThrowsDatabaseWriteException(): void
     {
         $idOption = $this->insertRawOption($this->uniqueOptionNom('do-fk-devis'), 1.0);
-        $nonExistentIdDevis = $this->nextNonExistentId('DEVIS_FORM', 'idDevis');
+        $nonExistentIdDevis = $this->nextNonExistentId('devis_form', 'idDevis');
 
         $this->expectException(DatabaseWriteException::class);
 
@@ -154,7 +154,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
             );
         } finally {
             $count = $this->countRows(
-                'DEVIS_OPTION',
+                'devis_option',
                 'idDevis = :d AND idOption = :o',
                 ['d' => $nonExistentIdDevis, 'o' => $idOption]
             );
@@ -171,7 +171,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
     {
         $email = $this->insertRawPersonne(email: $this->uniqueEmail('do-fk-option'));
         $idDevis = $this->insertRawDevisForm($email);
-        $nonExistentIdOption = $this->nextNonExistentId('OPTION', 'idOption');
+        $nonExistentIdOption = $this->nextNonExistentId('option', 'idOption');
 
         $this->expectException(DatabaseWriteException::class);
 
@@ -187,7 +187,7 @@ final class DevisOptionIntegrationTest extends AbstractDatabaseIntegrationTestCa
             );
         } finally {
             $count = $this->countRows(
-                'DEVIS_OPTION',
+                'devis_option',
                 'idDevis = :d AND idOption = :o',
                 ['d' => $idDevis, 'o' => $nonExistentIdOption]
             );

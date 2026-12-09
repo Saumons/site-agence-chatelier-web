@@ -5,7 +5,6 @@ import {
 
 import {
     createElement,
-    getSafeInteger,
     setFieldState
 } from './helper.js';
 
@@ -62,7 +61,7 @@ const renderOption = (option) => {
         const quantityInput = createElement('input', {
             type: 'number',
             min: 1,
-            value: 1,
+            value: option.defaultQuantity ?? 1,
             name: `options_qty[${option.id}]`,
             dataset: {
                 qtyFor: option.id
@@ -90,7 +89,7 @@ const renderOption = (option) => {
 /**
  * Génère les options communes.
  *
- * @param {Object[]} commonOptions Configuration des options communes.
+ * @param {Object[]} commonOptions Options transversales chargées depuis l'API.
  * @returns {void}
  */
 export const renderCommonOptions = (commonOptions) => {
@@ -111,10 +110,11 @@ export const renderCommonOptions = (commonOptions) => {
  * Génère les options spécifiques à un projet.
  *
  * @param {string} type Type de projet.
- * @param {Object} config Configuration du projet.
+ * @param {Object} config Configuration du projet (TYPES_PROJET[type]).
+ * @param {Object[]} options Options de ce type chargées depuis l'API.
  * @returns {void}
  */
-export const renderSpecificOptions = (type, config) => {
+export const renderSpecificOptions = (type, config, options) => {
     const panel = getPanel(type);
 
     if (!panel || !config) {
@@ -164,7 +164,7 @@ export const renderSpecificOptions = (type, config) => {
         fragment.append(row);
     }
 
-    config.options.forEach((option) => {
+    options.forEach((option) => {
         fragment.append(renderOption(option));
     });
 
@@ -203,8 +203,8 @@ export const renderTabs = (type) => {
         }
     });
 
-    if (dom.projectInput) {
-        dom.projectInput.value = type;
+    if (dom.projetInput) {
+        dom.projetInput.value = type;
     }
 };
 

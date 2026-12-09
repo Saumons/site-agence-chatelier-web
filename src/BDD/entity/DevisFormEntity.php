@@ -22,6 +22,7 @@ class DevisFormEntity
     private string $descriptionProjet;          // text
     private DevisFormStatutEnum $statut;        // enum
     private string|null $infoComplementaire;    // text
+    private int|null $nombrePages;              // nombre de pages choisi pour ce devis / smallint
 
     private PersonneEntity $personne;
     private array $options;
@@ -43,7 +44,11 @@ class DevisFormEntity
      * @param PersonneEntity $personne personne associé (null si laissé vide)
      * @param int|null $idDevis identifiant du devis (null si laissé vide)
      * @param OptionEntity[]|null $options options séléctionné dans le devis (null si laissé vide)
-     * @throws InvalidArgumentException si la description est vide ou que le nom projet est > 50 char
+     * @param int|null $nombrePages nombre de pages choisi pour ce devis (donnée propre au
+     *  devis, distincte de la règle de calcul par page portée par TypeProjetEntity) ; null
+     *  si le type de projet n'a pas de pagination, ou si le client n'en a pas précisé
+     * @throws InvalidArgumentException si la description est vide, que le nom projet est
+     *  > 50 char, ou que le nombre de pages est négatif
      */
     public function __construct(DevisFormTypeEnum $type,
                                 ?string $nomProjet,
@@ -52,10 +57,12 @@ class DevisFormEntity
                                 ?string $infoComplementaire,
                                 PersonneEntity $personne,
                                 ?int $idDevis = null,
-                                ?array $options = null)
+                                ?array $options = null,
+                                ?int $nombrePages = null)
     {
         self::assertDescriptionProjetIsValid($descriptionProjet);
         self::assertNomProjetIsValid($nomProjet);
+        self::assertNombrePagesIsValid($nombrePages);
 
         $this->idDevis = $idDevis;
         $this->type = $type;
@@ -64,6 +71,7 @@ class DevisFormEntity
         $this->statut = $statut;
         $this->infoComplementaire = $infoComplementaire;
         $this->personne = $personne;
+        $this->nombrePages = $nombrePages;
         if ($options === null) {
             $this->options = [];
         } else {
@@ -160,6 +168,26 @@ class DevisFormEntity
     }
 
     /**
+     * Récupère le nombre de pages choisi pour ce devis
+     * @return int|null le nombre de pages choisi, ou null si non applicable/non précisé
+     */
+    public function getNombrePages(): ?int
+    {
+        return $this->nombrePages;
+    }
+
+    /**
+     * Définit le nombre de pages choisi pour ce devis
+     * @param int|null $nombrePages le nombre de pages choisi, ou null
+     * @throws InvalidArgumentException si le nombre de pages est négatif
+     */
+    public function setNombrePages(?int $nombrePages): void
+    {
+        self::assertNombrePagesIsValid($nombrePages);
+        $this->nombrePages = $nombrePages;
+    }
+
+    /**
      * Récupère la personne liée au devis
      * @return PersonneEntity la personne liée au devis
      */
@@ -251,11 +279,20 @@ class DevisFormEntity
     private static function assertNomProjetIsValid(?string $nomProjet): void {
         // Test si le nom est valide (varchar(50))
         if (!is_null($nomProjet)
-                && mb_strlen($nomProjet, 'UTF-8') > self::NOMPROJ_LENGTH) {
+            && mb_strlen($nomProjet, 'UTF-8') > self::NOMPROJ_LENGTH) {
             throw new InvalidArgumentException(sprintf(
                 "nom du projet invalide, supérieur à %d caractères.",
                 self::NOMPROJ_LENGTH
             ));
+        }
+    }
+
+    private static function assertNombrePagesIsValid(?int $nombrePages): void {
+        // Test si le nombre de pages est valide (nul ou positif)
+        if (!is_null($nombrePages) && $nombrePages < 0) {
+            throw new InvalidArgumentException(
+                "nombre de pages invalide, est négatif"
+            );
         }
     }
 

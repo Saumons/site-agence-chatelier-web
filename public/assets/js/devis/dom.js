@@ -1,14 +1,17 @@
-import { PROJECT_TYPES } from './config.js';
-
 /**
  * Références DOM principales du simulateur.
+ *
+ * `panels` est construit en lisant directement les panneaux déjà
+ * rendus côté serveur (devis.php génère un `.quote__panel` par type
+ * de projet issu de `type_projet`) : ce module n'a donc pas besoin de
+ * connaître la liste des types de projet au moment de son import.
  *
  * @type {Object}
  */
 export const dom = {
     form: document.getElementById('quote-form'),
     tabs: document.querySelectorAll('.quote__tab'),
-    projectInput: document.getElementById('project-type-input'),
+    projetInput: document.getElementById('projet-type-input'),
     commonOptions: document.getElementById('common-options'),
     summaryDays: document.getElementById('summary-days'),
     summaryPrice: document.getElementById('summary-price'),
@@ -20,10 +23,8 @@ export const dom = {
     contactFieldWrappers: document.querySelectorAll('[data-contact-field]'),
 
     panels: Object.fromEntries(
-        Object.keys(PROJECT_TYPES).map((type) => [
-            type,
-            document.getElementById(`panel-${type}`)
-        ])
+        Array.from(document.querySelectorAll('.quote__panel'))
+            .map((panel) => [panel.id.replace(/^panel-/, ''), panel])
     )
 };
 

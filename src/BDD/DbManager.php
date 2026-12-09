@@ -7,6 +7,7 @@ use App\BDD\entity\ContactFormEntity;
 use App\BDD\entity\DevisFormEntity;
 use App\BDD\entity\PersonneEntity;
 use App\BDD\entity\OptionEntity;
+use App\BDD\entity\TypeProjetEntity;
 use App\BDD\exception\DatabaseReadException;
 use App\BDD\exception\DatabaseWriteException;
 use App\enums\DevisFormStatutEnum;
@@ -48,8 +49,8 @@ final class DbManager
     {
         try {
             $sql = "SELECT *
-                        FROM `CONTACT_FORM` cf
-                        JOIN PERSONNE p
+                        FROM `contact_form` cf
+                        JOIN personne p
                             ON cf.emailPersonne = p.email";
 
             $stmt = $this->connexion->prepare($sql);
@@ -104,8 +105,8 @@ final class DbManager
     {
         try {
             $sql = "SELECT *
-                        FROM `CONTACT_FORM` cf
-                        JOIN PERSONNE p
+                        FROM `contact_form` cf
+                        JOIN personne p
                             ON cf.emailPersonne = p.email
                         WHERE idContact = :idContact";
 
@@ -170,12 +171,12 @@ final class DbManager
                                 o.type AS typeOption,
                                 o.nbJourHomme,
                                 do.compteur
-                        FROM DEVIS_FORM df
-                        JOIN PERSONNE p
+                        FROM devis_form df
+                        JOIN personne p
                             ON p.email = df.emailPersonne
-                        LEFT JOIN DEVIS_OPTION do
+                        LEFT JOIN devis_option do
                             ON do.idDevis = df.idDevis
-                        LEFT JOIN `OPTION` o
+                        LEFT JOIN `option` o
                             ON o.idOption = do.idOption";
             $stmt = $this->connexion->prepare($sql);
             $stmt->execute();
@@ -202,6 +203,9 @@ final class DbManager
                         type: $enumType,
                         nomProjet: $ligne['nomProjet'],                                     // nullable
                         descriptionProjet: (string)$ligne['descriptionProjet'],
+                        nombrePages: $ligne['nombrePages'] !== null
+                            ? (int)$ligne['nombrePages']
+                            : null,
                         statut: $enumStatut,
                         infoComplementaire: $ligne['informationComplementaire'],            // nullable
                         personne: new PersonneEntity(
@@ -272,12 +276,12 @@ final class DbManager
                             o.type AS typeOption,
                             o.nbJourHomme,
                             do.compteur
-                    FROM DEVIS_FORM df
-                    JOIN PERSONNE p
+                    FROM devis_form df
+                    JOIN personne p
                         ON p.email = df.emailPersonne
-                    LEFT JOIN DEVIS_OPTION do
+                    LEFT JOIN devis_option do
                         ON do.idDevis = df.idDevis
-                    LEFT JOIN `OPTION` o
+                    LEFT JOIN `option` o
                         ON o.idOption = do.idOption
                     WHERE df.idDevis = :idDevis";
 
@@ -315,6 +319,9 @@ final class DbManager
                         type: $enumType,
                         nomProjet: $ligne['nomProjet'],                                         // nullable
                         descriptionProjet: (string)$ligne['descriptionProjet'],
+                        nombrePages: $ligne['nombrePages'] !== null
+                            ? (int)$ligne['nombrePages']
+                            : null,
                         statut: $enumStatut,
                         infoComplementaire: $ligne['informationComplementaire'],                // nullable
                         personne: new PersonneEntity(
@@ -376,14 +383,20 @@ final class DbManager
 
     /**
      * Récupère tous les enregistrements de la
-     * table OPTION
+     * table OPTION, y compris leur quantité par défaut de catalogue
+     * (`compteurParDefaut`).
+     *
+     * nbAttribut n'est volontairement jamais renseigné ici : il ne
+     * porte de sens que pour une option déjà attachée à un devis
+     * précis (voir findAllDevisForm/findDevisFormById), jamais pour
+     * une ligne brute du catalogue.
      *
      * @return OptionEntity[] liste des options (OptionEntity)
      */
     public function findAllOption(): array
     {
         try {
-            $sql = "SELECT * FROM `OPTION`";
+            $sql = "SELECT * FROM `option`";
             $stmt = $this->connexion->prepare($sql);
             $stmt->execute();
             $optionsData = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -405,6 +418,7 @@ final class DbManager
                     nbJourHomme: (float)$option['nbJourHomme'],
                     type: $enumTypeOption,
                     idOption: (int)$option['idOption'],
+                    // Quantité par défaut de catalogue ; null = option non quantifiable.
                     compteurParDefaut: $option['compteurParDefaut'] !== null
                         ? (int)$option['compteurParDefaut']
                         : null,
@@ -432,7 +446,8 @@ final class DbManager
 
     /**
      * Récupère un enregistrement de la table OPTION
-     * à partir de son identifiant
+     * à partir de son identifiant, y compris sa quantité par défaut
+     * de catalogue (`compteurParDefaut`, voir findAllOption).
      *
      * @param int $idOption identifiant de l'option
      * @return OptionEntity|null Option ou null si pas trouvé
@@ -440,7 +455,7 @@ final class DbManager
     public function findOptionById(int $idOption): ?OptionEntity
     {
         try {
-            $sql = "SELECT * FROM `OPTION`
+            $sql = "SELECT * FROM `option`
                     WHERE idOption = :idOption";
             $stmt = $this->connexion->prepare($sql);
             $stmt->execute(["idOption" => $idOption]);
@@ -464,6 +479,7 @@ final class DbManager
                     nbJourHomme: (float)$optionData['nbJourHomme'],
                     type: $enumTypeOption,
                     idOption: (int)$optionData['idOption'],
+                    // Quantité par défaut de catalogue ; null = option non quantifiable.
                     compteurParDefaut: $optionData['compteurParDefaut'] !== null
                         ? (int)$optionData['compteurParDefaut']
                         : null,
@@ -489,6 +505,120 @@ final class DbManager
 
     #endregion
 
+    #region TYPE_PROJET
+
+    /**
+     * Récupère tous les enregistrements de la table TYPE_PROJET
+     * dans l'ordre croissant des poids de base (du moins chère au
+     * plus chère).
+     *
+     * @return TypeProjetEntity[] liste des types de projet
+     */
+    public function findAllTypeProjet(): array
+    {
+        try {
+            $sql = "SELECT * FROM `type_projet`
+                    ORDER BY poidsBase ASC";
+            $stmt = $this->connexion->prepare($sql);
+            $stmt->execute();
+            $typesData = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            $types = [];
+            foreach ($typesData as $type) {
+                $types[] = $this->hydrateTypeProjet($type);
+            }
+            return $types;
+
+        } catch (PDOException $e) {
+
+            error_log(
+                sprintf(
+                    "[%s] Erreur lecture TYPE_PROJET (findAll) : %s",
+                    date(DbManager::DATE_FORMAT),
+                    $e->getMessage()
+                )
+            );
+
+            throw new DatabaseReadException(
+                'Erreur impossible de lire les données des types de projet.',
+                0,
+                $e
+            );
+        }
+    }
+
+    /**
+     * Récupère un enregistrement de la table TYPE_PROJET à partir de
+     * son code ('vitrine', 'commerce', 'webApp').
+     *
+     * @param string $code code du type de projet
+     * @return TypeProjetEntity|null Type de projet ou null si pas trouvé
+     */
+    public function findTypeProjetByCode(string $code): ?TypeProjetEntity
+    {
+        try {
+            $sql = "SELECT * FROM `type_projet`
+                    WHERE code = :code";
+            $stmt = $this->connexion->prepare($sql);
+            $stmt->execute(['code' => $code]);
+            $typeData = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (empty($typeData)) {
+                return null;
+            }
+
+            return $this->hydrateTypeProjet($typeData);
+
+        } catch (PDOException $e) {
+
+            error_log(
+                sprintf(
+                    "[%s] Erreur lecture TYPE_PROJET (code:{$code}) : %s",
+                    date(DbManager::DATE_FORMAT),
+                    $e->getMessage()
+                )
+            );
+
+            throw new DatabaseReadException(
+                "Erreur impossible de lire les données du type de projet code:{$code}",
+                0,
+                $e
+            );
+        }
+    }
+
+    /**
+     * Hydrate une ligne `type_projet` en TypeProjetEntity. `code` est
+     * converti en DevisFormTypeEnum : même garde-fou que pour les
+     * autres enums de ce fichier en cas de valeur incohérente en
+     * base. Les deux champs de pagination sont soit tous null, soit
+     * tous renseignés (contrainte vérifiée par TypeProjetEntity
+     * lui-même).
+     *
+     * @param array<string,mixed> $ligne
+     */
+    private function hydrateTypeProjet(array $ligne): TypeProjetEntity
+    {
+        $enumCode = DevisFormTypeEnum::tryFrom((string)$ligne['code']);
+
+        if ($enumCode === null) {
+            throw new DatabaseReadException(
+                "Le code {$ligne['code']} est invalide pour un type de projet."
+            );
+        }
+
+        return new TypeProjetEntity(
+            code: $enumCode,
+            libelle: (string)$ligne['libelle'],
+            poidsBase: (float)$ligne['poidsBase'],
+            tauxJournalier: (float)$ligne['tauxJournalier'],
+            pagesIncluses: $ligne['pagesIncluses'] !== null ? (int)$ligne['pagesIncluses'] : null,
+            poidsParPage: $ligne['poidsParPage'] !== null ? (float)$ligne['poidsParPage'] : null,
+        );
+    }
+
+    #endregion
+
     #region PERSONNE
 
     /**
@@ -499,7 +629,7 @@ final class DbManager
     public function findAllPersonne(): array
     {
         try {
-            $sql = "SELECT * FROM `PERSONNE`";
+            $sql = "SELECT * FROM `personne`";
             $stmt = $this->connexion->prepare($sql);
             $stmt->execute();
             $personnesData = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -542,7 +672,7 @@ final class DbManager
     public function findPersonneByEmail(string $mailPersonne): ?PersonneEntity
     {
         try {
-            $sql = "SELECT * FROM `PERSONNE`
+            $sql = "SELECT * FROM `personne`
                     WHERE email = :mailPersonne";
             $stmt = $this->connexion->prepare($sql);
             $stmt->execute(["mailPersonne" => $mailPersonne]);
@@ -604,7 +734,7 @@ final class DbManager
                 $this->insertPersonne($personne);
             }
 
-            $sql = "INSERT INTO `CONTACT_FORM` (objet, message, emailPersonne)
+            $sql = "INSERT INTO `contact_form` (objet, message, emailPersonne)
                             VALUES (:objet, :message, :emailPersonne)";
             $this->connexion
                 ->prepare($sql)
@@ -660,16 +790,17 @@ final class DbManager
                 $this->insertPersonne($personne);
             }
 
-            $sql = "INSERT INTO `DEVIS_FORM` (type, nomProjet, descriptionProjet,
+            $sql = "INSERT INTO `devis_form` (type, nomProjet, descriptionProjet, nombrePages,
                                         informationComplementaire, statut, emailPersonne)
-                                    VALUES (:type,:nomProjet,:descriptionProjet,:informationComplementaire,
-                                            :statut, :emailPersonne);";
+                                    VALUES (:type,:nomProjet,:descriptionProjet,:nombrePages,
+                                            :informationComplementaire,:statut, :emailPersonne);";
             $this->connexion
                 ->prepare($sql)
                 ->execute([
                     'type' => $devisForm->getType()->value,
                     'nomProjet' => $devisForm->getNomProjet(),                              // nullable
                     'descriptionProjet' => $devisForm->getDescriptionProjet(),
+                    'nombrePages' => $devisForm->getNombrePages(),                          // nullable
                     'informationComplementaire' => $devisForm->getInfoComplementaire(),     // nullable
                     'statut' => $devisForm->getStatut()->value,
                     'emailPersonne' => $email,
@@ -717,7 +848,7 @@ final class DbManager
     {
         try {
 
-            $sql = "INSERT INTO `DEVIS_OPTION` (idDevis, idOption, compteur)
+            $sql = "INSERT INTO `devis_option` (idDevis, idOption, compteur)
                                         VALUES (:idDevis,:idOption,:compteur);";
             $this->connexion
                 ->prepare($sql)
@@ -758,7 +889,7 @@ final class DbManager
     public function insertOption(OptionEntity $option): void
     {
         try {
-            $sql = "INSERT INTO `OPTION` (nom,type,nbJourHomme,compteurParDefaut)
+            $sql = "INSERT INTO `option` (nom,type,nbJourHomme,compteurParDefaut)
                                     VALUES (:nom,:type,:nbJourHomme,:compteurParDefaut);";
             $this->connexion
                 ->prepare($sql)
@@ -800,7 +931,7 @@ final class DbManager
     public function insertPersonne(PersonneEntity $personne): void
     {
         try {
-            $sql = "INSERT INTO `PERSONNE` (email,nom,prenom,tel,estMorale)
+            $sql = "INSERT INTO `personne` (email,nom,prenom,tel,estMorale)
                                 VALUES (:email,:nom,:prenom,:tel,:estMorale);";
             $this->connexion
                 ->prepare($sql)
