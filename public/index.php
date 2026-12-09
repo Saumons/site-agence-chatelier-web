@@ -36,7 +36,7 @@ require __DIR__ . '/../templates/header.php';
             Notre Équipe
         </h2>
         <article class="main__article card-member">
-            <img class="card-member__image" src="./assets/images/placeholders/avatar.png" alt="Falafel Picard">
+            <img class="card-member__image" src="./assets/images/placeholders/raph1.jpg" alt="Falafel Picard">
             <div class="card-member__texts">
                 <h3 class="card-member__name">Raphael Girard</h3>
                 <p class="card-member__description">Responsable du développement back-end et membre fondateur de Chat’elier Web.</p>
@@ -52,7 +52,7 @@ require __DIR__ . '/../templates/header.php';
         </article>
 
         <article class="main__article card-member">
-            <img class="card-member__image" src="./assets/images/placeholders/avatar.png" alt="Eydan Gannot">
+            <img class="card-member__image" src="./assets/images/placeholders/eydan.jpg" alt="Eydan Gannot">
             <div class="card-member__texts">
                 <h3 class="card-member__name">Eydan Gannot</h3>
                 <p class="card-member__description">Responsable graphiste et membre fondateur de Chat’elier Web.</p>
