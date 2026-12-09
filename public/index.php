@@ -44,7 +44,7 @@ require __DIR__ . '/../templates/header.php';
         </article>
 
         <article class="main__article card-member card-member--inverted">
-            <img class="card-member__image" src="./assets/images/placeholders/avatar.png" alt="Clovis Jouanneau">
+            <img class="card-member__image" src="./assets/images/placeholders/clovis.jpg" alt="Clovis Jouanneau">
             <div class="card-member__texts">
                 <h3 class="card-member__name">Clovis Jouanneau</h3>
                 <p class="card-member__description">Responsable git et membre fondateur de Chat’elier Web.</p>
@@ -60,7 +60,7 @@ require __DIR__ . '/../templates/header.php';
         </article>
 
         <article class="main__article card-member card-member--inverted">
-            <img class="card-member__image" src="./assets/images/placeholders/avatar.png" alt="Dorian Adam">
+            <img class="card-member__image" src="./assets/images/placeholders/dorian.jpg" alt="Dorian Adam">
             <div class="card-member__texts">
                 <h3 class="card-member__name">Dorain Adam</h3>
                 <p class="card-member__description">Responsable du développement front-end et membre fondateur de Chat’elier Web.</p>

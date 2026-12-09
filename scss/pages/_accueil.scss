@@ -1,5 +1,12 @@
 .card-member {
 
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: #dfdbdb;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -85,5 +92,7 @@
 .main .main__section--projects {
   margin-right: 0;
   margin-left: 0;
-  background-color: #C2BBBB;
+  background-color: #EDE5E5;
 }
+
+//#EDE5E5 #C2BBBB
