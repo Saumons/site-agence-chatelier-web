@@ -19,16 +19,17 @@ require __DIR__ . '/../templates/header.php';
     </header>
 
     <section class="main__section">
-        <div class="main__cards">
-            <article class="main__article card-project">
-                <img class="card-project__image" src="./assets/images/placeholders/landscape.jpg" alt="ddtm">
-                <div class="card-project__texte">
-                    <h3 class="card-project__name">Projet de la DDTM</h3>
-                    <p class="card-project__description">
+        <div class="main__projet">
+            <article class="main__article card-realisation">
+                <img class="card-realisation__image" src="./assets/images/placeholders/landscape.jpg" alt="ddtm">
+                <div class="card-realisation__texte">
+                    <h3 class="card-realisation__name">Projet de la DDTM</h3>
+                    <p class="card-realisation__description">
                         Mise en place d'une base données à partir de tableurs.
                         <br>
                         Réalisation d'une application de web avec des fonctionnalités de consultations et de gestion de données.
                     </p>
+                    <button class="card-realisation__voir-plus">Voir plus</button>
                 </div>
             </article>
         </div>
@@ -36,16 +37,17 @@ require __DIR__ . '/../templates/header.php';
     </section>
 
     <section class="main__section">
-        <div class="main__cards">
-            <article class="main__article card-project">
-                <img class="card-project__image" src="./assets/images/placeholders/landscape.jpg" alt="ddtm">
-                <div class="card-project__texte">
-                    <h3 class="card-project__name">Site vitrine de la lorgnette</h3>
-                    <p class="card-project__description">
+        <div class="main__projet">
+            <article class="main__article card-realisation--reverse">
+                <img class="card-realisation__image" src="./assets/images/placeholders/landscape.jpg" alt="ddtm">
+                <div class="card-realisation__texte">
+                    <h3 class="card-realisation__name">Site vitrine de la lorgnette</h3>
+                    <p class="card-realisation__description">
                         L'association du théâtre de la lorgnette est un organisme basé à Fontnay-le-compte
                         <br>
                         Elle propose un certain nombre de prestations .....
                     </p>
+                    <button class="card-realisation__voir-plus">Voir plus</button>
                 </div>
             </article>
         </div>

@@ -1,3 +1,85 @@
-.card-projet{
-    border: 1rem;
+.main__projet {
+    display: grid;
+    grid-auto-columns: 1fr 1fr;
+    grid-column: 1/1;
+}
+
+
+.card-realisation {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+
+
+    &__image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    &__texte {
+        padding: 3%;
+    }
+
+    &__name {
+        padding-bottom: 3%;
+    }
+
+    &__description{
+        padding-bottom: 1rem;
+    }
+
+    &__voir-plus {
+        line-height: 1;
+        background-color: black;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+        gap: 0.35em;
+        padding: 0.75em 1em;
+        padding-right: 1.25em;
+        color: #ddd9d9;
+        border: 2px solid transparent;
+        font-weight: 700;
+        border-radius: 2em;
+        font-size: 1rem;
+    }
+}
+
+.card-realisation--reverse {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #ffffff;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+}
+
+@media screen and (min-width: 601px) {
+    .card-realisation {
+        display: flex;
+        flex-direction: row;
+
+        &__image {
+            max-width: 50%;
+            height: auto;
+        }
+
+        &__texte {
+            padding: 3%;
+            align-self: center;
+        }
+    }
+
+    .card-realisation--reverse {
+        display: flex;
+        flex-direction: row-reverse;
+    }
 }
