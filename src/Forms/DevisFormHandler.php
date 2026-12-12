@@ -8,6 +8,8 @@ use App\BDD\entity\PersonneEntity;
 use App\BDD\exception\DatabaseWriteException;
 use App\enums\DevisFormStatutEnum;
 use App\enums\DevisFormTypeEnum;
+use App\Mail\exception\MailTemplateException;
+use App\Mail\MailTemplateRenderer;
 use App\Manager\OptionManager;
 use App\Manager\ProjetTypeManager;
 use InvalidArgumentException;
@@ -71,7 +73,10 @@ class DevisFormHandler
 
         // Un échec d'envoi de mail ne doit jamais faire perdre une
         // demande déjà enregistrée en base : best-effort, logué.
-        $this->sendConfirmationEmail($contactData, $devisForm);
+        // Les deux mails (notification interne / accusé de réception
+        // client) sont indépendants : l'échec de l'un n'empêche pas
+        // la tentative de l'autre.
+        $this->sendNotificationEmails($contactData, $devisForm);
     }
 
     #region EXTRACT
@@ -423,44 +428,119 @@ class DevisFormHandler
     #region PRIVATE METHOD
 
     /**
-     * Envoi best-effort : un échec ici ne doit jamais annuler une
-     * demande de devis déjà persistée en base.
+     * Envoie, indépendamment l'un de l'autre, la notification interne
+     * (vers MAIL_ADDRESS, avec Reply-To sur l'email du client) et
+     * l'accusé de réception au client (depuis MAIL_ADDRESS).
+     *
+     * Best-effort : l'échec de l'un n'empêche pas la tentative de
+     * l'autre, et aucun des deux ne doit jamais annuler une demande
+     * de devis déjà persistée en base (voir handle()).
      */
-    private function sendConfirmationEmail(array $contactData, DevisFormEntity $devisForm): void
+    private function sendNotificationEmails(array $contactData, DevisFormEntity $devisForm): void
     {
+        $mailAddress = $_ENV['MAIL_ADDRESS'] ?? '';
+        $renderer = new MailTemplateRenderer(__DIR__ . '/../../resources/mail/devis-emails.json');
+        $placeholders = $this->buildEmailPlaceholders($contactData, $devisForm);
+
+        $this->sendInternalNotification($mailAddress, $contactData['email'], $renderer, $placeholders);
+        $this->sendClientAcknowledgement($mailAddress, $contactData['email'], $renderer, $placeholders);
+    }
+
+    /**
+     * @return array<string,string>
+     */
+    private function buildEmailPlaceholders(array $contactData, DevisFormEntity $devisForm): array
+    {
+        $nomProjet = $devisForm->getNomProjet();
+
+        // Libellé lisible ("Site vitrine") plutôt que le code brut de
+        // l'enum ("vitrine") ; repli sur le code si, de façon très
+        // improbable, le type n'est plus trouvé en base entre la
+        // validation du formulaire et l'envoi du mail.
+        $typeLibelle = $this->projetTypeManager->findByCode($devisForm->getType()->value)?->getLibelle()
+            ?? $devisForm->getType()->value;
+
+        return [
+            'client_email' => htmlspecialchars($contactData['email']),
+            'project_type' => htmlspecialchars($typeLibelle),
+            'project_mention' => $nomProjet !== null
+                ? sprintf(' — projet « %s »', htmlspecialchars($nomProjet))
+                : '',
+            // Pas d'échappement HTML ici : utilisé uniquement dans un
+            // Subject (texte brut, jamais rendu comme du HTML).
+            'project_suffix' => $nomProjet !== null
+                ? sprintf(' — %s', $nomProjet)
+                : '',
+        ];
+    }
+
+    /**
+     * @param array<string,string> $placeholders
+     */
+    private function sendInternalNotification(
+        string $mailAddress,
+        string $clientEmail,
+        MailTemplateRenderer $renderer,
+        array $placeholders
+    ): void {
         try {
-            $mail = new PHPMailer(true);
-            $mail->isSMTP();
-            $mail->Host = $_ENV['MAIL_HOST'] ?? '';
-            $mail->SMTPAuth = true;
-            $mail->Username = $_ENV['MAIL_USERNAME'] ?? '';
-            $mail->Password = $_ENV['MAIL_PASSWORD'] ?? '';
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            $mail->Port = (int)($_ENV['MAIL_PORT'] ?? 587);
+            ['subject' => $subject, 'body' => $body] = $renderer->render('internal_notification', $placeholders);
 
-            $mail->setFrom('noreply@chatelier-web.fr', 'Châtelier Web');
-            $mail->addAddress('chatelier-web@outlook.fr', 'Châtelier');
-            $mail->addReplyTo($contactData['email']);
-
-            $nomProjet = $devisForm->getNomProjet();
-
-            $mail->isHTML(true);
-            $mail->Subject = $nomProjet !== null
-                ? sprintf('Nouvelle demande de devis — %s', $nomProjet)
-                : 'Nouvelle demande de devis';
-            $mail->Body = sprintf(
-                '<p>Nouvelle demande de devis de <strong>%s</strong> (%s)%s.</p>',
-                htmlspecialchars($contactData['email']),
-                htmlspecialchars($devisForm->getType()->value),
-                $nomProjet !== null
-                    ? sprintf(' — projet « %s »', htmlspecialchars($nomProjet))
-                    : ''
-            );
+            $mail = $this->createMailer();
+            $mail->setFrom($mailAddress, 'Devis');
+            $mail->addAddress($mailAddress);
+            $mail->addReplyTo($clientEmail);
+            $mail->Subject = $subject;
+            $mail->Body = $body;
 
             $mail->send();
-        } catch (PHPMailerException $e) {
-            error_log('[DevisFormHandler] Échec envoi mail : ' . $e->getMessage());
+        } catch (PHPMailerException|MailTemplateException $e) {
+            error_log('[DevisFormHandler] Échec envoi notification interne : ' . $e->getMessage());
         }
+    }
+
+    /**
+     * @param array<string,string> $placeholders
+     */
+    private function sendClientAcknowledgement(
+        string $mailAddress,
+        string $clientEmail,
+        MailTemplateRenderer $renderer,
+        array $placeholders
+    ): void {
+        try {
+            ['subject' => $subject, 'body' => $body] = $renderer->render('client_acknowledgement', $placeholders);
+
+            $mail = $this->createMailer();
+            $mail->setFrom($mailAddress, 'Châtelier Web');
+            $mail->addAddress($clientEmail);
+            $mail->Subject = $subject;
+            $mail->Body = $body;
+
+            $mail->send();
+        } catch (PHPMailerException|MailTemplateException $e) {
+            error_log('[DevisFormHandler] Échec envoi accusé de réception : ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Configuration SMTP commune aux deux mails (voir .env : MAIL_HOST,
+     * MAIL_USERNAME, MAIL_PASSWORD, MAIL_PORT). From/To/Subject/Body
+     * restent à la charge de chaque appelant.
+     */
+    private function createMailer(): PHPMailer
+    {
+        $mail = new PHPMailer(true);
+        $mail->isSMTP();
+        $mail->Host = $_ENV['MAIL_HOST'] ?? '';
+        $mail->SMTPAuth = true;
+        $mail->Username = $_ENV['MAIL_USERNAME'] ?? '';
+        $mail->Password = $_ENV['MAIL_PASSWORD'] ?? '';
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port = (int)($_ENV['MAIL_PORT'] ?? 587);
+        $mail->isHTML(true);
+
+        return $mail;
     }
 
     #endregion
