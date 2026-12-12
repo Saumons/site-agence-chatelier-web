@@ -9,7 +9,7 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
 <!-- background -->
-<img class="page-background page-background--accueil" src="assets/images/svg/fonds/accueil.svg" alt="">
+<img class="page-background page-background--accueil" src="assets/images/svg/fonds/nosRealisations.svg" alt="">
 
 <main class="main main--home main--clipboard">
 
