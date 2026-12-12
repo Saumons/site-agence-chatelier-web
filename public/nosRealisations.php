@@ -47,7 +47,10 @@ require __DIR__ . '/../templates/header.php';
                         <br>
                         Elle propose un certain nombre de prestations .....
                     </p>
-                    <button class="card-realisation__voir-plus">Voir plus</button>
+                    <div class="card-realisation__btn">
+                        <button class="card-realisation__voir-plus">Voir plus</button>
+                    </div>
+
                 </div>
             </article>
         </div>
