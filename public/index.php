@@ -13,7 +13,7 @@ require __DIR__ . '/../templates/header.php';
     <main class="main main--home">
         <header class="main__header">
             <h1 class="main__title">
-                Chat'elier <span class="main__title--alt">Web</span>
+                Chat'elier Web
             </h1>
             <h2 class="main__subtitle">
                 Des projets agiles, des résultats au poil
@@ -21,7 +21,7 @@ require __DIR__ . '/../templates/header.php';
         </header>
 
         <section class="main__section main__section--identity">
-            <h2 class="section__title section__title--underline">
+            <h2 class="main__subtitle">
                 Qui sommes-nous ?
             </h2>
             <p class="main__paragraph">
@@ -44,7 +44,7 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <section class="main__section main__section--team">
-            <h2 class="section__title section__title--underline">
+            <h2 class="main__subtitle">
                 Notre Équipe
             </h2>
             <article class="main__article card-member">
@@ -97,7 +97,7 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <section class="main__section main__section--engagements">
-            <h2 class="section__title section__title--underline">
+            <h2 class="main__subtitle">
                 Nos Engagements
             </h2>
             <p class="main__paragraph">
@@ -121,7 +121,7 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <section class="main__section main__section--projects">
-            <h2 class="section__title section__title--underline">
+            <h2 class="main__subtitle">
                 Nos Projets
             </h2>
             <div class="main__cards">
@@ -150,7 +150,7 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <section class="main__section main__section--services">
-            <h2 class="section__title section__title--underline">
+            <h2 class="main__subtitle">
                 Nos Services
             </h2>
             <div class="main__cards">
