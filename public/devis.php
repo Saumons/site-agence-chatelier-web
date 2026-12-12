@@ -21,6 +21,60 @@ $jsonFlags = JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS |
 
 /*
 |--------------------------------------------------------------------------
+| Erreurs de validation + saisie précédente (DevisFormHandler, via
+| traitementDevis.php : $_SESSION['devis_errors']/['devis_old_input']).
+|--------------------------------------------------------------------------
+|
+| Localisées par champ quand un champ HTML statique existe pour les
+| recevoir. Le type de projet, le nombre de pages et les options sont
+| entièrement injectés par le JS (voir assets/js/devis/) : aucun champ
+| statique où les ancrer, donc affichées dans le bandeau générique
+| existant, aux côtés de $_SESSION['devis_error'].
+*/
+$fieldErrors = $_SESSION['devis_errors'] ?? [];
+$oldInput = $_SESSION['devis_old_input'] ?? [];
+unset($_SESSION['devis_errors'], $_SESSION['devis_old_input']);
+
+$jsManagedFields = ['projet_type', 'pages_count', 'options', 'options_qty'];
+$genericFieldErrors = array_intersect_key($fieldErrors, array_flip($jsManagedFields));
+$inlineFieldErrors = array_diff_key($fieldErrors, $genericFieldErrors);
+
+/** Message d'erreur localisé pour un champ (chaîne vide si aucune erreur). */
+function quoteFieldError(array $errors, string $field): string
+{
+    if (!isset($errors[$field])) {
+        return '';
+    }
+
+    return sprintf(
+            '<p class="quote__field-error" id="%s-error">%s</p>',
+            htmlspecialchars($field),
+            htmlspecialchars($errors[$field])
+    );
+}
+
+/** Attribut class="..." à ajouter sur un champ en erreur (chaîne vide sinon). */
+function quoteInvalidAttr(array $errors, string $field): string
+{
+    return isset($errors[$field]) ? ' class="quote__input--invalid"' : '';
+}
+
+/** Attribut aria-describedby pointant vers le message d'erreur, si présent. */
+function quoteAriaDescribedBy(array $errors, string $field): string
+{
+    return isset($errors[$field])
+            ? sprintf(' aria-describedby="%s-error"', htmlspecialchars($field))
+            : '';
+}
+
+/** Valeur précédemment saisie pour un champ texte (échappée), vide si absente. */
+function quoteOldValue(array $oldInput, string $field): string
+{
+    return htmlspecialchars((string)($oldInput[$field] ?? ''));
+}
+
+/*
+|--------------------------------------------------------------------------
 | Types de projet — Presentation Layer -> Business Layer
 |--------------------------------------------------------------------------
 |
@@ -128,13 +182,20 @@ if (!$fatalError) {
             </p>
         <?php else : ?>
 
-            <?php if (!empty($_SESSION['devis_error'])) : ?>
-                <p class="quote__error">
-                    <?php
-                    echo htmlspecialchars($_SESSION['devis_error']);
-                    unset($_SESSION['devis_error']);
-                    ?>
-                </p>
+            <?php if (!empty($_SESSION['devis_error']) || !empty($genericFieldErrors)) : ?>
+                <div class="quote__error">
+                    <?php if (!empty($_SESSION['devis_error'])) : ?>
+                        <p>
+                            <?php
+                            echo htmlspecialchars($_SESSION['devis_error']);
+                            unset($_SESSION['devis_error']);
+                            ?>
+                        </p>
+                    <?php endif; ?>
+                    <?php foreach ($genericFieldErrors as $message) : ?>
+                        <p><?php echo htmlspecialchars($message); ?></p>
+                    <?php endforeach; ?>
+                </div>
             <?php endif; ?>
 
             <?php if ($optionsLoadFailed) : ?>
@@ -186,6 +247,7 @@ if (!$fatalError) {
 
                             <div class="quote__field">
                                 <label for="nom_projet">Nom du projet</label>
+                                <?php echo quoteFieldError($inlineFieldErrors, 'nom_projet'); ?>
                                 <input
                                         type="text"
                                         id="nom_projet"
@@ -193,6 +255,9 @@ if (!$fatalError) {
                                         maxlength="50"
                                         autocomplete="off"
                                         placeholder="Ex. Refonte du site vitrine"
+                                        value="<?php echo quoteOldValue($oldInput, 'nom_projet'); ?>"
+                                        <?php echo quoteInvalidAttr($inlineFieldErrors, 'nom_projet'); ?>
+                                        <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'nom_projet'); ?>
                                 >
                             </div>
 
@@ -200,6 +265,7 @@ if (!$fatalError) {
                                 <label for="description_projet">
                                     Description du projet <abbr title="champ requis">*</abbr>
                                 </label>
+                                <?php echo quoteFieldError($inlineFieldErrors, 'description_projet'); ?>
                                 <textarea
                                         id="description_projet"
                                         name="description_projet"
@@ -207,7 +273,9 @@ if (!$fatalError) {
                                         maxlength="1000"
                                         required
                                         placeholder="En quelques phrases&nbsp;: objectif du projet, contexte, public visé…"
-                                ></textarea>
+                                            <?php echo quoteInvalidAttr($inlineFieldErrors, 'description_projet'); ?>
+                                        <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'description_projet'); ?>
+                                    ><?php echo quoteOldValue($oldInput, 'description_projet'); ?></textarea>
                             </div>
                         </fieldset>
 
@@ -262,6 +330,8 @@ if (!$fatalError) {
                                     Je fais cette demande en tant que&nbsp;:
                                 </legend>
 
+                                <?php echo quoteFieldError($inlineFieldErrors, 'contact_type'); ?>
+
                                 <noscript>
                                     <p class="quote__noscript-note">
                                         JavaScript est désactivé&nbsp;: le formulaire reste configuré pour une demande
@@ -278,7 +348,7 @@ if (!$fatalError) {
                                                 name="contact_type"
                                                 value="particulier"
                                                 class="quote__contact-type-input"
-                                                checked
+                                                <?php echo ($oldInput['contact_type'] ?? 'particulier') === 'particulier' ? 'checked' : ''; ?>
                                         >
                                         <span class="quote__contact-type-content">
                     <span class="quote__contact-type-icon" aria-hidden="true">
@@ -302,6 +372,7 @@ if (!$fatalError) {
                                                 name="contact_type"
                                                 value="entreprise"
                                                 class="quote__contact-type-input"
+                                                <?php echo ($oldInput['contact_type'] ?? '') === 'entreprise' ? 'checked' : ''; ?>
                                         >
                                         <span class="quote__contact-type-content">
                     <span class="quote__contact-type-icon" aria-hidden="true">
@@ -321,55 +392,82 @@ if (!$fatalError) {
                             </fieldset>
 
                             <!-- Valeur simple à exploiter côté PHP : '1' = personne morale, '0' = personne physique.
-                                 Recalculée et revalidée côté serveur à partir de contact_type. -->
-                            <input type="hidden" name="est_morale" id="est-morale-input" value="0">
+                                 Recalculée et revalidée côté serveur à partir de contact_type. Valeur initiale
+                                 alignée sur la saisie précédente ; le JS la recalcule de toute façon au chargement
+                                 (voir changeContactType() dans devis.js) et à chaque changement de sélection. -->
+                            <input type="hidden" name="est_morale" id="est-morale-input"
+                                   value="<?php echo ($oldInput['contact_type'] ?? '') === 'entreprise' ? '1' : '0'; ?>">
 
                             <div class="quote__field-grid">
                                 <!-- Particulier -->
                                 <div class="quote__field" data-contact-field data-contact-group="particulier">
                                     <label for="lastname">Nom de famille <abbr title="champ requis">*</abbr></label>
-                                    <input type="text" id="lastname" name="lastname" autocomplete="family-name" required>
+                                    <?php echo quoteFieldError($inlineFieldErrors, 'lastname'); ?>
+                                    <input type="text" id="lastname" name="lastname" autocomplete="family-name" required
+                                           value="<?php echo quoteOldValue($oldInput, 'lastname'); ?>"
+                                            <?php echo quoteInvalidAttr($inlineFieldErrors, 'lastname'); ?>
+                                            <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'lastname'); ?>>
                                 </div>
 
                                 <div class="quote__field" data-contact-field data-contact-group="particulier">
                                     <label for="firstname">Prénom <abbr title="champ requis">*</abbr></label>
-                                    <input type="text" id="firstname" name="firstname" autocomplete="given-name" required>
+                                    <?php echo quoteFieldError($inlineFieldErrors, 'firstname'); ?>
+                                    <input type="text" id="firstname" name="firstname" autocomplete="given-name" required
+                                           value="<?php echo quoteOldValue($oldInput, 'firstname'); ?>"
+                                            <?php echo quoteInvalidAttr($inlineFieldErrors, 'firstname'); ?>
+                                            <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'firstname'); ?>>
                                 </div>
 
                                 <!-- Entreprise / Organisation (masqué par défaut : "particulier" est le type initial) -->
                                 <div class="quote__field" data-contact-field data-contact-group="entreprise" hidden>
                                     <label for="company_name">Nom de l'entreprise ou de l'organisation <abbr
                                                 title="champ requis">*</abbr></label>
+                                    <?php echo quoteFieldError($inlineFieldErrors, 'company_name'); ?>
                                     <input type="text" id="company_name" name="company_name" autocomplete="organization"
-                                           disabled>
+                                           disabled
+                                           value="<?php echo quoteOldValue($oldInput, 'company_name'); ?>"
+                                            <?php echo quoteInvalidAttr($inlineFieldErrors, 'company_name'); ?>
+                                            <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'company_name'); ?>>
                                 </div>
 
                                 <!-- Commun aux deux types -->
                                 <div class="quote__field" data-contact-field>
                                     <label for="email">Adresse e-mail <abbr title="champ requis">*</abbr></label>
-                                    <input type="email" id="email" name="email" autocomplete="email" required>
+                                    <?php echo quoteFieldError($inlineFieldErrors, 'email'); ?>
+                                    <input type="email" id="email" name="email" autocomplete="email" required
+                                           value="<?php echo quoteOldValue($oldInput, 'email'); ?>"
+                                            <?php echo quoteInvalidAttr($inlineFieldErrors, 'email'); ?>
+                                            <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'email'); ?>>
                                 </div>
 
                                 <div class="quote__field" data-contact-field>
                                     <label for="phone">Téléphone</label>
-                                    <input type="tel" id="phone" name="phone" autocomplete="tel">
+                                    <?php echo quoteFieldError($inlineFieldErrors, 'phone'); ?>
+                                    <input type="tel" id="phone" name="phone" autocomplete="tel"
+                                           value="<?php echo quoteOldValue($oldInput, 'phone'); ?>"
+                                            <?php echo quoteInvalidAttr($inlineFieldErrors, 'phone'); ?>
+                                            <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'phone'); ?>>
                                 </div>
 
                                 <!-- Particulier uniquement (un particulier peut vouloir mentionner une société) -->
                                 <div class="quote__field" data-contact-field data-contact-group="particulier">
                                     <label for="company">Société</label>
-                                    <input type="text" id="company" name="company" autocomplete="organization">
+                                    <input type="text" id="company" name="company" autocomplete="organization"
+                                           value="<?php echo quoteOldValue($oldInput, 'company'); ?>">
                                 </div>
                             </div>
 
                             <div class="quote__field quote__field--full">
                                 <label for="notes">Informations complémentaires</label>
+                                <?php echo quoteFieldError($inlineFieldErrors, 'notes'); ?>
                                 <textarea
                                         id="notes"
                                         name="notes"
                                         rows="4"
                                         placeholder="Contenu déjà rédigé, délai souhaité, outils existants, contraintes particulières…"
-                                ></textarea>
+                                            <?php echo quoteInvalidAttr($inlineFieldErrors, 'notes'); ?>
+                                        <?php echo quoteAriaDescribedBy($inlineFieldErrors, 'notes'); ?>
+                                    ><?php echo quoteOldValue($oldInput, 'notes'); ?></textarea>
                             </div>
                         </fieldset>
 

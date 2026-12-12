@@ -78,7 +78,11 @@ const initQuoteSimulator = () => {
         : defaultType;
 
     // --- État du type de demandeur ---
-    let currentContactType = 'particulier';
+    // Lu depuis le radio déjà coché dans le HTML (devis.php restitue la
+    // sélection précédente après une erreur de validation) ; repli sur
+    // 'particulier' si aucun n'est coché.
+    let currentContactType = Array.from(dom.contactTypeInputs).find((input) => input.checked)?.value
+        ?? 'particulier';
 
     /**
      * Récupère les données actuellement présentes dans le formulaire.

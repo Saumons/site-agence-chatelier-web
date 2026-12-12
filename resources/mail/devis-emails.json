@@ -1,7 +1,7 @@
 {
     "internal_notification": {
-        "subject": "Nouvelle demande de devis{{project_suffix}}",
-        "body": "<p>Nouvelle demande de devis de <strong>{{client_email}}</strong> ({{project_type}}){{project_mention}}.</p>"
+        "subject": "Nouvelle demande de devis #{{devis_id}}{{project_suffix}}",
+        "body": "<p><strong>Contact :</strong> {{contact_summary}} — {{client_email}}{{phone_line}}</p><p><strong>Type de projet :</strong> {{project_type}}</p>{{project_name_line}}<p><strong>Description du projet :</strong><br>{{description_projet}}</p>{{pages_line}}<p><strong>Options sélectionnées :</strong></p>{{options_lines_html}}<p><strong>Charge totale estimée :</strong> {{total_days}} j/h</p><p><strong>Prix total estimé :</strong> {{total_price}}</p>{{notes_line}}"
     },
     "client_acknowledgement": {
         "subject": "Nous avons bien reçu votre demande de devis",

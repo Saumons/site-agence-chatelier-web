@@ -508,17 +508,14 @@ final class DbManager
     #region TYPE_PROJET
 
     /**
-     * Récupère tous les enregistrements de la table TYPE_PROJET
-     * dans l'ordre croissant des poids de base (du moins chère au
-     * plus chère).
+     * Récupère tous les enregistrements de la table TYPE_PROJET.
      *
      * @return TypeProjetEntity[] liste des types de projet
      */
     public function findAllTypeProjet(): array
     {
         try {
-            $sql = "SELECT * FROM `type_projet`
-                    ORDER BY poidsBase ASC";
+            $sql = "SELECT * FROM `type_projet`";
             $stmt = $this->connexion->prepare($sql);
             $stmt->execute();
             $typesData = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -774,9 +771,10 @@ final class DbManager
      * Insert un formulaire de devis
      *
      * @param DevisFormEntity $devisForm formulaire de devis à insérer
+     * @return int L'identifiant (idDevis) généré par l'insertion.
      * @throws DatabaseWriteException En cas d'erreur d'écriture en base.
      */
-    public function insertDevisForm(DevisFormEntity $devisForm): void
+    public function insertDevisForm(DevisFormEntity $devisForm): int
     {
         try {
             // Permet de rollback l'insert de personne si l'insert de
@@ -812,6 +810,8 @@ final class DbManager
             }
 
             $this->connexion->commit();
+
+            return $idDevis;
 
         } catch (PDOException $e) {
             if ($this->connexion->inTransaction()) {
