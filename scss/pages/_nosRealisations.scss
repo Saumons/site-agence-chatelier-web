@@ -1,9 +1,77 @@
+// ============================================
+// Couleurs du clipboard
+// ============================================
+$bois-planche: #7f4b3a;
+$fond: #F2EBEB;
+$metal: #d9d9d9;
+$encre: #1a1a1a;
+ 
+// ============================================
+// Clipboard (le <main>)
+// ============================================
+.main.main--clipboard {
+    position: relative;
+    z-index: 1; // passe devant l'image de fond
+    box-sizing: border-box;
+    width: min(92%, 56rem);
+    margin: 6rem auto 3rem;
+    padding: 3rem 1rem 2rem;
+    background-color: $fond;
+    color: $encre;
+    border: 0.75rem solid $bois-planche;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.3);
+ 
+    .main__header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+ 
+    .main__title {
+        margin: 0;
+        color: $encre;
+    }
+ 
+    .main__section + .main__section {
+        margin-top: 2.5rem;
+    }
+}
+ 
+// La pince en haut de la planche
+.clipboard__clip {
+    position: absolute;
+    top: -2.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(60%, 16rem);
+    height: 3.5rem;
+    background-color: $metal;
+    border-radius: 0.25rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+ 
+    // L'anneau au-dessus de la pince
+    &::before {
+        content: "";
+        position: absolute;
+        bottom: calc(100% - 0.75rem);
+        left: 50%;
+        transform: translateX(-50%);
+        box-sizing: border-box;
+        width: 4rem;
+        height: 3.5rem;
+        border: 0.7rem solid $metal;
+        border-radius: 50%;
+    }
+}
+ 
+// ============================================
+// Cartes des réalisations
+// ============================================
 .main__projet {
     display: grid;
-    grid-auto-columns: 1fr 1fr;
-    grid-column: 1/1;
+    grid-template-columns: 1fr;
 }
-
+ 
 .card-realisation {
     display: flex;
     flex-direction: column;
@@ -11,37 +79,40 @@
     box-sizing: border-box;
     overflow: hidden;
     border-radius: 0.75rem;
-    background-color: #ffffff;
+    background-color: $fond;
     /* Ombre plus marquée : décalage, flou et opacité augmentés + ombre portée douce */
     box-shadow:
         0 0.75rem 1.75rem rgba(0, 0, 0, 0.22),
         0 0.25rem 0.6rem rgba(0, 0, 0, 0.14);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
-
+ 
     &:hover {
         box-shadow:
             0 1.1rem 2.25rem rgba(0, 0, 0, 0.28),
             0 0.35rem 0.85rem rgba(0, 0, 0, 0.16);
         transform: translateY(-2px);
     }
-
+ 
     &__image {
+        display: block;
         max-width: 100%;
         height: auto;
+        border: 0.4rem solid $bois-planche; 
+        box-sizing: border-box;
     }
-
+ 
     &__texte {
         padding: 3%;
     }
-
+ 
     &__name {
         padding-bottom: 3%;
     }
-
+ 
     &__description {
         padding-bottom: 1rem;
     }
-
+ 
     &__voir-plus {
         line-height: 1;
         background-color: black;
@@ -52,13 +123,13 @@
         gap: 0.35em;
         padding: 0.75em 1em;
         padding-right: 1.25em;
-        color: #ddd9d9;
+        color: $fond;
         border: 2px solid transparent;
         font-weight: 700;
         border-radius: 2em;
         font-size: 1rem;
     }
-
+ 
     &__btn {
         padding-top: 1rem;
         display: flex;
@@ -66,47 +137,34 @@
         justify-content: center;
     }
 }
-
-.card-realisation--reverse {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    box-sizing: border-box;
-    overflow: hidden;
-    border-radius: 0.75rem;
-    background-color: #ffffff;
-    /* Même ombre marquée sur la variante reverse */
-    box-shadow:
-        0 0.75rem 1.75rem rgba(0, 0, 0, 0.22),
-        0 0.25rem 0.6rem rgba(0, 0, 0, 0.14);
-    transition: box-shadow 0.25s ease, transform 0.25s ease;
-
-    &:hover {
-        box-shadow:
-            0 1.1rem 2.25rem rgba(0, 0, 0, 0.28),
-            0 0.35rem 0.85rem rgba(0, 0, 0, 0.16);
-        transform: translateY(-2px);
-    }
-}
-
+ 
+// ============================================
+// Tablette et ordinateur
+// ============================================
 @media screen and (min-width: 601px) {
+    .main.main--clipboard {
+        padding: 3.5rem 2.5rem 3rem;
+        border-width: 1.4rem;
+    }
+ 
     .card-realisation {
-        display: flex;
         flex-direction: row;
-
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+ 
         &__image {
             max-width: 35%;
-            height: auto;
         }
-
+ 
         &__texte {
+            flex: 1;
             padding: 3%;
-            align-self: center;
         }
-    }
-
-    .card-realisation--reverse {
-        display: flex;
-        flex-direction: row-reverse;
+ 
+        &--reverse {
+            flex-direction: row-reverse;
+        }
     }
 }
+ 
