@@ -29,7 +29,9 @@ require __DIR__ . '/../templates/header.php';
                         <br>
                         Réalisation d'une application de web avec des fonctionnalités de consultations et de gestion de données.
                     </p>
-                    <button class="card-realisation__voir-plus">Voir plus</button>
+                    <div class="card-realisation__btn">
+                        <button class="card-realisation__voir-plus">Voir plus</button>
+                    </div>
                 </div>
             </article>
         </div>

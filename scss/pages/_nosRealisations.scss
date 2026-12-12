@@ -4,7 +4,6 @@
     grid-column: 1/1;
 }
 
-
 .card-realisation {
     display: flex;
     flex-direction: column;
@@ -13,8 +12,18 @@
     overflow: hidden;
     border-radius: 0.75rem;
     background-color: #ffffff;
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+    /* Ombre plus marquée : décalage, flou et opacité augmentés + ombre portée douce */
+    box-shadow:
+        0 0.75rem 1.75rem rgba(0, 0, 0, 0.22),
+        0 0.25rem 0.6rem rgba(0, 0, 0, 0.14);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
 
+    &:hover {
+        box-shadow:
+            0 1.1rem 2.25rem rgba(0, 0, 0, 0.28),
+            0 0.35rem 0.85rem rgba(0, 0, 0, 0.16);
+        transform: translateY(-2px);
+    }
 
     &__image {
         max-width: 100%;
@@ -29,7 +38,7 @@
         padding-bottom: 3%;
     }
 
-    &__description{
+    &__description {
         padding-bottom: 1rem;
     }
 
@@ -50,8 +59,11 @@
         font-size: 1rem;
     }
 
-    &__btn{
-
+    &__btn {
+        padding-top: 1rem;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
     }
 }
 
@@ -63,7 +75,18 @@
     overflow: hidden;
     border-radius: 0.75rem;
     background-color: #ffffff;
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+    /* Même ombre marquée sur la variante reverse */
+    box-shadow:
+        0 0.75rem 1.75rem rgba(0, 0, 0, 0.22),
+        0 0.25rem 0.6rem rgba(0, 0, 0, 0.14);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+        box-shadow:
+            0 1.1rem 2.25rem rgba(0, 0, 0, 0.28),
+            0 0.35rem 0.85rem rgba(0, 0, 0, 0.16);
+        transform: translateY(-2px);
+    }
 }
 
 @media screen and (min-width: 601px) {
