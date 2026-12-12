@@ -1,77 +1,12 @@
-@use '../abstracts' as *;
-
-.main--home .main__header {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background-color: $color-dark;
-  padding: 4rem;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: url("../images/svg/ressources/Patoune.svg");
-    background-repeat: no-repeat;
-    background-position: right 5% center;
-    background-size: clamp(14rem, 38vw, 25rem);
-    filter: brightness(0) invert(1);
-    opacity: 0.14;
-    pointer-events: none;
-  }
-
-  .main__title {
-    color: $grey-4;
-    font-size: 5rem;
-    margin-bottom: 1rem;
-  }
-  .main__subtitle {
-    text-align: center;
-    color: $grey-4;
-    padding-bottom: 1rem;
-    font-family: $font-sora;
-    font-size: 1.5rem;
-    font-weight: 400;
-  }
-}
-
-.main--home .section__title {
-  margin-top: 2.5rem;
-  margin-bottom: 1.5rem;
-  color: $color-dark;
-  font-family: $font-sora;
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  text-wrap: balance;
-
-  &.section__title--underline::after {
-    width: 2.5rem;
-    height: 3px;
-    margin-top: 0.65rem;
-  }
-}
-
 .card-member {
-  box-sizing: border-box;
+
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 1rem;
-  width: 100%;
-  padding: 1.25rem;
-  border-radius: 0.75rem;
-  background-color: $grey-4;
-  box-shadow: 0 0.25rem 0.75rem rgba($black, 0.12);
 
   .card-member__image {
-    flex: 0 0 6rem;
-    width: 6rem;
-    height: 6rem;
-    object-fit: cover;
-    border-radius: 50%;
+    height: 8rem;
+    border-radius: 4rem;
   }
 
   .card-member__name {
@@ -79,12 +14,14 @@
   }
 
   .card-member__texts {
-    min-width: 0;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 
 .card-member--inverted {
   flex-direction: row-reverse;
+  justify-content: space-between;
 }
 
 .card-project {
@@ -92,9 +29,8 @@
   box-sizing: border-box;
   overflow: hidden;
   border-radius: 0.75rem;
-  background-color: $grey-4;
-  box-shadow: 0 0.25rem 0.75rem rgba($black, 0.12);
-  border-left: 8px solid $golden-yellow;
+  background-color: #ffffff;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
 
   .card-project__image {
     display: block;
@@ -149,5 +85,5 @@
 .main .main__section--projects {
   margin-right: 0;
   margin-left: 0;
-  background-color: $greyish-pink;
+  background-color: #C2BBBB;
 }
