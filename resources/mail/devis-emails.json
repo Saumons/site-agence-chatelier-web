@@ -1,0 +1,10 @@
+{
+    "internal_notification": {
+        "subject": "Nouvelle demande de devis{{project_suffix}}",
+        "body": "<p>Nouvelle demande de devis de <strong>{{client_email}}</strong> ({{project_type}}){{project_mention}}.</p>"
+    },
+    "client_acknowledgement": {
+        "subject": "Nous avons bien reçu votre demande de devis",
+        "body": "<p>Bonjour,</p><p>Nous avons bien reçu votre demande de devis ({{project_type}}){{project_mention}}. Notre équipe l'étudie et revient vers vous dans les plus brefs délais.</p><p>L'équipe Châtelier Web</p>"
+    }
+}
