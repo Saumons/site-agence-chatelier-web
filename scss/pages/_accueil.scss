@@ -241,7 +241,11 @@
   }
 }
 
-.main .main__section--team,
+.main .main__section--team{
+  margin-right: 8rem;
+  margin-left: 8rem;
+  background-color: #EDE5E5;
+}
 .main .main__section--projects {
   margin-right: 0;
   margin-left: 0;
