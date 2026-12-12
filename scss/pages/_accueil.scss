@@ -1,19 +1,161 @@
-.card-member {
 
+.main .main__section--identity{
+   background-color: #F2EBEB;
+  background-image:
+    radial-gradient(rgba(120, 75, 54, 0.13) 1px, transparent 1px),
+    radial-gradient(rgba(20, 18, 24, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  border-bottom: 1px solid rgba(120, 75, 54, 0.18);
+  
+  padding: 2rem 1.5rem;
+  box-shadow:
+    inset 0 0 40px rgba(237, 229, 229, 0.65),
+    0 0.65rem 1.75rem rgba(20, 18, 24, 0.07);
+}
+
+.main .main__section--engagements {
+  background-color: #F2EBEB;
+  background-image:
+    radial-gradient(rgba(120, 75, 54, 0.13) 1px, transparent 1px),
+    radial-gradient(rgba(20, 18, 24, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  border: 1px solid rgba(120, 75, 54, 0.18);
+  
+  padding: 2rem 1.5rem;
+  box-shadow:
+    inset 0 0 40px rgba(237, 229, 229, 0.65),
+    0 0.65rem 1.75rem rgba(20, 18, 24, 0.07);
+}
+
+.identity-box {
+  background-color: #ffffff;
+  border-left: 5px solid #784b36;
+  border-radius: 0.75rem;
+  padding: 1.5rem 1.75rem;
+  box-shadow:
+    0 0.5rem 1.25rem rgba(0, 0, 0, 0.12),
+    0 0.2rem 0.5rem rgba(0, 0, 0, 0.08);
+
+  .identity-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #784b36;
+    background-color: #f3eae6;
+    padding: 0.25rem 0.65rem;
+    border-radius: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.engagements-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+@media screen and (min-width: 768px) {
+  .engagements-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.engagement-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(120, 75, 54, 0.18);
+  border-top: 4px solid #784b36;
+  border-radius: 0.75rem;
+  padding: 1.4rem 1.35rem;
+  box-shadow:
+    0 0.65rem 1.5rem rgba(0, 0, 0, 0.14),
+    0 0.2rem 0.5rem rgba(0, 0, 0, 0.09);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    box-shadow:
+      0 1rem 2rem rgba(0, 0, 0, 0.2),
+      0 0.3rem 0.75rem rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .engagement-card__num {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #784b36;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.45rem;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.55;
+  }
+}
+
+
+.card-member__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+  .card-member__container {
+    grid-template-columns: repeat(3, 1fr);
+
+    /* Les cartes normales occupent les 2 premiers tiers (colonnes 1 et 2) */
+    .card-member {
+      grid-column: 1 / 3;
+    }
+
+    /* Les cartes inversées occupent les 2 derniers tiers (colonnes 2 et 3) */
+    .card-member--inverted {
+      grid-column: 2 / 4;
+    }
+  }
+}
+
+.card-member {
+  border: 1px solid rgba(120, 75, 54, 0.18);
   width: 100%;
   box-sizing: border-box;
   overflow: hidden;
   border-radius: 0.75rem;
-  background-color: #dfdbdb;
-  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
-
+  background-color: #ffffff;
+  box-shadow:
+    0 0.75rem 1.75rem rgba(0, 0, 0, 0.22),
+    0 0.25rem 0.6rem rgba(0, 0, 0, 0.14);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  
   display: flex;
   flex-direction: row;
   align-items: center;
 
+  &:hover {
+    box-shadow:
+      0 1.1rem 2.25rem rgba(0, 0, 0, 0.28),
+      0 0.35rem 0.85rem rgba(0, 0, 0, 0.16);
+    transform: translateY(-2px);
+  }
+
   .card-member__image {
+    width: 8rem;
     height: 8rem;
-    border-radius: 4rem;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 
   .card-member__name {
@@ -37,7 +179,18 @@
   overflow: hidden;
   border-radius: 0.75rem;
   background-color: #ffffff;
-  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+  border-top: 4px solid #784b36;
+  box-shadow:
+    0 0.75rem 1.75rem rgba(0, 0, 0, 0.22),
+    0 0.25rem 0.6rem rgba(0, 0, 0, 0.14);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    box-shadow:
+      0 1.1rem 2.25rem rgba(0, 0, 0, 0.28),
+      0 0.35rem 0.85rem rgba(0, 0, 0, 0.16);
+    transform: translateY(-2px);
+  }
 
   .card-project__image {
     display: block;
@@ -93,6 +246,10 @@
   margin-right: 0;
   margin-left: 0;
   background-color: #EDE5E5;
+}
+
+.main__section--services{
+  border: 1px solid rgba(120, 75, 54, 0.18);
 }
 
 //#EDE5E5 #C2BBBB
