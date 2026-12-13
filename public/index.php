@@ -97,27 +97,29 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <section class="main__section main__section--engagements">
-            <h2 class="section__title section__title--underline">
+            <h2 class="main__subtitle">
                 Nos Engagements
             </h2>
-            <p class="main__paragraph">
-                Placeholder Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae
-                pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam
-                urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada
-                lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent
-                per conubia nostra inceptos himenaeos.<br><br>
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque
-                sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
-                Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia
-                integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per
-                conubia nostra inceptos himenaeos.<br><br>
-                Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque
-                sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor.
-                Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia
-                integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per
-                conubia nostra inceptos himenaeos.
-            </p>
-            <a href="nosEngagements.php" class="main__button main__button--engagements">Placeholder</a>
+            <div class="engagements-grid">
+                <article class="engagement-card">
+
+                    <h3>Un atelier, pas une usine :</h3>
+                    <p>L'<strong>IA</strong> nous donne un coup de patte, mais ne prend jamais les commandes ! Nous l'utilisons avec discernement, en gardant toujours un <strong>regard humain</strong> sur nos créations et une attention particulière à <strong>vos données</strong>.</p>
+                </article>
+
+                <article class="engagement-card">
+
+                    <h3>Une patte Verte:</h3>
+                    <p>Parce que chaque clic a son impact, nous privilégions un <strong>web plus sobre</strong>. Des <strong>sites optimisés</strong>, des <strong>hébergements responsables</strong> et moins de superflu : nous faisons attention à la trace que nous laissons.</p>
+                </article>
+
+                <article class="engagement-card">
+
+                    <h3>Chat, mais humain avant tout:</h3>
+                    <p>Nous croyons qu'un <strong>web plus ouvert</strong> se construit aussi par le partage. Transmettre nos connaissances, accompagner les jeunes talents et faire découvrir les <strong>métiers du numérique</strong> font partie de nos ambitions.</p>
+                </article>
+            </div>
+            <a href="nosEngagements.php" class="main__button main__button--engagements">Voir plus</a>
         </section>
 
         <section class="main__section main__section--projects">
