@@ -1,3 +1,6 @@
+<?php
+$currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
+?>
 <!doctype html>
 <html lang="fr">
 
@@ -33,10 +36,17 @@
                 <span></span><span></span><span></span>
             </label>
             <div class="header__pages">
-                <a href="nosRealisations">Nos réalisations</a>
-                <a href="nosServices">Nos services</a>
-                <a href="nosEngagements">Nos engagements</a>
-                <a href="contact" class="header__contact-menu">Contacter l'équipe</a>
+                <a href="nosRealisations"
+                   class="<?= $currentPage === 'nosRealisations' ? 'is-active' : '' ?>"
+                        <?= $currentPage === 'nosRealisations' ? 'aria-current="page"' : '' ?>>Nos réalisations</a>
+                <a href="nosServices"
+                   class="<?= $currentPage === 'nosServices' ? 'is-active' : '' ?>"
+                        <?= $currentPage === 'nosServices' ? 'aria-current="page"' : '' ?>>Nos services</a>
+                <a href="nosEngagements"
+                   class="<?= $currentPage === 'nosEngagements' ? 'is-active' : '' ?>"
+                        <?= $currentPage === 'nosEngagements' ? 'aria-current="page"' : '' ?>>Nos engagements</a>
+                <a href="contact"
+                   class="header__contact-menu">Contacter l'équipe</a>
             </div>
         </nav>
 
