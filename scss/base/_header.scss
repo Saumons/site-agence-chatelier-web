@@ -312,13 +312,14 @@ nav {
             transform: translateX(4px);
         }
 
-        &[aria-current="page"] {
+        &[aria-current="page"],
+        &[aria-current="page"]::after{
             background: var(--accent);
-            color: var(--accent-ink);
-        }
+            color: var(--surface);
 
-        &[aria-current="page"]::after {
-            color: var(--accent-ink);
+            @media (width >= #{map.get($breakpoints, xmd)}) {
+                padding: 15px;
+            }
         }
     }
 
