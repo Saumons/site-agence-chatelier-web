@@ -1,0 +1,10 @@
+{
+    "internal_notification": {
+        "subject": "Nouvelle demande de devis #{{devis_id}}{{project_suffix}}",
+        "body": "<p><strong>Contact :</strong> {{contact_summary}} — {{client_email}}{{phone_line}}</p><p><strong>Type de projet :</strong> {{project_type}}</p>{{project_name_line}}<p><strong>Description du projet :</strong><br>{{description_projet}}</p>{{pages_line}}<p><strong>Options sélectionnées :</strong></p>{{options_lines_html}}<p><strong>Charge totale estimée :</strong> {{total_days}} j/h</p><p><strong>Prix total estimé :</strong> {{total_price}}</p>{{notes_line}}"
+    },
+    "client_acknowledgement": {
+        "subject": "Nous avons bien reçu votre demande de devis",
+        "body": "<p>Bonjour,</p><p>Nous avons bien reçu votre demande de devis ({{project_type}}){{project_mention}}. Notre équipe l'étudie et revient vers vous dans les plus brefs délais.</p><p>L'équipe Châtelier Web</p>"
+    }
+}
