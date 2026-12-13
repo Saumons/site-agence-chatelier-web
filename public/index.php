@@ -15,7 +15,7 @@ require __DIR__ . '/../templates/header.php';
             <h1 class="main__title">
                 Chat'elier Web
             </h1>
-            <h2 class="main__subtitle slogan">
+            <h2 class=" slogan">
                 Des <strong>projets agiles</strong>, des résultats au poil
             </h2>
         </header>
@@ -100,11 +100,11 @@ require __DIR__ . '/../templates/header.php';
             <a href="nosEngagements.php" class="main__button main__button--engagements">Voir plus</a>
         </section>
 
-        <section class="main__section main__section--projects">
+        <section class="main__section main__section--project">
             <h2 class="main__subtitle">
                 Nos Projets
             </h2>
-            <div class="main__cards">
+            <div class="main__cards ">
                 <article class="main__article card-project">
                     <img class="card-project__image" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet">
                     <h3 class="card-project__name">Application Web de la Direction Départementale des Territoires et de la Mer de la Rochelle</h3>
