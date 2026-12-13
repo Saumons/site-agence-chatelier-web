@@ -30,13 +30,13 @@ require __DIR__ . '/../templates/header.php';
                     </div>
                 </div>
 
-                <div class="timeline__item --inverted">
+                <div class="timeline__item --inverted --now">
                     <div class="timeline__content">
                         <h3>Placeholder</h3>
                     </div>
                 </div>
 
-                <div class="timeline__item --now">
+                <div class="timeline__item">
                     <div class="timeline__content">
                         <h3>Placeholder</h3>
                     </div>
