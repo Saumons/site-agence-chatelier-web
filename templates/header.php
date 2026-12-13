@@ -10,13 +10,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400&family=Montserrat:wght@300;800&family=Sora:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <?php if($pageTitle === "Formulaire de devis"): ?>
-        <script defer src="assets/js/devis.js"></script>
+        <script defer type="module" src="assets/js/devis.js"></script>
     <?php endif ?>
 </head>
 
 <body>
 <header class="header">
-    <a class="header__brand" href="accueil" aria-label="Chat'elier Web, accueil">
+    <a class="header__brand" href="index" aria-label="Chat'elier Web, accueil">
         <svg class="header__logo" viewBox="0 0 64.532997 90.939003" aria-hidden="true">
             <use href="assets/images/ChatelierLogoSeul.svg#layer1"></use>
         </svg>
