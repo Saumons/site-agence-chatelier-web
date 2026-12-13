@@ -151,3 +151,18 @@
   margin-left: 0;
   background-color: $greyish-pink;
 }
+
+.main .main__section--engagements {
+  background-color: #F2EBEB;
+  background-image:
+          radial-gradient(rgba(120, 75, 54, 0.13) 1px, transparent 1px),
+          radial-gradient(rgba(20, 18, 24, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  border: 1px solid rgba(120, 75, 54, 0.18);
+
+  padding: 2rem 1.5rem;
+  box-shadow:
+          inset 0 0 40px rgba(237, 229, 229, 0.65),
+          0 0.65rem 1.75rem rgba(20, 18, 24, 0.07);
+}
