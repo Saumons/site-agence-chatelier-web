@@ -18,6 +18,45 @@ require __DIR__ . '/../templates/header.php';
             </h1>
         </header>
 
+        <section class="main__section">
+            <h2 class="main__subtitle">
+                Notre progression
+            </h2>
+            <div class="timeline">
+
+                <div class="timeline__item">
+                    <div class="timeline__content">
+                        <h3>Placeholder</h3>
+                    </div>
+                </div>
+
+                <div class="timeline__item --inverted">
+                    <div class="timeline__content">
+                        <h3>Placeholder</h3>
+                    </div>
+                </div>
+
+                <div class="timeline__item --now">
+                    <div class="timeline__content">
+                        <h3>Placeholder</h3>
+                    </div>
+                </div>
+
+                <div class="timeline__item --inverted">
+                    <div class="timeline__content">
+                        <h3>Placeholder</h3>
+                    </div>
+                </div>
+
+                <div class="timeline__item">
+                    <div class="timeline__content">
+                        <h3>Placeholder</h3>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
             <section class="main__section">
                 <h2 class="main__subtitle">
                     Un atelier, pas une usine
