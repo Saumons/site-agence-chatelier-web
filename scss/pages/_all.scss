@@ -115,6 +115,11 @@
 
 /* Monitor */
 @media screen and (min-width: 901px) {
+
+  .page-background {
+    filter: saturate(85%) blur(4px);
+  }
+
   .page-background {
     position: fixed;
     inset: 0;
@@ -130,7 +135,7 @@
 
     .main__header,
     .main__section {
-      width: min(875px, calc(100% - 48px));
+      width: min(1200px, calc(100% - 48px));
     }
 
     .main__header {
