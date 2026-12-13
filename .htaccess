@@ -25,6 +25,12 @@ Options -Indexes
     # --- 2. Tout ce qui n'est pas déjà dans public/ y est redirigé --------
     RewriteCond %{REQUEST_URI} !/public/
     RewriteRule ^(.*)$ public/$1 [L]
+
+    # --- 3. Suppression du '.php' dans les URLs ---------------------------
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.php -f
+    RewriteRule ^([^\.]+)$ $1.php [L]
+
 </IfModule>
 
 # Sécurité supplémentaire (redondante avec la règle [F] ci-dessus, mais

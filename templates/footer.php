@@ -5,7 +5,7 @@
             Notre devise ? <span class="footer__slogan-highlight">Des méthodes agiles, des projets au poil</span>
         </p>
 
-        <a href="#" class="footer__quote-link"> <!-- TODO : mettre le bon lien sur tout les #  -->
+        <a href="devis" class="footer__quote-link">
             Formulaire de devis &rarr;
         </a>
 

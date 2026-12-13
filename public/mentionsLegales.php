@@ -10,6 +10,7 @@ require __DIR__ . '/../templates/header.php';
     <main class="legal legal--mentions">
         <div class="legal__container">
             <h1 class="legal__title">Mentions légales</h1>
+            <p class="legal__updated">Dernière mise à jour : 1er Décembre 2026</p>
 
             <section class="legal__section legal__section--publisher">
                 <h2 class="legal__heading">1. Éditeur du site</h2>
@@ -63,12 +64,12 @@ require __DIR__ . '/../templates/header.php';
                 <h2 class="legal__heading">5. Protection des données personnelles (RGPD)</h2>
                 <p class="legal__text">Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés du 6 janvier 1978 modifiée, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité concernant vos données personnelles.</p>
                 <p class="legal__text">Les informations collectées via ce site (notamment via le formulaire de contact) sont destinées exclusivement à Chat'elier Web et ne sont ni cédées ni vendues à des tiers. Elles sont conservées pendant une durée n'excédant pas celle nécessaire aux finalités pour lesquelles elles ont été collectées.</p>
-                <p class="legal__text">Pour exercer vos droits, vous pouvez nous contacter à l'adresse : <a class="legal__link" href="mailto:chatelier-web@outlook.fr">chatelier-web@outlook.fr</a>.</p>
+                <p class="legal__text">Pour exercer vos droits, vous pouvez nous contacter à l'adresse : <a class="legal__link" href="mailto:chatelier-web@outlook.fr">chatelier-web@outlook.fr</a>. Pour plus de détails, consultez notre <a class="legal__link" href="politique-de-confidentialite.html">politique de confidentialité</a>.</p>
             </section>
 
             <section class="legal__section legal__section--cookies">
-                <h2 class="legal__heading">6. Cookies</h2>
-                <p class="legal__text">Le site peut utiliser des cookies nécessaires à son bon fonctionnement et, le cas échéant, des cookies de mesure d'audience. Vous pouvez configurer votre navigateur pour refuser l'installation de cookies. <span class="legal__todo">[à compléter : donner les outils utilisés]</span></p>
+                <h2 class="legal__heading">6. Cookies et outils de mesure</h2>
+                <p class="legal__text">Le site ne dépose aucun cookie sur votre appareil. La fréquentation est mesurée avec Umami (offre Cloud), un outil sans cookie et anonymisé. Google Search Console et Lighthouse sont utilisés pour suivre la visibilité et la qualité technique du site, sans collecte de données auprès des visiteurs. Pour plus de détails, consultez notre <a class="legal__link" href="cookies.html">politique de gestion des cookies</a>.</p>
             </section>
 
             <section class="legal__section legal__section--liability">
