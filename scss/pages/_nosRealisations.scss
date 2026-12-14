@@ -89,10 +89,15 @@ $encre: #1a1a1a;
  
     &__image {
         display: block;
-        max-width: 100%;
-        height: auto;
-        border: 0.4rem solid $bois-planche; 
+        object-fit: cover;
+        height: 100%;
+        overflow: hidden;
+        border: 0.4rem solid $bois-planche;
         box-sizing: border-box;
+
+        &--DDTM {
+            translate: in;
+        }
     }
  
     &__texte {
