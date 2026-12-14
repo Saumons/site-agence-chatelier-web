@@ -1,3 +1,6 @@
+<?php
+$currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
+?>
 <!doctype html>
 <html lang="fr">
 
@@ -10,13 +13,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400&family=Montserrat:wght@300;800&family=Sora:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <?php if($pageTitle === "Formulaire de devis"): ?>
-        <script defer src="assets/js/devis.js"></script>
+        <script defer type="module" src="assets/js/devis.js"></script>
     <?php endif ?>
 </head>
 
 <body>
 <header class="header">
-    <a class="header__brand" href="accueil" aria-label="Chat'elier Web, accueil">
+    <a class="header__brand" href="index" aria-label="Chat'elier Web, accueil">
         <svg class="header__logo" viewBox="0 0 64.532997 90.939003" aria-hidden="true">
             <use href="assets/images/ChatelierLogoSeul.svg#layer1"></use>
         </svg>
@@ -33,10 +36,17 @@
                 <span></span><span></span><span></span>
             </label>
             <div class="header__pages">
-                <a href="nosRealisations">Nos réalisations</a>
-                <a href="nosServices">Nos services</a>
-                <a href="nosEngagements">Nos engagements</a>
-                <a href="contact" class="header__contact-menu">Contacter l'équipe</a>
+                <a href="nosRealisations"
+                   class="<?= $currentPage === 'nosRealisations' ? 'is-active' : '' ?>"
+                        <?= $currentPage === 'nosRealisations' ? 'aria-current="page"' : '' ?>>Nos réalisations</a>
+                <a href="nosServices"
+                   class="<?= $currentPage === 'nosServices' ? 'is-active' : '' ?>"
+                        <?= $currentPage === 'nosServices' ? 'aria-current="page"' : '' ?>>Nos services</a>
+                <a href="nosEngagements"
+                   class="<?= $currentPage === 'nosEngagements' ? 'is-active' : '' ?>"
+                        <?= $currentPage === 'nosEngagements' ? 'aria-current="page"' : '' ?>>Nos engagements</a>
+                <a href="contact"
+                   class="header__contact-menu">Contacter l'équipe</a>
             </div>
         </nav>
 

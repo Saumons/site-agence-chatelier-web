@@ -1,0 +1,40 @@
+<?php
+
+require __DIR__ . '/../config.php';
+
+$pageTitle = "Merci pour votre demande";
+
+require __DIR__ . '/../templates/header.php';
+
+?>
+
+
+    <main class="main">
+        <header class="main__header main__header--thank">
+
+            <h1 class="main__title main__title--thank">
+                Merci pour votre demande&nbsp;!
+            </h1>
+
+            <span class="thank-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M7.5 12.5l3 3 6-6.5"/>
+                </svg>
+            </span>
+
+            <p class="main__intro">
+                Votre demande de devis a bien été enregistrée. Notre équipe l'étudie et revient vers vous dans les
+                plus brefs délais, par e-mail ou par téléphone, pour affiner ensemble votre projet.
+            </p>
+        </header>
+
+        <section class="main__section">
+            <div class="thank-actions">
+                <a href="index.php" class="main__button main__button--thank">Retour à l'accueil</a>
+                <a href="devis.php" class="main__button main__button--thank">Faire une nouvelle demande</a>
+            </div>
+        </section>
+    </main>
+
+<?php require __DIR__ . '/../templates/footer.php'; ?>
