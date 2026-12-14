@@ -38,7 +38,7 @@ require __DIR__ . '/../templates/header.php';
                 Notre Équipe
             </h2>
             <div class="card-member__container">
-                <article class="main__article card-member">
+                <article class="main__article card-member card-member--1">
                     <img class="card-member__image" src="./assets/images/placeholders/raph1.jpg" alt="Falafel Picard">
                     <div class="card-member__texts">
                         <h3 class="card-member__name">Raphael Girard</h3>
@@ -46,7 +46,7 @@ require __DIR__ . '/../templates/header.php';
                     </div>
                 </article>
 
-                <article class="main__article card-member card-member--inverted">
+                <article class="main__article card-member card-member--inverted card-member--2">
                     <img class="card-member__image" src="./assets/images/placeholders/clovis.jpg" alt="Clovis Jouanneau">
                     <div class="card-member__texts">
                         <h3 class="card-member__name">Clovis Jouanneau</h3>
@@ -54,7 +54,7 @@ require __DIR__ . '/../templates/header.php';
                     </div>
                 </article>
 
-                <article class="main__article card-member">
+                <article class="main__article card-member card-member--3">
                     <img class="card-member__image" src="./assets/images/placeholders/eydan.jpg" alt="Eydan Gannot">
                     <div class="card-member__texts">
                         <h3 class="card-member__name">Eydan Gannot</h3>
@@ -62,7 +62,7 @@ require __DIR__ . '/../templates/header.php';
                     </div>
                 </article>
 
-                <article class="main__article card-member card-member--inverted">
+                <article class="main__article card-member card-member--inverted card-member--4">
                     <img class="card-member__image" src="./assets/images/placeholders/dorian.jpg" alt="Dorian Adam">
                     <div class="card-member__texts">
                         <h3 class="card-member__name">Dorain Adam</h3>
