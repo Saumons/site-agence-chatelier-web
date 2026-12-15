@@ -2,9 +2,11 @@
 @use '../abstracts' as *;
 
 .header.header-nuit,
-.footer.footer-nuit {
+.footer.footer-nuit,
+.body-nuit{
   --surface: #{$charcoal-purple};
   --fg: #{$color-light};
+  --dark: #{$color-dark};
   --pink-stroke: #{$dusty-pink};
   --yellow: #{$golden-yellow};
   --accent: #{$color-light};
@@ -12,7 +14,10 @@
   --line: rgba(255, 255, 255, 0.18);
   --tint: rgba(255, 255, 255, 0.10);
   --black: #{$black};
+}
 
+.header.header-nuit,
+.footer.footer-nuit {
   background: var(--surface);
   color: var(--fg);
 }
@@ -72,5 +77,58 @@
   .icone-soleil {
     display: block;
     color: var(--yellow);
+  }
+}
+
+/* Par défaut : jour visible, nuit cachée */
+.page-background--nuit {
+  display: none;
+}
+
+/* En mode nuit : on inverse */
+.body-nuit {
+  .page-background--jour {
+    display: none;
+  }
+
+    .main,
+    .legal{
+      background-color: var(--dark);
+      color: var(--fg);
+
+      &__title,
+      &__updated,
+      &__heading,
+      &__term,
+      &__link{
+        color: var(--fg);
+
+      }
+
+      &__section--contact{
+        color: var(--dark);
+
+        a{
+          color: var(--dark);
+        }
+
+        .legal__heading{
+          color: var(--dark);
+        }
+      }
+    }
+
+  .timeline:before,
+  .timeline__item:before{
+    background-color: var(--fg);
+  }
+
+  .timeline__item.--now:before{
+    background-color: var(--yellow);
+  }
+
+
+  .page-background--nuit {
+    display: block;
   }
 }

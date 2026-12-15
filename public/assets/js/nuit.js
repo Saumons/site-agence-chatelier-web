@@ -1,11 +1,13 @@
 const header = document.querySelector('.header');
 const footer = document.querySelector('.footer');
 const bouton = document.getElementById('modeNuit');
+const body = document.querySelector('body');
 
 function appliquerTheme(nuit) {
     header?.classList.toggle('header-nuit', nuit);
     footer?.classList.toggle('footer-nuit', nuit);
     bouton?.setAttribute('aria-pressed', String(nuit));
+    body?.classList.toggle('body-nuit', nuit);
 }
 
 // 1. Au chargement : on réapplique le choix sauvegardé
