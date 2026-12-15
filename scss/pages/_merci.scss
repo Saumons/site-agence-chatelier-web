@@ -9,6 +9,10 @@
 
   .thank-icon {
     margin-bottom: 2rem;
+    & svg {
+      width: 96px;
+      height: 96px;
+    }
   }
 }
 

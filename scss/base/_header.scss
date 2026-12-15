@@ -1,9 +1,19 @@
 @use "sass:map";
 @use '../abstracts' as *;
 
+html,body {
+    min-height: 100vh;
+}
+
 body {
     margin: 0;
     overflow-x: hidden;
+    display: grid;
+    grid-template-rows: max-content 1fr max-content;
+    grid-template-areas:
+    "header"
+    "content"
+    "footer";
 }
 
 /* ---------- Header ---------- */
@@ -21,7 +31,7 @@ body {
     --font-display: 'Montserrat', system-ui, sans-serif;
     --font-body: 'Sora', system-ui, sans-serif;
     --font-nav: 'Lexend', system-ui, sans-serif;
-
+    grid-area: header;
 
 
     position: sticky;
