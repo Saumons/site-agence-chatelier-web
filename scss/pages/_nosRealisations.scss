@@ -3,40 +3,42 @@ $bois-planche: #7f4b3a;
 $fond: #F2EBEB;
 $metal: #d9d9d9;
 $encre: #1a1a1a;
- 
+
 
 .main.main--clipboard {
     position: relative;
-    z-index: 1; 
+    z-index: 1;
     box-sizing: border-box;
     width: min(92%, 56rem);
-    margin: 6rem auto 3rem;
+    margin: 8rem auto 3rem;
     padding: 3rem 1rem 2rem;
     background-color: $fond;
     color: $encre;
-    border: 0.75rem solid $bois-planche;
+    --bordure: 0.75rem;
+    border: var(--bordure) solid $bois-planche;
     border-radius: 1.25rem;
     box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.3);
- 
+
     .main__header {
         text-align: center;
         margin-bottom: 2rem;
+        z-index: 0;
     }
- 
+
     .main__title {
         margin: 0;
         color: $encre;
     }
- 
-    .main__section + .main__section {
+
+    .main__section+.main__section {
         margin-top: 2.5rem;
     }
 }
- 
+
 //pince
 .clipboard__clip {
     position: absolute;
-    top: -2.25rem;
+    top: calc(-2.25rem - var(--bordure));
     left: 50%;
     transform: translateX(-50%);
     width: min(60%, 16rem);
@@ -44,7 +46,7 @@ $encre: #1a1a1a;
     background-color: $metal;
     border-radius: 0.25rem;
     box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
- 
+
     // anneau de la pince
     &::before {
         content: "";
@@ -59,13 +61,13 @@ $encre: #1a1a1a;
         border-radius: 50%;
     }
 }
- 
+
 
 .main__projet {
     display: grid;
     grid-template-columns: 1fr;
 }
- 
+
 .card-realisation {
     display: flex;
     flex-direction: column;
@@ -79,14 +81,14 @@ $encre: #1a1a1a;
         0 0.75rem 1.75rem rgba(0, 0, 0, 0.22),
         0 0.25rem 0.6rem rgba(0, 0, 0, 0.14);
     transition: box-shadow 0.25s ease, transform 0.25s ease;
- 
+
     &:hover {
         box-shadow:
             0 1.1rem 2.25rem rgba(0, 0, 0, 0.28),
             0 0.35rem 0.85rem rgba(0, 0, 0, 0.16);
         transform: translateY(-2px);
     }
- 
+
     &__image {
         display: block;
         object-fit: cover;
@@ -99,19 +101,19 @@ $encre: #1a1a1a;
             translate: in;
         }
     }
- 
+
     &__texte {
         padding: 3%;
     }
- 
+
     &__name {
         padding-bottom: 3%;
     }
- 
+
     &__description {
         padding-bottom: 1rem;
     }
- 
+
     &__voir-plus {
         line-height: 1;
         background-color: black;
@@ -128,7 +130,7 @@ $encre: #1a1a1a;
         border-radius: 2em;
         font-size: 1rem;
     }
- 
+
     &__btn {
         padding-top: 1rem;
         display: flex;
@@ -136,32 +138,44 @@ $encre: #1a1a1a;
         justify-content: center;
     }
 }
- 
+
 
 @media screen and (min-width: 601px) {
-    .main.main--clipboard {
+    .main {
+        --bordure: 1.4rem;
         padding: 3.5rem 2.5rem 3rem;
-        border-width: 1.4rem;
+        border-width: var(--bordure);
     }
- 
+    .main--clipboard{
+        --bordure: 1.4rem;
+        padding: 10.5rem 2.5rem 3rem;
+        border-width: var(--bordure);
+    }
+
     .card-realisation {
         flex-direction: row;
         align-items: center;
         gap: 1rem;
         padding: 1rem;
- 
+
         &__image {
             max-width: 35%;
         }
- 
+
         &__texte {
             flex: 1;
             padding: 3%;
         }
- 
+
         &--reverse {
             flex-direction: row-reverse;
         }
     }
 }
- 
+
+@media screen and (min-width: 601px){
+    .main--clipboard{
+        
+        overflow: visible;
+    }
+}
