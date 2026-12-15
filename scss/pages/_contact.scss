@@ -1,0 +1,218 @@
+@use "sass:map";
+@use '../abstracts' as *;
+
+// ============================================================================
+// Page "Contact"
+// ============================================================================
+
+$contact-surface: $grey-minus-13;
+$contact-text: $color-dark;
+$contact-radius: 0.6rem;
+
+.contact {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 40rem;
+  margin: 0 auto;
+
+  @media screen and (min-width: 901px) {
+    margin: 0;
+    max-width: 38rem;
+  }
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+
+  @media (min-width: map.get($breakpoints, sm)) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  label {
+    font-family: $font-lexend;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $contact-text;
+
+    abbr {
+      color: $crimson-red;
+      text-decoration: none;
+    }
+  }
+
+  input,
+  textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: $contact-radius;
+    background-color: $contact-surface;
+    font-family: $font-lexend;
+    font-size: 0.9rem;
+    color: $contact-text;
+
+    &::placeholder {
+      color: rgba($contact-text, 0.45);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: $contact-text;
+      box-shadow: 0 0 0 3px rgba($contact-text, 0.15);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Bascule particulier / entreprise
+// ----------------------------------------------------------------------------
+
+.contact__contact-type {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.contact__contact-type-legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-family: $font-lexend;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: $contact-text;
+}
+
+.contact__contact-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  max-width: 22rem;
+}
+
+.contact__contact-type-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background-color: $contact-surface;
+  font-family: $font-lexend;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: $contact-text;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  .contact__contact-type-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  &:has(.contact__contact-type-input:checked) {
+    background-color: $contact-text;
+    color: $grey-4;
+  }
+
+  &:has(.contact__contact-type-input:focus-visible) {
+    outline: 2px solid $contact-text;
+    outline-offset: 2px;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Bouton d'envoi
+// ----------------------------------------------------------------------------
+
+.contact__submit {
+  align-self: flex-start;
+  padding: 0.85rem 1.75rem;
+  border: none;
+  border-radius: 999px;
+  background-color: $contact-text;
+  color: $grey-4;
+  font-family: $font-lexend;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $contact-text;
+    outline-offset: 3px;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Habillage graphique (desktop/tablette uniquement) — modificateur .main--contact
+// ----------------------------------------------------------------------------
+.main--contact {
+  @media screen and (min-width: 901px) {
+    position: relative;
+    overflow: hidden;
+    .main__header,
+    .main__section {
+      background: transparent;
+    }
+
+    width: min(1200px, calc(100% - 48px));
+  }
+
+  .main__header,
+  .form-error-banner {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Décor "carte" (desktop/tablette, 901px → $xl et au-delà)
+// ----------------------------------------------------------------------------
+.contact-background {
+  display: none;
+
+  @media screen and (min-width: 901px) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top right;
+    pointer-events: none;
+  }
+}

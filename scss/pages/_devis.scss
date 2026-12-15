@@ -37,27 +37,8 @@ $quote-standard: $navy-blue;
   to   { opacity: 1; transform: translateY(0); }
 }
 
-// Bandeau d'erreur générique (type de projet invalide, panne BDD,
-// catalogue d'options non chargé, erreurs sans champ HTML statique où
-// s'ancrer...). Peut contenir plusieurs <p> depuis que les erreurs de
-// validation sont collectées toutes en même temps.
-.quote__error {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin: 0 0 1.5rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid $crimson-red;
-  border-radius: $quote-radius;
-  background-color: rgba($crimson-red, 0.06);
-  font-family: $font-lexend;
-  font-size: 0.9rem;
-  color: $quote-dark;
-
-  p {
-    margin: 0;
-  }
-}
+// Le bandeau d'erreur générique est mutualisé entre les formulaires
+// du site, voir base/_form-feedback.scss (.form-error-banner).
 
 // ----------------------------------------------------------------------------
 // 1. Structure générale du formulaire
@@ -338,26 +319,9 @@ $quote-standard: $navy-blue;
   }
 }
 
-// Champ en erreur après une soumission invalide (voir devis.php,
-// quoteInvalidAttr()) : contour rouge, cohérent avec la couleur déjà
-// utilisée pour les astérisques de champs requis (abbr ci-dessus).
-.quote__input--invalid {
-  border-color: $crimson-red !important;
-
-  &:focus-visible {
-    box-shadow: 0 0 0 3px rgba($crimson-red, 0.18) !important;
-  }
-}
-
-// Message d'erreur localisé, affiché entre le label et le champ
-// concerné (voir devis.php, quoteFieldError()).
-.quote__field-error {
-  margin: 0;
-  font-family: $font-lexend;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: $crimson-red;
-}
+// Le contour rouge des champs invalides et le message d'erreur localisé
+// sont mutualisés entre les formulaires du site, voir
+// base/_form-feedback.scss (.form-input--invalid / .form-field-error).
 
 // ----------------------------------------------------------------------------
 // 5bis. Sélecteur de type de demandeur (Particulier / Entreprise)

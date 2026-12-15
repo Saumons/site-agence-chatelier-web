@@ -63,7 +63,7 @@ const initQuoteSimulator = () => {
 
         dom.form.insertAdjacentHTML(
             'afterbegin',
-            '<p class="quote__error">Impossible de charger le formulaire. Merci de réessayer plus tard.</p>'
+            '<p class="form-error-banner">Impossible de charger le formulaire. Merci de réessayer plus tard.</p>'
         );
 
         dom.form.querySelector('.quote__submit')?.setAttribute('disabled', 'disabled');

@@ -12,11 +12,11 @@ use App\enums\DevisFormTypeEnum;
 use App\Forms\exception\FormValidationException;
 use App\Mail\exception\MailTemplateException;
 use App\Mail\MailTemplateRenderer;
+use App\Mail\SmtpMailerFactory;
 use App\Manager\OptionManager;
 use App\Manager\ProjetTypeManager;
 use InvalidArgumentException;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
-use PHPMailer\PHPMailer\PHPMailer;
 
 class DevisFormHandler
 {
@@ -45,7 +45,7 @@ class DevisFormHandler
         }
 
         ['data' => $devisData, 'errors' => $devisErrors] = $this->extractDevisData();
-        ['data' => $contactData, 'errors' => $contactErrors] = $this->extractContactData();
+        ['data' => $contactData, 'errors' => $contactErrors] = (new ContactInfoExtractor())->extract();
 
         $errors = $devisErrors + $contactErrors;
 
@@ -144,87 +144,6 @@ class DevisFormHandler
     /**
      * @return array{data: array<string,mixed>, errors: array<string,string>}
      */
-    private function extractContactData(): array
-    {
-        $errors = [];
-        $data = [
-            'email' => '',
-            'phone' => null,
-            'estMorale' => false,
-            'lastname' => null,
-            'firstname' => null,
-            'company' => null,
-            'companyName' => null,
-        ];
-
-        $contactType = isset($_POST['contact_type']) ? trim((string)$_POST['contact_type']) : '';
-        $validContactType = in_array($contactType, ['particulier', 'entreprise'], true);
-
-        if (!$validContactType) {
-            $errors['contact_type'] = 'Le type de contact est invalide.';
-        } else {
-            $data['estMorale'] = ($contactType === 'entreprise');
-        }
-
-        $email = isset($_POST['email']) ? trim((string)$_POST['email']) : '';
-
-        if ($email === '') {
-            $errors['email'] = "L'adresse e-mail est obligatoire.";
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $errors['email'] = "L'adresse e-mail est invalide.";
-        } elseif (mb_strlen($email) > 255) {
-            $errors['email'] = "L'adresse e-mail est trop longue.";
-        } else {
-            $data['email'] = $email;
-        }
-
-        $phone = isset($_POST['phone']) ? trim((string)$_POST['phone']) : '';
-
-        if ($phone === '') {
-            $data['phone'] = null;
-        } elseif (mb_strlen($phone) > 30) {
-            $errors['phone'] = 'Le numéro de téléphone est invalide.';
-        } else {
-            $data['phone'] = $phone;
-        }
-
-        // Les champs ci-dessous ne sont requis/pertinents que pour une
-        // branche précise de contact_type : inutile (et trompeur) de
-        // les valider si contact_type lui-même n'a pas pu être
-        // déterminé.
-        if ($validContactType && !$data['estMorale']) {
-            $lastname = isset($_POST['lastname']) ? trim((string)$_POST['lastname']) : '';
-            $firstname = isset($_POST['firstname']) ? trim((string)$_POST['firstname']) : '';
-
-            $data['company'] = isset($_POST['company']) ? trim((string)$_POST['company']) : null;
-            if ($data['company'] === '') {
-                $data['company'] = null;
-            }
-
-            if ($lastname === '') {
-                $errors['lastname'] = 'Le nom est obligatoire.';
-            } else {
-                $data['lastname'] = $lastname;
-            }
-
-            if ($firstname === '') {
-                $errors['firstname'] = 'Le prénom est obligatoire.';
-            } else {
-                $data['firstname'] = $firstname;
-            }
-        } elseif ($validContactType) {
-            $companyName = isset($_POST['company_name']) ? trim((string)$_POST['company_name']) : '';
-
-            if ($companyName === '') {
-                $errors['company_name'] = "Le nom de l'entreprise est obligatoire.";
-            } else {
-                $data['companyName'] = $companyName;
-            }
-        }
-
-        return ['data' => $data, 'errors' => $errors];
-    }
-
     /**
      * @return array{data: array<string,mixed>, errors: array<string,string>}
      */
@@ -292,11 +211,7 @@ class DevisFormHandler
         |--------------------------------------------------------------------------
         */
 
-        if (
-            $data['projetType'] === DevisFormTypeEnum::vitrine->value
-            && isset($_POST['pages_count'])
-            && $_POST['pages_count'] !== ''
-        ) {
+        if (isset($_POST['pages_count']) && $_POST['pages_count'] !== '') {
             if (!ctype_digit((string)$_POST['pages_count'])) {
                 $errors['pages_count'] = 'Le nombre de pages est invalide.';
             } else {
@@ -511,6 +426,7 @@ class DevisFormHandler
         $projectNameLine = $nomProjet !== null
             ? sprintf('<p><strong>Nom du projet :</strong> %s</p>', htmlspecialchars($nomProjet))
             : '';
+
         $pagesLine = $devisForm->getNombrePages() !== null
             ? sprintf('<p><strong>Nombre de pages :</strong> %d</p>', $devisForm->getNombrePages())
             : '';
@@ -555,11 +471,12 @@ class DevisFormHandler
         try {
             ['subject' => $subject, 'body' => $body] = $renderer->render('client_acknowledgement', $placeholders);
 
-            $mail = $this->createMailer();
+            $mail = SmtpMailerFactory::create();
             $mail->setFrom($mailAddress, 'Châtelier Web');
             $mail->addAddress($clientEmail);
-            $mail->Subject = 'Nous avons bien reçu votre demande de devis';
+            $mail->Subject = $subject;
             $mail->Body = $body;
+
             $mail->send();
 
             return true;
@@ -586,7 +503,7 @@ class DevisFormHandler
         try {
             ['subject' => $subject, 'body' => $body] = $renderer->render('internal_notification', $placeholders);
 
-            $mail = $this->createMailer();
+            $mail = SmtpMailerFactory::create();
             $mail->setFrom($mailAddress, 'Devis');
             $mail->addAddress($mailAddress);
             $mail->addReplyTo($clientEmail);
@@ -597,28 +514,6 @@ class DevisFormHandler
         } catch (PHPMailerException|MailTemplateException $e) {
             error_log('[DevisFormHandler] Échec envoi notification interne : ' . $e->getMessage());
         }
-    }
-
-    /**
-     * Configuration SMTP commune aux deux mails (voir .env : MAIL_HOST,
-     * MAIL_USERNAME, MAIL_PASSWORD, MAIL_PORT). From/To/Subject/Body
-     * restent à la charge de chaque appelant.
-     */
-    private function createMailer(): PHPMailer
-    {
-        $mail = new PHPMailer(true);
-        $mail->isSMTP();
-        $mail->Host = $_ENV['MAIL_HOST'] ?? '';
-        $mail->SMTPAuth = true;
-        $mail->Username = $_ENV['MAIL_USERNAME'] ?? '';
-        $mail->Password = $_ENV['MAIL_PASSWORD'] ?? '';
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port = (int)($_ENV['MAIL_PORT'] ?? 587);
-        $mail->isHTML(true);
-        $mail->CharSet = 'UTF-8';
-        $mail->Encoding = 'base64';
-
-        return $mail;
     }
 
     #endregion

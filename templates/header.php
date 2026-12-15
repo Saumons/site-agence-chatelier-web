@@ -11,7 +11,10 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <?php if($pageTitle === "Formulaire de devis"): ?>
         <script defer type="module" src="assets/js/devis.js"></script>
+    <?php elseif($pageTitle === "Nous contacter"): ?>
+        <script defer type="module" src="assets/js/contact.js"></script>
     <?php endif ?>
+</head>
 </head>
 
 <body>
