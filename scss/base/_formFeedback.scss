@@ -1,0 +1,47 @@
+@use '../abstracts/index' as *;
+
+// ============================================================================
+// Retour visuel des erreurs de validation de formulaire — partagé entre
+// tous les formulaires du site (devis, contact...), voir
+// templates/form-helpers.php (formFieldError()/formInvalidAttr()).
+// ============================================================================
+
+// Champ en erreur après une soumission invalide : contour rouge.
+.form-input--invalid {
+  border-color: $crimson-red !important;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba($crimson-red, 0.18) !important;
+  }
+}
+
+// Message d'erreur localisé, affiché entre le label et le champ concerné.
+.form-field-error {
+  margin: 0;
+  font-family: $font-lexend;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $crimson-red;
+}
+
+// Bandeau d'erreur générique (erreur fatale, panne BDD, erreurs sans
+// champ HTML statique où s'ancrer...). Peut contenir un seul <p>
+// (message isolé) ou plusieurs (erreurs de validation collectées
+// toutes en même temps).
+.form-error-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid $crimson-red;
+  border-radius: 0.75rem;
+  background-color: rgba($crimson-red, 0.06);
+  font-family: $font-lexend;
+  font-size: 0.9rem;
+  color: $color-dark;
+
+  p {
+    margin: 0;
+  }
+}

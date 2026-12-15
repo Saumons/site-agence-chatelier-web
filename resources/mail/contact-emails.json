@@ -1,0 +1,10 @@
+{
+    "internal_notification": {
+        "subject": "Nouveau message de contact #{{contact_id}} — {{objet}}",
+        "body": "<p><strong>Contact :</strong> {{contact_summary}} — {{client_email}}{{phone_line}}</p><p><strong>Objet :</strong> {{objet}}</p><p><strong>Message :</strong><br>{{message}}</p>"
+    },
+    "client_acknowledgement": {
+        "subject": "Nous avons bien reçu votre message",
+        "body": "<p>Bonjour,</p><p>Nous avons bien reçu votre message (objet : « {{objet}} »). Notre équipe vous répond dans les plus brefs délais.</p><p>L'équipe Châtelier Web</p>"
+    }
+}

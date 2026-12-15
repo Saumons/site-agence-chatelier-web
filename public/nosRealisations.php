@@ -11,7 +11,7 @@ require __DIR__ . '/../templates/header.php';
 <!-- background -->
 <img class="page-background page-background--accueil" src="assets/images/svg/fonds/nosRealisations.svg" alt="">
 
-<main class="main main--home main--clipboard">
+<main class="main  main--clipboard">
 
     <!-- pince du clipboard (purement décorative) -->
     <div class="clipboard__clip" aria-hidden="true"></div>
@@ -25,7 +25,7 @@ require __DIR__ . '/../templates/header.php';
     <section class="main__section">
         <div class="main__projet">
             <article class="main__article card-realisation">
-                <img class="card-realisation__image" src="./assets/images/placeholders/landscape.jpg" alt="Projet de la DDTM">
+                <img class="card-realisation__image card-realisation__image--DDTM" src="./assets/images/placeholders/DDTM.png" alt="Projet de la DDTM">
                 <div class="card-realisation__texte">
                     <h3 class="card-realisation__name">Projet de la DDTM</h3>
                     <p class="card-realisation__description">
@@ -44,7 +44,7 @@ require __DIR__ . '/../templates/header.php';
     <section class="main__section">
         <div class="main__projet">
             <article class="main__article card-realisation card-realisation--reverse">
-                <img class="card-realisation__image" src="./assets/images/placeholders/landscape.jpg" alt="Site vitrine de la lorgnette">
+                <img class="card-realisation__image card-realisation__image--Lorgnette" src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Site vitrine de la lorgnette">
                 <div class="card-realisation__texte">
                     <h3 class="card-realisation__name">Site vitrine de la lorgnette</h3>
                     <p class="card-realisation__description">

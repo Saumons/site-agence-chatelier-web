@@ -23,6 +23,7 @@ $grey-1: hsla(0, 0%, 85%, 1); // #DADADA
 $grey-2: hsla(0, 0%, 87%, 1); // #DEDEDE
 $grey-3: hsla(0, 0%, 93%, 1); // #EEEEEE
 $grey-4: hsla(0, 0%, 100%, 1); // #FFFFFF
+$grey-5: hsl(0, 42.1%, 92.5%);
 
 // Darker greys
 $grey-minus-1: hsla(0, 0%, 84%, 1); // #D6D6D6
@@ -131,3 +132,12 @@ $breakpoints: (
         lg: 1024px,
         xl: 1280px
 );
+
+// ==========================================================
+// Radius
+// ==========================================================
+
+$round: 4rem;
+$small: 0.5rem;
+$medium: 0.75rem;
+$round-button: 999px;
