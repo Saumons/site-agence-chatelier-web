@@ -24,7 +24,9 @@ body {
 
 
 
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     justify-content: space-between;
     display: flex;
     flex-direction: row;
