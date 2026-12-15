@@ -50,7 +50,7 @@
 
   .main__title {
     width: 100%;
-    font-size: 3rem;
+    font-size: clamp(1rem, 9cqw, 3rem);
     text-align: center;
     line-height: 1.1;
     padding-bottom: 1rem;
