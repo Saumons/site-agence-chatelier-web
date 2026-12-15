@@ -27,15 +27,15 @@ require __DIR__ . '/../templates/header.php';
             <article class="main__article card-realisation">
                 <img class="card-realisation__image card-realisation__image--DDTM" src="./assets/images/placeholders/DDTM.png" alt="Projet de la DDTM">
                 <div class="card-realisation__texte">
-                    <h3 class="card-realisation__name">Projet de la DDTM</h3>
+                    <h3 class="card-realisation__name">Projet Eau'Ryzon</h3>
                     <p class="card-realisation__description">
                         Mise en place d'une base de données à partir de tableurs.
                         <br>
                         Réalisation d'une application web avec des fonctionnalités de consultation et de gestion de données.
                     </p>
-                    <div class="card-realisation__btn">
+                    <!-- <div class="card-realisation__btn">
                         <button class="card-realisation__voir-plus">Voir plus</button>
-                    </div>
+                    </div> -->
                 </div>
             </article>
         </div>
@@ -52,14 +52,14 @@ require __DIR__ . '/../templates/header.php';
                         <br>
                         Elle propose un certain nombre de prestations .....
                     </p>
-                    <div class="card-realisation__btn">
-                        <button class="card-realisation__voir-plus">Voir plus</button>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-</main>
+                    <!-- <div class="card-realisation__btn">
+                         <button class="card-realisation__voir-plus">Voir plus</button>
+                     </div> -->
+                 </div>
+             </article>
+         </div>
+     </section>
+ </main>
 
 
 <?php
