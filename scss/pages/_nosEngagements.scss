@@ -1,0 +1,161 @@
+
+@use '../abstracts' as *;
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 40px;
+  padding: 20px 0;
+}
+
+/* Ligne verticale */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: $color-dark;
+  transform: translateX(-50%);
+}
+
+.timeline__item {
+  position: relative;
+  width: 100%;
+  min-height: 100px;
+}
+
+/* Point */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $color-dark;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* Contenu */
+.timeline__content {
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 30px);
+  transform: translateY(-50%);
+}
+
+.timeline__content h3 {
+  margin: 0 0 10px;
+}
+
+.timeline__content p {
+  margin: 0;
+}
+
+/* Position droite par défaut */
+.timeline__content {
+  left: calc(50% + 30px);
+  text-align: left;
+}
+
+/* Position gauche */
+.timeline__item.--inverted .timeline__content {
+  left: auto;
+  right: calc(50% + 30px);
+  text-align: right;
+}
+
+/* NOW */
+.timeline__item.--now::before {
+  width: 16px;
+  height: 16px;
+  background: $antique-gold;
+}
+
+.timeline__item.--now .timeline__content::after {
+  content: "Maintenant";
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: $antique-gold;
+  color: $grey-4;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .timeline {
+    flex-direction: row;
+    gap: 0;
+    padding: 120px 0;
+  }
+
+  /* Ligne horizontale */
+  .timeline::before {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    transform: translateY(-50%);
+  }
+
+  .timeline__item {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .timeline__content {
+    left: 50%;
+    right: auto;
+    width: 90%;
+    text-align: center;
+    transform: translate(-50%, 0);
+  }
+
+  /* En haut par défaut */
+  .timeline__content {
+    bottom: calc(50% + 30px);
+    top: auto;
+  }
+
+  /* En bas */
+  .timeline__item.--inverted .timeline__content {
+    top: calc(50% + 30px);
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    text-align: center;
+  }
+
+  .engagement-box {
+    background-color: #ffffff;
+    border-bottom: 5px solid $grass-green;
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.75rem;
+    box-shadow:
+            0 0.5rem 1.25rem rgba(0, 0, 0, 0.12),
+            0 0.2rem 0.5rem rgba(0, 0, 0, 0.08);
+
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    grid-template-areas: "box .";
+
+    &--inverted {
+      grid-template-columns: 1fr 3fr;
+      grid-template-areas: ". box";
+    }
+
+    > .main__paragraph {
+      grid-area: box;
+    }
+  }
+}
