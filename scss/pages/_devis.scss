@@ -426,7 +426,7 @@ $quote-standard: $navy-blue;
 // 6. Bouton d'envoi
 // ----------------------------------------------------------------------------
 .quote__submit {
-  align-self: flex-start;
+  align-self: center;
   padding: 0.85rem 2rem;
   border: none;
   border-radius: 0.5rem;
@@ -452,8 +452,8 @@ $quote-standard: $navy-blue;
     transform: translateY(1px);
   }
 
-  @media (min-width: map.get($breakpoints,md)) {
-    align-self: flex-end;
+  @media (min-width: map.get($breakpoints,lg)) {
+    align-self: flex-start;
   }
 }
 
