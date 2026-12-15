@@ -206,26 +206,11 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     }
   }
 
-  // --- Prix des cartes services : le prix "respire" au survol de la carte ---
-  .packages__card-service .card-service__price strong {
-    display: inline-block;
-    transition: scale 0.3s ease;
-  }
-
-  .packages__card-service:hover .card-service__price strong {
-    scale: 1.12;
-  }
-
-  // --- Tableau de maintenance : ligne surlignée ---
-  .maintenance__table tbody tr:hover {
-    background-color: rgba($antique-gold, 0.12);
-  }
-
   // ==========================================================================
   // 4. Timeline (Nos engagements) + clipboard (Nos réalisations)
   // ==========================================================================
   .timeline__item.--now .timeline__content {
-    animation: anim-pulse 2s infinite;
+    animation: anim-pulse 2s 0.8s 1;
   }
 
   .clipboard__clip {

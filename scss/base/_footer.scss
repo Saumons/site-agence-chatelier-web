@@ -72,8 +72,8 @@
     font-size: 1.25rem;
     text-decoration: none;
 
-    @media (width >= #{map.get($breakpoints, md)}) {
-
+    &:hover{
+      background-color: $grey-minus-21;
     }
   }
 
@@ -241,7 +241,7 @@
   // ---------- Mentions légales ----------
   &__legal {
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 1.5rem;
     text-align: center;
 

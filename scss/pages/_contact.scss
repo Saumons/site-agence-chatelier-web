@@ -9,6 +9,13 @@ $contact-surface: $grey-minus-13;
 $contact-text: $color-dark;
 $contact-radius: 0.6rem;
 
+.main--contact {
+  @media screen and (min-width: 901px) {
+    border-radius: $contact-radius $contact-radius 0 $contact-radius;
+  }
+}
+
+
 .contact {
   position: relative;
   z-index: 1;
@@ -19,8 +26,8 @@ $contact-radius: 0.6rem;
   margin: 0 auto;
 
   @media screen and (min-width: 901px) {
-    margin: 0;
     max-width: 38rem;
+    padding-right: 16%;
   }
 }
 
@@ -31,6 +38,11 @@ $contact-radius: 0.6rem;
 
   @media (min-width: map.get($breakpoints, sm)) {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  // Aucun champ visible (ex. Nom/Prénom en mode "Entreprise") : on retire la rangée
+  &:not(:has(.contact__field:not([hidden]))) {
+    display: none;
   }
 }
 
