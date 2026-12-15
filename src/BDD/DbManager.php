@@ -716,9 +716,10 @@ final class DbManager
      * Insère un formulaire de contact.
      *
      * @param ContactFormEntity $contactForm formulaire de contact
+     * @return int L'identifiant (idContact) généré par l'insertion.
      * @throws DatabaseWriteException En cas d'erreur d'écriture en base.
      */
-    public function insertContactForm(ContactFormEntity $contactForm): void
+    public function insertContactForm(ContactFormEntity $contactForm): int
     {
         try {
             // Une erreur annule les insertions associées.
@@ -740,7 +741,10 @@ final class DbManager
                     'message' => $contactForm->getMessage(),
                     'emailPersonne' => $email,
                 ]);
+            $idContact = (int)$this->connexion->lastInsertId();
             $this->connexion->commit();
+
+            return $idContact;
 
         } catch (PDOException $e) {
 
