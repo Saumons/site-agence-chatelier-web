@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
 .page-background {
-  
+
   display: block;
   position: static;
   width: 100%;
@@ -45,10 +45,13 @@
 
   .main__title {
     width: 100%;
-    font-size: 3rem;
+    font-size: clamp(1rem, 9cqw, 3rem);
     text-align: center;
     line-height: 1.1;
     padding-bottom: 1rem;
+    white-space: normal;
+    
+    
   }
 
   .main__title--alt {
@@ -69,7 +72,7 @@
     line-height: 1.5;
   }
 
-  .main__section > .main__paragraph:last-of-type {
+  .main__section>.main__paragraph:last-of-type {
     padding-bottom: 1rem;
   }
 

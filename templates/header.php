@@ -17,7 +17,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
     <?php endif ?>
 </head>
 
-<body>
+<body <?php if($pageTitle === "Nos Realisations") : ?>class="body-background" <?php endif ?> >
 <header class="header">
     <a class="header__brand" href="index" aria-label="Chat'elier Web, accueil">
         <svg class="header__logo" viewBox="0 0 64.532997 90.939003" aria-hidden="true">
