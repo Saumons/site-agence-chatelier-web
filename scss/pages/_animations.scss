@@ -20,7 +20,7 @@
 $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 
 // ----------------------------------------------------------------------------
-// Keyframes (seul l'état de départ est décrit : l'arrivée = ton style normal)
+// Keyframes (seul l'état de départ est décrit : l'arrivée = style normal)
 // ----------------------------------------------------------------------------
 @keyframes anim-reveal-up    { from { opacity: 0; translate: 0 2.5rem; } }
 @keyframes anim-reveal-left  { from { opacity: 0; translate: -3rem 0; } }
@@ -156,11 +156,6 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     }
   }
 
-  // la patte en filigrane flotte doucement
-  .main--home .main__header::before {
-    animation: anim-paw 7s ease-in-out infinite alternate;
-  }
-
   // ==========================================================================
   // 3. Hover (transitions)
   // ==========================================================================
@@ -289,8 +284,7 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
   // ==========================================================================
   // 6. APPARITION DU CONTENU
   //    Au chargement pour le haut de page, au scroll pour le reste.
-  //    Les éléments internes (titres de carte, textes, images, puces...)
-  //    ont leur propre apparition, décalée, pour un effet "en cascade".
+  //    Les éléments internes ont leur propre apparition, décalée, pour un effet "en cascade".
   // ==========================================================================
 
   // --- 6.1 Textes génériques (toutes pages) ---
