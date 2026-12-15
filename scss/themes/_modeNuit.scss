@@ -1,0 +1,76 @@
+@use "sass:map";
+@use '../abstracts' as *;
+
+.header.header-nuit,
+.footer.footer-nuit {
+  --surface: #{$charcoal-purple};
+  --fg: #{$color-light};
+  --pink-stroke: #{$dusty-pink};
+  --yellow: #{$golden-yellow};
+  --accent: #{$color-light};
+  --accent-ink: #ff6b6b;
+  --line: rgba(255, 255, 255, 0.18);
+  --tint: rgba(255, 255, 255, 0.10);
+  --black: #{$black};
+
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.header.header-nuit {
+  border-bottom-color: var(--pink-stroke);
+}
+
+.footer.footer-nuit {
+  border-top-color: var(--pink-stroke);
+}
+
+.header-nuit {
+  .header__contact {
+    @media (width >= #{map.get($breakpoints, xmd)}) {
+      background: var(--fg);
+      color: var(--surface);
+      border-color: var(--line);
+    }
+  }
+
+  .header__pages {
+    box-shadow: 0 24px 32px -20px rgba(0, 0, 0, 0.7);
+  }
+
+  .header__logo {
+    filter: invert(1);
+  }
+}
+
+.footer-nuit {
+  .footer__logo {
+    filter: invert(1);
+  }
+
+  .footer__content a,
+  .footer__legal a{
+    color: var(--fg);
+  }
+
+  .footer__quote-link{
+    background: var(--fg);
+    color: var(--black);
+  }
+}
+
+/* Par défaut : lune visible, soleil caché */
+.header__mode-nuit .icone-soleil {
+  display: none;
+}
+
+.header-nuit .header__mode-nuit {
+  .icone-lune {
+    display: none;
+  }
+
+  .icone-soleil {
+    display: block;
+    color: var(--yellow);
+  }
+}
