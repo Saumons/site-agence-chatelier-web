@@ -1,9 +1,19 @@
 @use "sass:map";
 @use '../abstracts' as *;
 
+html,body {
+    min-height: 100vh;
+}
+
 body {
     margin: 0;
     overflow-x: hidden;
+    display: grid;
+    grid-template-rows: max-content 1fr max-content;
+    grid-template-areas:
+    "header"
+    "content"
+    "footer";
 }
 
 /* ---------- Header ---------- */
@@ -21,7 +31,7 @@ body {
     --font-display: 'Montserrat', system-ui, sans-serif;
     --font-body: 'Sora', system-ui, sans-serif;
     --font-nav: 'Lexend', system-ui, sans-serif;
-
+    grid-area: header;
 
 
     position: sticky;
@@ -43,29 +53,6 @@ body {
     }
 }
 
-/*
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .header {
-        --surface: #F2EBEB;
-        --fg: #040404;
-        --accent: #0b0c0c;
-        --accent-ink: #ffffff;
-        --line: #3a2c2c;
-        --tint: rgba(217, 138, 132, 0.14);
-    }
-}
-    */
-/*
-:root[data-theme="dark"] .header {
-    --surface: #201818;
-    --fg: #f4eded;
-    --accent: #d98a84;
-    --accent-ink: #1a0d0d;
-    --line: #3a2c2c;
-    --tint: rgba(217, 138, 132, 0.14);
-}
-*/
-
 .header__brand {
     display: flex;
     flex-direction: row;
@@ -80,7 +67,6 @@ body {
     width: 40px;
     height: 40px;
     flex-shrink: 0;
-    fill: var(--accent);
 }
 
 .header__titre-entreprise {
@@ -107,7 +93,6 @@ body {
     font-size: 0.85rem;
     letter-spacing: 0.5em;
     padding-left: 0.5em;
-    color: var(--accent);
 }
 
 /* ---------- Bouton mode nuit ---------- */
@@ -124,7 +109,6 @@ body {
     border: 1px solid var(--line);
     border-radius: $round;
     background: transparent;
-    color: var(--fg);
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 
@@ -147,7 +131,6 @@ body {
 
     &:hover {
         background: var(--tint);
-        color: var(--accent);
         border-color: var(--accent);
     }
 
@@ -299,14 +282,12 @@ nav {
 
         &::after {
             content: "\2192";
-            color: var(--accent);
             transition: transform 0.2s;
             float: right;
         }
 
         &:hover {
             background: var(--tint);
-            color: var(--accent);
         }
 
         &:hover::after {
@@ -394,119 +375,3 @@ nav {
     }
 
 }
-
-/* ---------- Desktop ---------- */
-
-/*
-
-@media (min-width: 992px) {
-    .header {
-        --header-h: 88px;
-    }
-
-    .header__contact-menu {
-        visibility: hidden;
-    }
-
-    .header__logo {
-        width: 48px;
-        height: 48px;
-        margin-left: 20%;
-        margin-right: 20%;
-    }
-
-    .header__nom {
-        font-size: 1.5rem;
-    }
-
-    .header__sous-titre {
-        font-size: 1rem;
-    }
-
-    .header__menu {
-        order: 1;
-        margin-right: 11%;
-        margin-left: 20%;
-    }
-
-    .header__mode-nuit {
-        order: 2;
-        margin-left: 0.5rem;
-    }
-
-    .header__burger {
-        display: none;
-    }
-
-    .header__pages {
-        position: static;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.25rem;
-        padding: 0;
-        background: none;
-        border: 0;
-        box-shadow: none;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        transition: none;
-    }
-
-    .header__pages a {
-        padding: 0.65rem 1.25rem;
-        border-radius: 999px;
-        font-size: 0.95rem;
-    }
-
-    .header__pages a::after {
-        display: none;
-    }
-
-    /* Bouton Contact : texte centré horizontalement et verticalement.
-       ".header .header__contact" est plus spécifique que ".header__pages a", donc
-       display, padding et justify-content ne sont plus écrasés.
-    .header .header__contact {
-        order: 2;
-        visibility: visible;
-        margin-left: auto;
-        margin-right: 4%;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 105px;
-        height: 45px;
-        padding: 0;
-        border: 1px solid var(--line);
-        border-radius: 15%;
-        background: #000000;
-        color: #ffffff;
-        font-family: var(--font-nav);
-        font-size: 0.95rem;
-        line-height: 1;
-        text-align: center;
-        text-decoration: none;
-        cursor: pointer;
-        transition: background-color 0.2s, color 0.2s;
-    }
-
-    .header .header__contact:hover {
-        background: var(--accent);
-        color: var(--accent-ink);
-    }
-
-    .header .header__contact:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-    }
-}
-
-*/
-
-
-//@media (prefers-reduced-motion: reduce) {
-//    * {
-//        transition-duration: 0.01ms !important;
-//    }
-//}

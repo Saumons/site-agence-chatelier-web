@@ -143,11 +143,6 @@ $encre: #1a1a1a;
 
 
 @media screen and (min-width: 601px) {
-    .main {
-        --bordure: 1.4rem;
-        padding: 3.5rem 2.5rem 3rem;
-        border-width: var(--bordure);
-    }
     .main--clipboard{
         --bordure: 1.4rem;
         padding: 10.5rem 2.5rem 3rem;

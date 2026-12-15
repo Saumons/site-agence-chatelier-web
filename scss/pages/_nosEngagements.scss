@@ -135,4 +135,27 @@
     right: auto;
     text-align: center;
   }
+
+  .engagement-box {
+    background-color: #ffffff;
+    border-bottom: 5px solid $grass-green;
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.75rem;
+    box-shadow:
+            0 0.5rem 1.25rem rgba(0, 0, 0, 0.12),
+            0 0.2rem 0.5rem rgba(0, 0, 0, 0.08);
+
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    grid-template-areas: "box .";
+
+    &--inverted {
+      grid-template-columns: 1fr 3fr;
+      grid-template-areas: ". box";
+    }
+
+    > .main__paragraph {
+      grid-area: box;
+    }
+  }
 }
