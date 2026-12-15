@@ -515,7 +515,8 @@ final class DbManager
     public function findAllTypeProjet(): array
     {
         try {
-            $sql = "SELECT * FROM `type_projet`";
+            $sql = "SELECT * FROM `type_projet`
+                    ORDER BY poidsBase ASC";
             $stmt = $this->connexion->prepare($sql);
             $stmt->execute();
             $typesData = $stmt->fetchAll(PDO::FETCH_ASSOC);

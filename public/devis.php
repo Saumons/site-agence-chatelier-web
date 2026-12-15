@@ -430,8 +430,6 @@ if (!$fatalError) {
                                     ><?php echo formOldValue($oldInput, 'notes'); ?></textarea>
                                 </div>
                             </fieldset>
-
-                            <button type="submit" class="quote__submit">Envoyer ma demande de devis</button>
                         </div>
 
                         <!-- Résumé dynamique -->
@@ -457,6 +455,8 @@ if (!$fatalError) {
                                 Le chiffrage définitif vous sera communiqué par notre équipe après étude de votre demande.
                             </p>
                         </aside>
+
+                        <button type="submit" class="quote__submit">Envoyer ma demande de devis</button>
 
                     </div>
                 </form>

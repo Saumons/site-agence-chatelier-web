@@ -61,7 +61,7 @@ $maintenance-table-min-width: 440px;
   box-sizing: border-box;
   max-width: 65ch; // confort de lecture, évite les lignes trop longues sur grand écran
   margin: 0 auto;
-  padding-bottom: 1rem;
+  padding-bottom: 2rem;
   font-family: $font-lexend;
   color: $services-text;
   line-height: 1.5;
@@ -79,19 +79,19 @@ $maintenance-table-min-width: 440px;
 
 .main__packages {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%,30rem), 1fr));
+  grid-template-columns: 1fr;
   gap: 1.25rem;
 
   // À partir de la tablette, passage en grille : auto-fit évite d'avoir à
   // gérer "2 colonnes puis 3 colonnes" avec des breakpoints spécifiques,
   // et empêche une carte isolée de se retrouver seule sur sa ligne.
   @media (min-width: map.get($breakpoints,md)) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%,15rem), 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
 
   @media (min-width: map.get($breakpoints,lg)) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%,15rem), 1fr));
+    //grid-template-columns: repeat(auto-fit, minmax(min(100%,15rem), 1fr));
     gap: 2rem;
   }
 

@@ -233,6 +233,9 @@
 }
 
 @media screen and (min-width: 901px) {
+  .main--home {
+    overflow: hidden;
+  }
   .main__cards {
     .card-project {
       flex-basis: calc((100% - 2rem) / 3);
