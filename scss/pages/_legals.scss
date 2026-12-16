@@ -29,7 +29,6 @@ $legal-space-8: 2rem;
 $legal-space-12: 3rem;
 
 $legal-container-width: 48rem;
-$legal-radius: 0.5rem;
 
 // -----------------------------------------------------------------------------
 // 2. Bloc .legal
@@ -97,7 +96,7 @@ $legal-radius: 0.5rem;
       padding: $legal-space-4 $legal-space-6;
       background: $legal-surface;
       border: 1px solid $legal-border;
-      border-radius: $legal-radius;
+      border-radius: $small;
     }
   }
 
@@ -164,7 +163,6 @@ $legal-radius: 0.5rem;
     &:focus-visible {
       outline: 2px solid $legal-focus;
       outline-offset: 2px;
-      border-radius: 2px;
     }
   }
 
@@ -192,14 +190,6 @@ $legal-radius: 0.5rem;
       color: $legal-text;
       font-weight: 600;
     }
-  }
-
-  // --- Élément : champ à compléter (à supprimer avant mise en ligne) --------
-  &__todo {
-    padding-inline: $legal-space-1;
-    background: $legal-todo-bg;
-    color: $legal-todo-text;
-    border-radius: 2px;
   }
 }
 

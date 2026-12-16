@@ -1,0 +1,53 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_73_419)">
+<rect width="1920" height="1080" fill="#000830"/>
+<line x1="1559.5" y1="806.013" x2="1559.5" y2="319.987" stroke-width="10" stroke="black"/>
+<rect x="1525" y="235" width="67" height="105" fill="black"/>
+<path d="M1558.5 216L1590.98 234.75H1526.02L1558.5 216Z" fill="black"/>
+<g filter="url(#filter0_dif_73_419)">
+<rect x="1532" y="253" width="16" height="74" fill="#FFCC00"/>
+<rect x="1551" y="253" width="15" height="74" fill="#FFCC00"/>
+<path d="M1570 253H1586V327H1570V253Z" fill="#FFCC00"/>
+</g>
+<rect x="1656" y="810" width="118" height="374" fill="#362A14"/>
+<ellipse cx="1832.5" cy="786.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="1655.5" cy="811.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="1532.5" cy="738.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="1890.5" cy="675.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="1715.5" cy="640.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="1597.5" cy="599.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="1785.5" cy="535.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<path d="M234 575L277.107 631.661H416.603L303.748 666.679L346.855 723.339L234 688.321L121.145 723.339L164.252 666.679L51.3972 631.661H190.893L234 575Z" fill="#362A14"/>
+<rect x="174" y="256" width="142" height="404" fill="#362A14"/>
+<ellipse cx="351.5" cy="294.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="269.5" cy="361.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="433.5" cy="374.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="244.5" cy="220.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="134.5" cy="201.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="362.5" cy="178.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="252.5" cy="163.5" rx="117.5" ry="105.5" fill="#29452A"/>
+<ellipse cx="78.5" cy="339.5" rx="117.5" ry="105.5" fill="#29452A"/>
+</g>
+<defs>
+<filter id="filter0_dif_73_419" x="1512" y="233" width="94" height="114" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="10"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.8 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_73_419"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_73_419" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="5"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.8 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_73_419"/>
+<feGaussianBlur stdDeviation="1" result="effect3_foregroundBlur_73_419"/>
+</filter>
+<clipPath id="clip0_73_419">
+<rect width="1920" height="1080" fill="white"/>
+</clipPath>
+</defs>
+</svg>

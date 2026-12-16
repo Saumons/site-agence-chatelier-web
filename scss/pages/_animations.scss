@@ -1,0 +1,492 @@
+@use '../abstracts' as *;
+
+// ============================================================================
+// Animations
+//
+// Principes :
+// - tout est dans `prefers-reduced-motion: no-preference` (accessibilité)
+// - on n'utilise que `translate` / `scale` / `rotate` (jamais `transform`)
+//   pour ne pas entrer en conflit avec les hover existants
+// - APPARITION DU CONTENU (mixin `reveal`) : chaque élément reçoit DEUX
+//   animations jumelles :
+//     1. une animation "temps" -> joue au chargement pour tout ce qui est
+//        déjà visible à l'écran (haut de page)
+//     2. une animation "scroll" (view timeline) -> joue quand l'élément
+//        entre dans l'écran en défilant
+//   Navigateur sans scroll-driven animations : seule la 1re est active, le
+//   contenu s'affiche normalement, rien ne reste caché.
+// ============================================================================
+
+$anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+// ----------------------------------------------------------------------------
+// Keyframes (seul l'état de départ est décrit : l'arrivée = style normal)
+// ----------------------------------------------------------------------------
+@keyframes anim-reveal-up    { from { opacity: 0; translate: 0 2.5rem; } }
+@keyframes anim-reveal-left  { from { opacity: 0; translate: -3rem 0; } }
+@keyframes anim-reveal-right { from { opacity: 0; translate: 3rem 0; } }
+@keyframes anim-reveal-zoom  { from { opacity: 0; scale: 0.9; } }
+@keyframes anim-reveal-blur  { from { opacity: 0; translate: 0 1.5rem; filter: blur(6px); } }
+@keyframes anim-reveal-pop   { from { opacity: 0; scale: 0.3; rotate: -20deg; } }
+@keyframes anim-reveal-img   { from { opacity: 0; scale: 1.25; } }
+
+@keyframes anim-reveal-wipe {
+  from { opacity: 0; clip-path: inset(-0.2em 100% -0.2em 0); }
+  to   { opacity: 1; clip-path: inset(-0.2em -0.2em -0.2em 0); }
+}
+
+@keyframes anim-title-in  { from { opacity: 0; translate: 0 1rem; scale: 0.94; } }
+@keyframes anim-bar-grow  { from { width: 0; } }
+@keyframes anim-underline { to { background-size: 100% 3px; } }
+@keyframes anim-page-in   { from { opacity: 0; translate: 0 12px; } }
+@keyframes anim-fade-up   { from { opacity: 0; translate: 0 10px; } }
+
+@keyframes anim-paw {
+  from { translate: 0 0;     rotate: 0deg; }
+  to   { translate: 0 -14px; rotate: 4deg; }
+}
+
+@keyframes anim-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba($antique-gold, 0.55); }
+  70%  { box-shadow: 0 0 0 18px rgba($antique-gold, 0); }
+  100% { box-shadow: 0 0 0 0 rgba($antique-gold, 0); }
+}
+
+@keyframes anim-clip-swing {
+  0%   { rotate: -14deg; }
+  35%  { rotate: 8deg; }
+  60%  { rotate: -4deg; }
+  80%  { rotate: 2deg; }
+  100% { rotate: 0deg; }
+}
+
+@keyframes anim-shake {
+  0%, 100% { translate: 0 0; }
+  20%, 60% { translate: -6px 0; }
+  40%, 80% { translate: 6px 0; }
+}
+
+@keyframes anim-pop {
+  0%   { scale: 1; }
+  40%  { scale: 1.3; }
+  100% { scale: 1; }
+}
+
+@keyframes anim-pop-soft {
+  0%   { scale: 1; }
+  45%  { scale: 1.05; }
+  100% { scale: 1; }
+}
+
+@keyframes anim-bg-drift {
+  from { translate: 0 0;    scale: 1.08; }
+  to   { translate: 0 -3vh; scale: 1.08; }
+}
+
+// ----------------------------------------------------------------------------
+// Mixins d'apparition
+// ----------------------------------------------------------------------------
+
+// $name   : keyframes d'entrée
+// $delay  : décalage de l'animation "chargement" (éléments déjà visibles)
+// $start/$end : fenêtre de l'animation "scroll" (en % de l'entrée à l'écran)
+@mixin reveal($name, $delay: 0s, $start: 0%, $end: 45%, $dur: 0.8s) {
+  animation:
+          $name $dur $anim-ease backwards,
+          $name linear backwards;
+  animation-delay: $delay, 0s;
+  animation-timeline: auto, view();
+  animation-range: normal, entry $start entry $end;
+}
+
+// Applique reveal() en cascade sur les frères d'une même rangée
+@mixin cascade($name, $count: 6, $delay-step: 0.1s, $range-step: 6%) {
+  @for $i from 1 through $count {
+    &:nth-child(#{$i}) {
+      @include reveal(
+              $name,
+              ($i - 1) * $delay-step,
+              ($i - 1) * $range-step,
+              45% + ($i - 1) * $range-step
+      );
+    }
+  }
+}
+
+// ----------------------------------------------------------------------------
+@media (prefers-reduced-motion: no-preference) {
+
+  // ==========================================================================
+  // 1. Transition entre pages (CSS pur, navigateurs récents)
+  // ==========================================================================
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 0.35s;
+  }
+
+  // Fallback : navigateurs sans view transitions -> simple fondu à l'arrivée
+  @supports not (view-transition-name: none) {
+    .main {
+      animation: anim-page-in 0.5s ease backwards;
+    }
+  }
+
+  // ==========================================================================
+  // 2. Entrée de page : titres, slogan, intro, patte du bandeau d'accueil
+  // ==========================================================================
+  .main .main__header .main__title {
+    animation: anim-title-in 0.8s $anim-ease backwards;
+
+    // la barre dorée sous le titre se "dessine"
+    &::after {
+      animation: anim-bar-grow 0.8s 0.4s ease-out backwards;
+    }
+  }
+
+  .main--home .main__header .slogan {
+    animation: anim-reveal-up 0.8s 0.3s $anim-ease backwards;
+
+    // le mot en gras du slogan se souligne
+    strong {
+      background: linear-gradient($antique-gold, $antique-gold) left bottom / 0 3px no-repeat;
+      animation: anim-underline 0.9s 0.9s ease-out forwards;
+    }
+  }
+
+  // ==========================================================================
+  // 3. Hover (transitions)
+  // ==========================================================================
+
+  // --- Cartes équipe + projets (n'avaient pas de hover) ---
+  .card-member,
+  .card-project {
+    transition: translate 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      translate: 0 -6px;
+      box-shadow: 0 0.9rem 1.8rem rgba(0, 0, 0, 0.18);
+    }
+  }
+
+  // --- Images qui zooment ---
+  .card-member__image,
+  .card-project__image,
+  .card-realisation__image {
+    transition: scale 0.5s ease, rotate 0.5s ease;
+  }
+
+  .card-member:hover .card-member__image {
+    scale: 1.08;
+    rotate: -4deg;
+  }
+
+  .card-project:hover .card-project__image {
+    scale: 1.06;
+  }
+
+  .card-realisation:hover .card-realisation__image {
+    scale: 1.04;
+  }
+
+  // --- Boutons ---
+  .main .main__button,
+  .card-realisation__voir-plus {
+    transition: translate 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      translate: 0 -3px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    &:active {
+      translate: 0 0;
+    }
+  }
+
+  // ==========================================================================
+  // 4. Timeline (Nos engagements) + clipboard (Nos réalisations)
+  // ==========================================================================
+  .timeline__item.--now .timeline__content {
+    animation: anim-pulse 2s 0.8s 1;
+  }
+
+  .clipboard__clip {
+    transform-origin: 50% 0;
+    animation: anim-clip-swing 1.1s 0.3s ease-out backwards;
+  }
+
+  // ==========================================================================
+  // 5. Page devis : états / interactions
+  // ==========================================================================
+  .quote__error {
+    animation: anim-shake 0.45s ease;
+  }
+
+  .quote__field-error {
+    animation: anim-fade-up 0.3s ease;
+  }
+
+  // Onglet qui vient d'être activé
+  .quote__tab--active {
+    animation: anim-pop-soft 0.3s ease;
+  }
+
+  // Option cochée : léger décalage (ta liste de transitions + translate)
+  .quote__option {
+    transition: border-color 0.2s ease, background-color 0.2s ease, translate 0.25s ease;
+
+    &:has(input:checked) {
+      translate: 4px 0;
+    }
+  }
+
+  // Icône Particulier / Entreprise : petit "pop" quand elle est choisie
+  .quote__contact-type-option:has(.quote__contact-type-input:checked) .quote__contact-type-icon {
+    animation: anim-pop 0.4s ease;
+  }
+
+  .quote__contact-type-option {
+    transition: border-color 0.2s ease, background-color 0.2s ease, translate 0.2s ease;
+
+    &:hover {
+      translate: 0 -3px;
+    }
+  }
+
+  // Bouton d'envoi (ta liste de transitions + translate/ombre)
+  .quote__submit {
+    transition: background-color 0.2s ease, transform 0.15s ease, translate 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      translate: 0 -2px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  // ==========================================================================
+  // 6. APPARITION DU CONTENU
+  //    Au chargement pour le haut de page, au scroll pour le reste.
+  //    Les éléments internes ont leur propre apparition, décalée, pour un effet "en cascade".
+  // ==========================================================================
+
+  // --- 6.1 Textes génériques (toutes pages) ---
+  .main__subtitle {
+    @include reveal(anim-reveal-wipe, 0s, 0%, 40%, 0.9s);
+  }
+
+  .main__paragraph {
+    @include reveal(anim-reveal-blur, 0.15s, 0%, 50%);
+  }
+
+  .main__intro {
+    @include reveal(anim-reveal-blur, 0.3s, 0%, 50%);
+  }
+
+  .identity-box,
+  .main .main__button {
+    @include reveal(anim-reveal-zoom, 0.1s, 0%, 45%);
+  }
+
+  // --- 6.2 Accueil : équipe ---
+  .card-member {
+    @include cascade(anim-reveal-up, 4, 0.12s, 5%);
+  }
+
+  .card-member__image {
+    @include reveal(anim-reveal-pop, 0.25s, 5%, 55%, 0.9s);
+  }
+
+  .card-member__name {
+    @include reveal(anim-reveal-up, 0.35s, 12%, 58%);
+  }
+
+  .card-member__description {
+    @include reveal(anim-reveal-blur, 0.45s, 18%, 65%);
+  }
+
+  // --- 6.3 Accueil : engagements ---
+  .engagement-card {
+    @include cascade(anim-reveal-up, 3, 0.12s, 8%);
+  }
+
+  .engagement-card h3 {
+    @include reveal(anim-reveal-left, 0.25s, 8%, 55%);
+  }
+
+  .engagement-card p {
+    @include reveal(anim-reveal-blur, 0.35s, 14%, 62%);
+  }
+
+  // --- 6.4 Accueil : projets / services (cartes avec photo) ---
+  .card-project {
+    @include cascade(anim-reveal-up, 3, 0.12s, 8%);
+  }
+
+  .card-project__image {
+    @include reveal(anim-reveal-img, 0.15s, 0%, 50%, 1s);
+  }
+
+  .card-project__name {
+    @include reveal(anim-reveal-up, 0.3s, 12%, 58%);
+  }
+
+  .card-project__description {
+    @include reveal(anim-reveal-blur, 0.4s, 18%, 65%);
+  }
+
+  // --- 6.5 Nos services : cartes de formules ---
+  .packages__card-service {
+    @include cascade(anim-reveal-up, 3, 0.12s, 8%);
+  }
+
+  .card-service__title {
+    @include reveal(anim-reveal-zoom, 0.2s, 6%, 52%);
+  }
+
+  .card-service__description {
+    @include reveal(anim-reveal-blur, 0.3s, 12%, 58%);
+  }
+
+  .card-service__subtitle {
+    @include reveal(anim-reveal-left, 0.35s, 16%, 60%);
+  }
+
+  // puces une par une (le <h4> est le 1er enfant, les <li> suivent)
+  .card-service__features li {
+    @for $i from 2 through 8 {
+      &:nth-child(#{$i}) {
+        @include reveal(
+                anim-reveal-left,
+                0.3s + $i * 0.08s,
+                10% + $i * 4%,
+                50% + $i * 4%
+        );
+      }
+    }
+  }
+
+  .card-service__price {
+    @include reveal(anim-reveal-zoom, 0.85s, 30%, 75%);
+  }
+
+  .card-service__cta {
+    @include reveal(anim-reveal-up, 0.95s, 34%, 80%);
+  }
+
+  // --- 6.6 Nos services : tableau de maintenance ---
+  .maintenance__table-wrapper {
+    @include reveal(anim-reveal-up, 0.1s, 0%, 45%);
+  }
+
+  .maintenance__table thead th {
+    @include cascade(anim-reveal-up, 4, 0.08s, 4%);
+  }
+
+  .maintenance__table tbody tr {
+    @include cascade(anim-reveal-left, 2, 0.15s, 8%);
+  }
+
+  // --- 6.7 Nos engagements : timeline ---
+  .timeline__item {
+    @include reveal(anim-reveal-up, 0.1s, 0%, 50%);
+  }
+
+  .timeline__content h3 {
+    @include reveal(anim-reveal-blur, 0.3s, 12%, 60%);
+  }
+
+  // --- 6.8 Nos réalisations ---
+  .card-realisation {
+    @include reveal(anim-reveal-up, 0.1s, 0%, 50%);
+  }
+
+  .card-realisation__image {
+    @include reveal(anim-reveal-wipe, 0.25s, 5%, 55%, 1s);
+  }
+
+  .card-realisation__name {
+    @include reveal(anim-reveal-up, 0.4s, 12%, 58%);
+  }
+
+  .card-realisation__description {
+    @include reveal(anim-reveal-blur, 0.5s, 18%, 65%);
+  }
+
+  .card-realisation__btn {
+    @include reveal(anim-reveal-zoom, 0.7s, 24%, 70%);
+  }
+
+  // --- 6.9 Devis ---
+  .quote__step {
+    @include reveal(anim-reveal-up, 0.1s, 0%, 45%);
+  }
+
+  .quote__step-title {
+    @include reveal(anim-reveal-left, 0.2s, 5%, 50%);
+  }
+
+  // champs : cascade ; rejoue aussi quand un champ est dé-masqué
+  // (Particulier <-> Entreprise) puisque l'animation repart à l'affichage
+  .quote__field {
+    @include cascade(anim-reveal-up, 6, 0.07s, 4%);
+  }
+
+  // options injectées par le JS : apparaissent une à une, y compris quand
+  // on change d'onglet (le panneau passe de masqué à affiché)
+  .quote__option {
+    @include cascade(anim-reveal-left, 8, 0.05s, 3%);
+  }
+
+  .quote__contact-type-option {
+    @include cascade(anim-reveal-zoom, 2, 0.1s, 6%);
+  }
+
+  .quote__submit {
+    @include reveal(anim-reveal-zoom, 0.2s, 0%, 45%);
+  }
+
+  .quote__summary {
+    @include reveal(anim-reveal-zoom, 0.3s, 0%, 50%, 0.9s);
+  }
+
+  // ==========================================================================
+  // 7. Écran large : entrées latérales + parallaxe du fond
+  //    (.main y a overflow hidden : aucun risque de scroll horizontal)
+  // ==========================================================================
+  @media screen and (min-width: 901px) {
+    .card-member {
+      @include cascade(anim-reveal-left, 4, 0.12s, 5%);
+    }
+
+    .card-member--inverted {
+      @include cascade(anim-reveal-right, 4, 0.12s, 5%);
+    }
+
+    .timeline__item {
+      @include reveal(anim-reveal-left, 0.1s, 0%, 50%);
+    }
+
+    .timeline__item.--inverted {
+      @include reveal(anim-reveal-right, 0.1s, 0%, 50%);
+    }
+
+    .card-realisation {
+      @include reveal(anim-reveal-left, 0.1s, 0%, 50%);
+    }
+
+    .card-realisation--reverse {
+      @include reveal(anim-reveal-right, 0.1s, 0%, 50%);
+    }
+
+    // Fond fixe : légère parallaxe liée au scroll
+    @supports (animation-timeline: scroll()) {
+      .page-background {
+        animation: anim-bg-drift linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+}
