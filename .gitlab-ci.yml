@@ -159,7 +159,7 @@ composer:build_prod:
 
 deploy:prod:
   stage: deploy
-  image: debian:bookworm-slim
+  image: alpine:3.20
   needs:
     - job: composer:build_prod
       artifacts: true
