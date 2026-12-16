@@ -9,8 +9,10 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
 <!-- background -->
-<img class="page-background page-background--accueil" src="assets/images/svg/fonds/nosRealisations.svg" alt="">
-
+    <img class="page-background page-background--realisations page-background--jour"
+         src="./assets/images/svg/fonds/nosRealisations.svg" alt="">
+    <img class="page-background page-background--realisations page-background--nuit"
+         src="./assets/images/svg/fonds/NosRealisations-nuit.svg" alt="" loading="lazy">
 <main class="main  main--clipboard">
 
     <!-- pince du clipboard (purement décorative) -->
@@ -28,16 +30,16 @@ require __DIR__ . '/../templates/header.php';
                 <img class="card-realisation__image card-realisation__image--DDTM"
                      src="./assets/images/placeholders/DDTM.png" alt="Projet de la DDTM">
                 <div class="card-realisation__texte">
-                    <h3 class="card-realisation__name">Projet de la DDTM</h3>
+                    <h3 class="card-realisation__name">Projet Eau'Ryzon</h3>
                     <p class="card-realisation__description">
                         Mise en place d'une base de données à partir de tableurs.
                         <br>
                         Réalisation d'une application web avec des fonctionnalités de consultation et de gestion de
                         données.
                     </p>
-                    <div class="card-realisation__btn">
+                    <!-- <div class="card-realisation__btn">
                         <button class="card-realisation__voir-plus">Voir plus</button>
-                    </div>
+                    </div> -->
                 </div>
             </article>
         </div>

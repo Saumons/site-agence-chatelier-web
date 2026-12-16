@@ -8,7 +8,10 @@ require __DIR__ . '/../templates/header.php';
 
 ?>
 
-    <img class="page-background page-background--accueil" src="assets/images/svg/fonds/accueil.svg" alt="">
+    <img class="page-background page-background--accueil page-background--jour"
+         src="./assets/images/svg/fonds/accueil.svg" alt="">
+    <img class="page-background page-background--accueil page-background--nuit"
+         src="./assets/images/svg/fonds/Accueil-nuit.svg" alt="" loading="lazy">
 
     <main class="main main--home">
         <header class="main__header">
@@ -39,34 +42,38 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="card-member__container">
                 <article class="main__article card-member card-member--1">
-                    <img class="card-member__image" src="./assets/images/placeholders/raph1.jpg" alt="Falafel Picard">
+                    <img class="card-member__image" src="./assets/images/placeholders/raph1.jpg" alt="Raphael Girard">
                     <div class="card-member__texts">
+                        <span class="card-member__role card-member__role--back">Dév. back-end</span>
                         <h3 class="card-member__name">Raphael Girard</h3>
-                        <p class="card-member__description">Responsable du <strong>développement back-end</strong> et membre fondateur de Chat’elier Web.</p>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il conçoit la partie <strong>serveur</strong> : logique métier, base de données et traitement des formulaires.</p>
                     </div>
                 </article>
 
                 <article class="main__article card-member card-member--inverted card-member--2">
                     <img class="card-member__image" src="./assets/images/placeholders/clovis.jpg" alt="Clovis Jouanneau">
                     <div class="card-member__texts">
+                        <span class="card-member__role card-member__role--back">Dév. back-end</span>
                         <h3 class="card-member__name">Clovis Jouanneau</h3>
-                        <p class="card-member__description">Responsable <strong>git</strong> et membre fondateur de Chat’elier Web.</p>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il développe côté <strong>serveur</strong> et garde la main sur <strong>git</strong> : branches, merges et historique propre.</p>
                     </div>
                 </article>
 
                 <article class="main__article card-member card-member--3">
                     <img class="card-member__image" src="./assets/images/placeholders/eydan.jpg" alt="Eydan Gannot">
                     <div class="card-member__texts">
+                        <span class="card-member__role card-member__role--front">Dév. front-end</span>
                         <h3 class="card-member__name">Eydan Gannot</h3>
-                        <p class="card-member__description">Responsable <strong>graphiste</strong> et membre fondateur de Chat’elier Web.</p>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il intègre les interfaces et signe l’<strong>identité graphique</strong> de l’agence.</p>
                     </div>
                 </article>
 
                 <article class="main__article card-member card-member--inverted card-member--4">
                     <img class="card-member__image" src="./assets/images/placeholders/dorian.jpg" alt="Dorian Adam">
                     <div class="card-member__texts">
-                        <h3 class="card-member__name">Dorain Adam</h3>
-                        <p class="card-member__description">Responsable du <strong>développement front-end</strong> et membre fondateur de Chat’elier Web.</p>
+                        <span class="card-member__role card-member__role--front">Dév. front-end</span>
+                        <h3 class="card-member__name">Dorian Adam</h3>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il donne vie aux maquettes en <strong>HTML, CSS et JavaScript</strong> : intégration, responsive et animations.</p>
                     </div>
                 </article>
             </div>

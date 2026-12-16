@@ -155,6 +155,10 @@ nav {
         visibility: visible;
         order: 2;
     }
+
+    &:hover{
+        background-color: $grey-minus-21;
+    }
 }
 
 
@@ -362,9 +366,6 @@ nav {
 
 .header__contact {
     @media (width >= #{map.get($breakpoints, xmd)}) {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         padding: 15px;
         border: 1px solid var(--line);
         border-radius: $round;

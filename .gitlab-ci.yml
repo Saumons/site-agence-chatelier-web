@@ -23,7 +23,7 @@ stages:
   - deploy
 
 variables:
-  PHP_IMAGE: "php:8.5-cli"
+  PHP_IMAGE: "php:8.4-cli"
   NODE_IMAGE: "node:22-bookworm"
   COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.cache/composer"
   NPM_CACHE_DIR: "$CI_PROJECT_DIR/.cache/npm"
@@ -159,15 +159,14 @@ composer:build_prod:
 
 deploy:prod:
   stage: deploy
-  image: debian:bookworm-slim
+  image: alpine:3.20
   needs:
     - job: composer:build_prod
       artifacts: true
     - job: scss:build
       artifacts: true
   before_script:
-    - apt-get update
-    - apt-get install -y rsync openssh-client
+    - apk add --no-cache rsync openssh-client
 
     - |
       if [ -z "$SSH_PRIVATE_KEY" ]; then
