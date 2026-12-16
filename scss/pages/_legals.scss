@@ -31,18 +31,24 @@ $legal-space-12: 3rem;
 $legal-container-width: 48rem;
 
 // -----------------------------------------------------------------------------
-// 2. Bloc .legal
+// 2. Bloc .legal (mobile-first : styles de base = mobile, @media = sm et plus)
 // -----------------------------------------------------------------------------
 
 .legal {
-  padding-block: $legal-space-8 $legal-space-12;
+  padding-block: $legal-space-6 $legal-space-12;
   padding-inline: $legal-space-4;
   background: $legal-bg;
   color: $legal-text;
   font-family: $legal-font-body;
   font-size: 1rem;
   line-height: 1.65;
+  overflow-wrap: break-word;
   -webkit-text-size-adjust: 100%;
+
+  @media (width >= #{map.get($breakpoints, sm)}) {
+    padding-block: $legal-space-8 $legal-space-12;
+    padding-inline: $legal-space-6;
+  }
 
   // --- Élément : conteneur ---------------------------------------------------
   &__container {
@@ -55,48 +61,73 @@ $legal-container-width: 48rem;
     margin: 0 0 $legal-space-2;
     color: $legal-text;
     font-family: $legal-font-heading;
-    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+    font-size: clamp(1.625rem, 1.4rem + 1.6vw, 2.25rem);
     line-height: 1.2;
     text-wrap: balance;
   }
 
   &__updated {
-    margin: 0 0 $legal-space-8;
+    margin: 0 0 $legal-space-6;
     color: $legal-text-muted;
     font-size: 0.875rem;
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      margin-bottom: $legal-space-8;
+    }
   }
 
   &__heading {
     margin: 0 0 $legal-space-3;
     color: $legal-text;
     font-family: $legal-font-heading;
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     line-height: 1.3;
     text-wrap: balance;
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      font-size: 1.25rem;
+    }
   }
 
   &__subheading {
-    margin: $legal-space-6 0 $legal-space-2;
+    margin: $legal-space-4 0 $legal-space-2;
     color: $legal-text;
     font-family: $legal-font-heading;
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.35;
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      margin-top: $legal-space-6;
+      font-size: 1.05rem;
+    }
   }
 
   // --- Élément : section -----------------------------------------------------
   &__section {
-    margin-top: $legal-space-8;
+    margin-top: $legal-space-6;
 
     &:first-child {
       margin-top: 0;
     }
 
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      margin-top: $legal-space-8;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
     // Modificateur : bloc de contact, mis en avant sur fond clair
     &--contact {
-      padding: $legal-space-4 $legal-space-6;
+      padding: $legal-space-4;
       background: $legal-surface;
       border: 1px solid $legal-border;
       border-radius: $small;
+
+      @media (width >= #{map.get($breakpoints, sm)}) {
+        padding: $legal-space-4 $legal-space-6;
+      }
     }
   }
 
@@ -105,35 +136,48 @@ $legal-container-width: 48rem;
     margin: 0 0 $legal-space-3;
 
     &--lead {
-      margin-bottom: $legal-space-6;
-      font-size: 1.0625rem;
+      margin-bottom: $legal-space-4;
+      font-size: 1rem;
+
+      @media (width >= #{map.get($breakpoints, sm)}) {
+        margin-bottom: $legal-space-6;
+        font-size: 1.0625rem;
+      }
     }
   }
 
   &__list {
     margin: 0 0 $legal-space-3;
-    padding-left: $legal-space-6;
+    padding-left: $legal-space-4;
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      padding-left: $legal-space-6;
+    }
   }
 
   &__item {
-    margin-bottom: $legal-space-1;
+    margin-bottom: $legal-space-2;
 
     &:last-child {
       margin-bottom: 0;
     }
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      margin-bottom: $legal-space-1;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 
   // --- Éléments : liste de définitions (libellé / valeur) -------------------
+  // Mobile : une colonne (libellé au-dessus de sa valeur)
+  // sm et plus : deux colonnes (libellé | valeur)
   &__definitions {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: $legal-space-1 $legal-space-4;
+    grid-template-columns: minmax(0, 1fr);
     margin: 0 0 $legal-space-3;
-
-    @media (width >= #{map.get($breakpoints, sm)}) {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
   }
 
   &__term {
@@ -142,10 +186,14 @@ $legal-container-width: 48rem;
   }
 
   &__description {
-    margin: 0;
+    margin: 0 0 $legal-space-3;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
 
     @media (width >= #{map.get($breakpoints, sm)}) {
-      margin-bottom: $legal-space-2;
+      margin: 0;
     }
   }
 
@@ -154,6 +202,7 @@ $legal-container-width: 48rem;
     color: $legal-link;
     text-decoration: underline;
     text-underline-offset: 0.15em;
+    overflow-wrap: anywhere;
 
     &:hover {
       color: $legal-link-hover;
@@ -174,67 +223,31 @@ $legal-container-width: 48rem;
 
   &__table {
     width: 100%;
+    min-width: 30rem;
     border-collapse: collapse;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
+
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      min-width: 0;
+      font-size: 0.9375rem;
+    }
   }
 
   &__cell {
-    padding: $legal-space-2 $legal-space-3;
+    padding: $legal-space-2;
     background: $legal-surface;
     border: 1px solid $legal-border;
     text-align: left;
     vertical-align: top;
 
+    @media (width >= #{map.get($breakpoints, sm)}) {
+      padding: $legal-space-2 $legal-space-3;
+    }
+
     &--head {
       background: $legal-border;
       color: $legal-text;
       font-weight: 600;
-    }
-  }
-}
-
-// -----------------------------------------------------------------------------
-// 3. Impression
-// -----------------------------------------------------------------------------
-
-@media print {
-  .legal {
-    padding: 0;
-    background: #fff;
-    color: #000;
-    font-size: 11pt;
-
-    &__container {
-      max-width: none;
-    }
-
-    &__section {
-      break-inside: avoid-page;
-
-      &--contact {
-        padding: 0;
-        background: none;
-        border: 0;
-      }
-    }
-
-    &__cell {
-      background: none;
-    }
-
-    &__link {
-      color: inherit;
-      text-decoration: none;
-
-      &[href^="http"]::after {
-        content: " (" attr(href) ")";
-        font-size: 0.85em;
-      }
-    }
-
-    &__todo {
-      background: none;
-      color: inherit;
     }
   }
 }

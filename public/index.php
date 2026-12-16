@@ -46,7 +46,7 @@ require __DIR__ . '/../templates/header.php';
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--back">Dév. back-end</span>
                         <h3 class="card-member__name">Raphael Girard</h3>
-                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il conçoit la partie <strong>serveur</strong> : logique métier, base de données et traitement des formulaires.</p>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il conçoit la partie <strong>serveur</strong> : <strong>logique métier</strong>, <strong>base de données</strong> et <strong>traitement des formulaires</strong>.</p>
                     </div>
                 </article>
 
@@ -55,7 +55,7 @@ require __DIR__ . '/../templates/header.php';
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--back">Dév. back-end</span>
                         <h3 class="card-member__name">Clovis Jouanneau</h3>
-                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il développe côté <strong>serveur</strong> et garde la main sur <strong>git</strong> : branches, merges et historique propre.</p>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il développe côté <strong>serveur</strong> et garde la main sur <strong>git</strong> : <strong>branches</strong>, <strong>merges</strong> et <strong>historique propre</strong>.</p>
                     </div>
                 </article>
 
@@ -64,7 +64,7 @@ require __DIR__ . '/../templates/header.php';
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--front">Dév. front-end</span>
                         <h3 class="card-member__name">Eydan Gannot</h3>
-                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il intègre les interfaces et signe l’<strong>identité graphique</strong> de l’agence.</p>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il intègre les <strong>interfaces</strong> et signe l’<strong>identité graphique</strong> de l’agence.</p>
                     </div>
                 </article>
 
@@ -73,7 +73,7 @@ require __DIR__ . '/../templates/header.php';
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--front">Dév. front-end</span>
                         <h3 class="card-member__name">Dorian Adam</h3>
-                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il donne vie aux maquettes en <strong>HTML, CSS et JavaScript</strong> : intégration, responsive et animations.</p>
+                        <p class="card-member__description">Membre fondateur de Chat’elier Web, il donne vie aux maquettes en <strong>HTML, CSS et JavaScript</strong> : <strong>intégration</strong>, <strong>responsive</strong> et <strong>animations</strong>.</p>
                     </div>
                 </article>
             </div>
@@ -104,7 +104,7 @@ require __DIR__ . '/../templates/header.php';
                     <p>Nous croyons qu'un <strong>web plus ouvert</strong> se construit aussi par le partage. Transmettre nos connaissances, accompagner les jeunes talents et faire découvrir les <strong>métiers du numérique</strong> font partie de nos ambitions.</p>
                 </article>
             </div>
-            <a href="nosEngagements.php" class="main__button main__button--engagements">Voir plus</a>
+            <a href="nosEngagements" class="main__button main__button--engagements">Voir plus</a>
         </section>
 
         <section class="main__section main__section--project">
@@ -123,7 +123,7 @@ require __DIR__ . '/../templates/header.php';
                     <p class="card-project__description"><strong>Site réalisé en wordpress</strong></p>
                 </article>
             </div>
-            <a href="nosRealisations.php" class="main__button main__button--engagements">Voir plus</a>
+            <a href="nosRealisations" class="main__button main__button--engagements">Voir plus</a>
         </section>
 
         <section class="main__section main__section--services">
@@ -147,7 +147,7 @@ require __DIR__ . '/../templates/header.php';
                     <p class="card-project__description">A partir de <strong>6 900€ HT</strong></p>
                 </article>
             </div>
-            <a href="nosServices.php" class="main__button main__button--projects">Faire un devis</a>
+            <a href="nosServices" class="main__button main__button--projects">Faire un devis</a>
         </section>
 
 
