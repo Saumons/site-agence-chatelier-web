@@ -66,7 +66,7 @@ require __DIR__ . '/../templates/header.php';
                     <li>Design responsive</li>
                     <li>Référencement de base (SEO)</li>
                 </ul>
-                <p class="card-service__price">À partir de <strong>6 900 €</strong></p>
+                <p class="card-service__price">À partir de <strong>1 600 €</strong></p>
                 <a href="devis?tab=commerce" class="card-service__cta">Faire un devis</a>
             </article>
 
@@ -85,7 +85,7 @@ require __DIR__ . '/../templates/header.php';
                     <li>Authentification / espace utilisateur</li>
                     <li>Maintenance et évolutions</li>
                 </ul>
-                <p class="card-service__price">À partir de <strong>3 200 €</strong></p>
+                <p class="card-service__price">À partir de <strong>2 720 €</strong></p>
                 <a href="devis?tab=webApp" class="card-service__cta">Faire un devis</a>
             </article>
         </section>
