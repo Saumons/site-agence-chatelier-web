@@ -53,9 +53,9 @@ require __DIR__ . '/../templates/header.php';
                     <p class="card-realisation__description">
                         Développement d'un <strong>thème wordpress sur mesure</strong>
                     </p>
-                    <div class="card-realisation__btn">
+                    <!-- <div class="card-realisation__btn">
                         <button class="card-realisation__voir-plus">Voir plus</button>
-                    </div>
+                    </div> -->
                 </div>
             </article>
         </div>
@@ -74,7 +74,7 @@ require __DIR__ . '/../templates/header.php';
                         que ses réalisations
                     </p>
                     <div class="card-realisation__btn">
-                        <a href="ficheRealisationAgence.php" class="card-realisation__voir-plus">Voir plus</a>
+                        <a href="ficheRealisationAgence" class="card-realisation__voir-plus">Voir plus</a>
                     </div>
                 </div>
             </article>

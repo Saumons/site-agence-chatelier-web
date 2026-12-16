@@ -123,7 +123,7 @@ require __DIR__ . '/../templates/header.php';
                     <p class="card-project__description">Thème sur mesure <strong>wordpress</strong></p>
                 </article>
                 <article class="main__article card-project card-project--active">
-                    <a href="./ficheRealisationAgence.php" class="card-project__image-link">
+                    <a href="./ficheRealisationAgence" class="card-project__image-link">
                         <img
                                 class="card-project__image"
                                 src="./assets/images/svg/logos/noir/Chatelier Logo Seul.svg"
@@ -132,7 +132,7 @@ require __DIR__ . '/../templates/header.php';
                     </a>
 
                     <h3 class="card-project__name">
-                        <a href="./ficheRealisationAgence.php" class="card-project__link">
+                        <a href="./ficheRealisationAgence" class="card-project__link">
                             Site vitrine de l'agence Chat'elier Web
                         </a>
                     </h3>
