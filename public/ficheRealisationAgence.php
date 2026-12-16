@@ -99,13 +99,13 @@ $projet = [
                 ],
                 [
                         'type'    => 'Vue mobile',
-                        'src'     => './assets/images/realisation/siteAgence/accueilDesktopJour.png',
+                        'src'     => './assets/images/realisation/siteAgence/accueilMobileJour.png',
                         'alt'     => "Page d'accueil du site vitrine de Chat'elier Web sur un smartphone",
                         'legende' => "Version mobile de la page d'accueil adaptée aux usages smartphone.",
                 ],
                 [
                         'type'    => 'Thème sombre',
-                        'src'     => './assets/images/realisation/siteAgence/accueilDesktopJour.png',
+                        'src'     => './assets/images/realisation/siteAgence/accueilDesktopNuit.png',
                         'alt'     => "Site vitrine de Chat'elier Web affiché en thème sombre",
                         'legende' => "Version sombre du site permettant une consultation plus confortable dans les environnements faiblement éclairés.",
                 ],
@@ -214,7 +214,33 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <!-- ============================================================
-             2. INFORMATIONS CLÉS
+             2. GALERIE DU PROJET
+             Structure extensible : chaque entrée du tableau $projet['galerie']
+             devient une <figure>. Ajouter une capture = ajouter une entrée.
+        ============================================================= -->
+        <section class="main__section main__section--fiche-projet main__section--galerie-projet">
+            <h2 class="main__subtitle">Galerie du projet</h2>
+
+            <div class="projet-galerie">
+                <?php foreach ($projet['galerie'] as $visuel): ?>
+                    <figure class="projet-galerie__item">
+                        <img
+                                class="projet-galerie__image"
+                                src="<?= htmlspecialchars($visuel['src']) ?>"
+                                alt="<?= htmlspecialchars($visuel['alt']) ?>"
+                                loading="lazy"
+                        >
+                        <figcaption class="projet-galerie__legende">
+                            <span class="projet-galerie__type"><?= htmlspecialchars($visuel['type']) ?></span>
+                            <?= htmlspecialchars($visuel['legende']) ?>
+                        </figcaption>
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             3. INFORMATIONS CLÉS
         ============================================================= -->
         <section class="main__section main__section--fiche-projet main__section--infos-projet">
             <h2 class="main__subtitle">Informations clés</h2>
@@ -229,12 +255,12 @@ require __DIR__ . '/../templates/header.php';
                     <dd><?= htmlspecialchars($projet['secteur']) ?></dd>
                 </div>
                 <div class="projet-infos__item">
-                    <dt>Durée</dt>
-                    <dd><?= htmlspecialchars($projet['duree']) ?></dd>
-                </div>
-                <div class="projet-infos__item">
                     <dt>Année</dt>
                     <dd><?= htmlspecialchars($projet['annee']) ?></dd>
+                </div>
+                <div class="projet-infos__item">
+                    <dt>Durée</dt>
+                    <dd><?= htmlspecialchars($projet['duree']) ?></dd>
                 </div>
                 <div class="projet-infos__item">
                     <dt>Technologies</dt>
@@ -260,7 +286,7 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <!-- ============================================================
-             3. CONTEXTE DU PROJET
+             4. CONTEXTE DU PROJET
         ============================================================= -->
         <section class="main__section main__section--fiche-projet main__section--contexte-projet">
             <h2 class="main__subtitle">Contexte du projet</h2>
@@ -277,7 +303,7 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <!-- ============================================================
-             4. OBJECTIFS DU PROJET
+             5. OBJECTIFS DU PROJET
         ============================================================= -->
         <section class="main__section main__section--fiche-projet main__section--objectifs-projet">
             <h2 class="main__subtitle">Objectifs du projet</h2>
@@ -295,7 +321,7 @@ require __DIR__ . '/../templates/header.php';
         </section>
 
         <!-- ============================================================
-             5. NOTRE RÉPONSE
+             6. NOTRE RÉPONSE
         ============================================================= -->
         <section class="main__section main__section--fiche-projet main__section--reponse-projet">
             <h2 class="main__subtitle">Notre réponse</h2>
@@ -318,32 +344,6 @@ require __DIR__ . '/../templates/header.php';
                     <li class="projet-fonctionnalites__item"><?= htmlspecialchars($fonctionnalite) ?></li>
                 <?php endforeach; ?>
             </ul>
-        </section>
-
-        <!-- ============================================================
-             6. GALERIE DU PROJET
-             Structure extensible : chaque entrée du tableau $projet['galerie']
-             devient une <figure>. Ajouter une capture = ajouter une entrée.
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--galerie-projet">
-            <h2 class="main__subtitle">Galerie du projet</h2>
-
-            <div class="projet-galerie">
-                <?php foreach ($projet['galerie'] as $visuel): ?>
-                    <figure class="projet-galerie__item">
-                        <img
-                                class="projet-galerie__image"
-                                src="<?= htmlspecialchars($visuel['src']) ?>"
-                                alt="<?= htmlspecialchars($visuel['alt']) ?>"
-                                loading="lazy"
-                        >
-                        <figcaption class="projet-galerie__legende">
-                            <span class="projet-galerie__type"><?= htmlspecialchars($visuel['type']) ?></span>
-                            <?= htmlspecialchars($visuel['legende']) ?>
-                        </figcaption>
-                    </figure>
-                <?php endforeach; ?>
-            </div>
         </section>
 
         <!-- ============================================================
@@ -440,3 +440,4 @@ require __DIR__ . '/../templates/header.php';
 <?php
 require __DIR__ . '/../templates/footer.php';
 ?>
+
