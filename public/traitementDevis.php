@@ -21,7 +21,7 @@ try {
     );
     $handler->handle();
 
-    header('Location:'.BASE_URL . '/devisMerci.php');
+    header('Location:'.BASE_URL . 'devisMerci.php');
     exit;
 
 } catch (FormValidationException $e) {
@@ -32,7 +32,7 @@ try {
     // restituée pour éviter à l'utilisateur de tout retaper.
     $_SESSION['devis_errors'] = $e->getErrors();
     $_SESSION['devis_old_input'] = $_POST;
-    header('Location:'.BASE_URL . '/devis.php');
+    header('Location:'.BASE_URL . 'devis.php');
     exit;
 
 } catch (InvalidArgumentException $e) {
@@ -40,7 +40,7 @@ try {
     // falsification DevTools...) : message explicite, retour au
     // formulaire plutôt qu'une page blanche ou une erreur fatale.
     $_SESSION['devis_error'] = $e->getMessage();
-    header('Location:'.BASE_URL . '/devis.php');
+    header('Location:'.BASE_URL . 'devis.php');
     exit;
 
 } catch (DatabaseException $e) {
@@ -54,7 +54,7 @@ try {
     // si la base redevient disponible entre-temps.
     error_log('[traitementDevis] ' . $e->getMessage());
     $_SESSION['devis_error'] = 'Une erreur technique est survenue, merci de réessayer plus tard.';
-    header('Location:' .BASE_URL .'/devis.php');
+    header('Location:' .BASE_URL .'devis.php');
     exit;
 
 } catch (\Throwable $e) {
@@ -63,6 +63,6 @@ try {
     // normalement jamais se produire).
     error_log('[traitementDevis] Erreur inattendue : ' . $e->getMessage());
     $_SESSION['devis_error'] = 'Une erreur est survenue, merci de réessayer plus tard.';
-    header('Location:'.BASE_URL . '/devis.php');
+    header('Location:'.BASE_URL . 'devis.php');
     exit;
 }

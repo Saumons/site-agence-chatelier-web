@@ -128,15 +128,18 @@ if (!$fatalError) {
     }
 }
 ?>
-    <img class="page-background page-background--devis" src="./assets/images/svg/fonds/nosServices.svg" alt="">
+    <img class="page-background page-background--services page-background--jour"
+         src="./assets/images/svg/fonds/nosServices.svg" alt="">
+    <img class="page-background page-background--services page-background--nuit"
+         src="./assets/images/svg/fonds/NosServices-nuit.svg" alt="" loading="lazy">
 
     <main class="main">
         <header class="main__header">
             <h1 class="main__title">Demande de devis</h1>
             <p class="main__intro">
-                Décrivez votre projet en quelques clics&nbsp;: choisissez le type de site, cochez les options qui vous
-                intéressent, et obtenez immédiatement une première estimation de sa complexité. Notre équipe affine
-                ensuite ce chiffrage et revient vers vous sous 72h ouvrées.
+                Décrivez votre <strong>projet</strong> en quelques clics&nbsp;: choisissez le <strong>type de site</strong>, cochez les <strong>options</strong> qui vous
+                intéressent, et obtenez immédiatement une <strong>première estimation</strong> de sa complexité. Notre équipe affine
+                ensuite ce <strong>chiffrage</strong> et revient vers vous sous <strong>72h ouvrées</strong>.
             </p>
         </header>
 

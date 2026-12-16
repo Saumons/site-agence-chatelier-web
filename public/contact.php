@@ -37,7 +37,10 @@ unset($_SESSION['contact_errors'], $_SESSION['contact_old_input']);
          contact.svg, uniquement privé de ce groupe. -->
     <picture>
         <source media="(min-width: 901px)" srcset="./assets/images/svg/fonds/contactDesktop.svg">
-        <img class="page-background page-background--contact" src="./assets/images/svg/fonds/contactMobile.svg" alt="">
+        <img class="page-background page-background--contact page-background--jour"
+             src="./assets/images/svg/fonds/contactMobile.svg" alt="">
+        <img class="page-background page-background--contact page-background--nuit"
+             src="./assets/images/svg/fonds/contactMobileNuit.svg" alt="" loading="lazy">
     </picture>
 
     <main class="main main--contact">

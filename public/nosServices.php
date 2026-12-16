@@ -7,7 +7,10 @@ $pageTitle = "Nos Services";
 require __DIR__ . '/../templates/header.php';
 
 ?>
-<img class="page-background page-background--engagements" src="./assets/images/svg/fonds/nosServices.svg" alt="">
+<img class="page-background page-background--services page-background--jour"
+     src="./assets/images/svg/fonds/nosServices.svg" alt="">
+<img class="page-background page-background--services page-background--nuit"
+     src="./assets/images/svg/fonds/NosServices-nuit.svg" alt="" loading="lazy">
 
 
 <main class="main">
@@ -45,7 +48,7 @@ require __DIR__ . '/../templates/header.php';
                     <li>Référencement de base (SEO)</li>
                 </ul>
                 <p class="card-service__price">À partir de <strong>900 €</strong></p>
-                <a href="devis.php?tab=vitrine" class="card-service__cta">Faire un devis</a>
+                <a href="devis?tab=vitrine" class="card-service__cta">Faire un devis</a>
             </article>
 
             <!-- Carte : Site E-commerce -->
@@ -64,7 +67,7 @@ require __DIR__ . '/../templates/header.php';
                     <li>Référencement de base (SEO)</li>
                 </ul>
                 <p class="card-service__price">À partir de <strong>6 900 €</strong></p>
-                <a href="devis.php?tab=commerce" class="card-service__cta">Faire un devis</a>
+                <a href="devis?tab=commerce" class="card-service__cta">Faire un devis</a>
             </article>
 
             <!-- Carte : WebApp -->
@@ -83,7 +86,7 @@ require __DIR__ . '/../templates/header.php';
                     <li>Maintenance et évolutions</li>
                 </ul>
                 <p class="card-service__price">À partir de <strong>3 200 €</strong></p>
-                <a href="devis.php?tab=webApp" class="card-service__cta">Faire un devis</a>
+                <a href="devis?tab=webApp" class="card-service__cta">Faire un devis</a>
             </article>
         </section>
     </section>

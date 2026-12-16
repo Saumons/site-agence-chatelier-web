@@ -14,6 +14,11 @@
   --line: rgba(255, 255, 255, 0.18);
   --tint: rgba(255, 255, 255, 0.10);
   --black: #{$black};
+
+  // Page "Nos réalisations" (presse-papier) : bois sombre et métal terni
+  --wood: #4a2c22;
+  --wood-bg: #2a1d18;
+  --metal: #8f8f99;
 }
 
 .header.header-nuit,
@@ -85,38 +90,51 @@
   display: none;
 }
 
+/* Fond "table en bois" de la page Nos réalisations
+   (couvre le cas où .body-background est sur le body ou sur un de ses enfants) */
+.body-background.body-nuit,
+.body-nuit .body-background {
+  background: var(--wood-bg);
+}
+
 /* En mode nuit : on inverse */
 .body-nuit {
   .page-background--jour {
     display: none;
   }
 
-    .main,
-    .legal{
-      background-color: var(--dark);
+  .main,
+  .legal,
+  .main__section--services,
+  .main__section--identity,
+  .main__section--engagements,
+  .main__section--contact,
+  .main__section--project,
+  .main__section--team{
+    background-color: var(--dark);
+    color: var(--fg);
+
+    &__title,
+    &__updated,
+    &__heading,
+    &__term,
+    &__link{
       color: var(--fg);
 
-      &__title,
-      &__updated,
-      &__heading,
-      &__term,
-      &__link{
-        color: var(--fg);
+    }
 
+    &__section--contact{
+      color: var(--dark);
+
+      a{
+        color: var(--dark);
       }
 
-      &__section--contact{
+      .legal__heading{
         color: var(--dark);
-
-        a{
-          color: var(--dark);
-        }
-
-        .legal__heading{
-          color: var(--dark);
-        }
       }
     }
+  }
 
   .timeline:before,
   .timeline__item:before{
@@ -130,5 +148,441 @@
 
   .page-background--nuit {
     display: block;
+  }
+
+  /* ---------- Page d'accueil ----------
+     Sélecteurs volontairement un peu plus spécifiques que ceux de home.scss
+     (.main .main__section--...) pour gagner quel que soit l'ordre des fichiers. */
+
+  .main--home .main__header {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main--home .section__title {
+    color: var(--fg);
+  }
+
+  // Sections "cadre" (Engagements, Projet) : fond sombre, bordure et ombres adaptées
+  .main .main__section--engagements,
+  .main .main__section--project {
+    background-color: var(--dark);
+    border-color: var(--line);
+    box-shadow:
+            inset 0 0 40px rgba(0, 0, 0, 0.35),
+            0 0.65rem 1.75rem rgba(0, 0, 0, 0.4);
+  }
+
+  // Sections sans cadre (Équipe, Projets) : simple fond sombre
+  .main .main__section--team,
+  .main .main__section--projects {
+    background-color: var(--dark);
+  }
+
+  .main .main__section--identity {
+    border-color: var(--line);
+  }
+
+  // Cartes : elles prennent la couleur "surface" pour se détacher du fond
+  .engagement-card {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-bottom: 8px solid var(--yellow);
+    box-shadow:
+            0 0.65rem 1.5rem rgba(0, 0, 0, 0.5),
+            0 0.2rem 0.5rem rgba(0, 0, 0, 0.35);
+
+    &:hover {
+      box-shadow:
+              0 1rem 2rem rgba(0, 0, 0, 0.6),
+              0 0.3rem 0.75rem rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  .card-member {
+    background-color: var(--surface);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+  }
+
+  .card-project {
+    background-color: var(--surface);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+  }
+
+  .identity-box {
+    background-color: var(--surface);
+    box-shadow:
+            0 0.5rem 1.25rem rgba(0, 0, 0, 0.5),
+            0 0.2rem 0.5rem rgba(0, 0, 0, 0.35);
+
+    .identity-badge {
+      color: var(--yellow);
+      background-color: var(--tint);
+    }
+  }
+
+  /* ---------- Page Nos réalisations (presse-papier) ----------
+     Hiérarchie : table (--wood-bg) > planche (--wood) > feuille (--dark) > cartes (--surface) */
+
+  // La feuille du presse-papier
+  .main.main--clipboard {
+    background-color: var(--dark);
+    color: var(--fg);
+    border-color: var(--wood);
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.6);
+
+    .main__title {
+      color: var(--fg);
+    }
+  }
+
+  // La pince : métal plus terne, ombre plus marquée
+  .clipboard__clip {
+    background-color: var(--metal);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
+
+    &::before {
+      border-color: var(--metal);
+    }
+  }
+
+  // Cartes de réalisations
+  .card-realisation {
+    background-color: var(--surface);
+    box-shadow:
+            0 0.75rem 1.75rem rgba(0, 0, 0, 0.5),
+            0 0.25rem 0.6rem rgba(0, 0, 0, 0.35);
+
+    &:hover {
+      box-shadow:
+              0 1.1rem 2.25rem rgba(0, 0, 0, 0.6),
+              0 0.35rem 0.85rem rgba(0, 0, 0, 0.4);
+    }
+
+    &__image {
+      border-color: var(--wood);
+    }
+
+    // Bouton noir sur fond sombre = invisible : on inverse comme le bouton Contact du header
+    &__voir-plus {
+      background-color: var(--fg);
+      color: var(--dark);
+    }
+  }
+
+  /* ---------- Page Nos services ---------- */
+
+  .main__intro {
+    color: var(--fg);
+  }
+
+  // Cartes de formules
+  .main__packages .packages__card-service {
+    background-color: var(--surface);
+    border-color: var(--line);
+    box-shadow: 3px 3px 12px rgba(0, 0, 0, 0.5);
+
+    &:hover {
+      box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-service__description {
+      color: var(--fg);
+    }
+
+    // Bouton : on inverse (le fond sombre d'origine se fondrait dans la carte)
+    .card-service__cta {
+      background-color: var(--fg);
+      color: var(--dark);
+
+      &:hover {
+        background-color: $antique-gold;
+        color: var(--dark);
+      }
+
+      &:focus-visible {
+        outline-color: $antique-gold;
+      }
+    }
+  }
+
+  // Tableau de maintenance
+  .maintenance__table {
+    background-color: var(--surface);
+    color: var(--fg);
+
+    thead th {
+      background-color: var(--dark);
+      color: var(--fg);
+      border-bottom-color: var(--line);
+    }
+
+    tbody tr:not(:last-child) td {
+      border-bottom-color: var(--line);
+    }
+  }
+
+  /* ---------- Page Devis ---------- */
+
+  // Étapes du formulaire
+  .quote__step {
+    background-color: var(--surface);
+    border-color: var(--line);
+  }
+
+  .quote__step-title {
+    color: var(--fg);
+  }
+
+  .quote__step-number {
+    background-color: var(--fg);
+    color: var(--dark);
+  }
+
+  // Onglets de type de projet
+  .quote__tab {
+    background-color: var(--surface);
+    border-color: var(--line);
+    border-left-color: var(--pink-stroke);
+    color: var(--fg);
+
+    &:hover {
+      border-left-color: var(--yellow);
+    }
+
+    &:focus-visible {
+      outline-color: var(--fg);
+    }
+  }
+
+  .quote__tab--active {
+    background-color: var(--tint);
+  }
+
+  // Options
+  .quote__option {
+    background-color: transparent;
+    border-color: var(--line);
+
+    &:hover {
+      border-color: var(--fg);
+    }
+
+    &:has(input:checked) {
+      border-color: var(--fg);
+      background-color: var(--tint);
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--yellow);
+    }
+  }
+
+  .quote__option__label,
+  .quote__option__qty {
+    color: var(--fg);
+  }
+
+  .quote__option__qty input[type="number"] {
+    background-color: var(--dark);
+    border-color: var(--line);
+    color: var(--fg);
+
+    &:focus-visible {
+      outline-color: var(--fg);
+    }
+  }
+
+  .quote__noscript-note {
+    border-color: var(--line);
+    color: var(--fg);
+  }
+
+  // Champs de coordonnées
+  .quote__field {
+    label {
+      color: var(--fg);
+    }
+
+    input,
+    textarea {
+      background-color: var(--dark);
+      border-color: var(--line);
+      color: var(--fg);
+
+      &:focus-visible {
+        border-color: var(--fg);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+      }
+    }
+  }
+
+  // Particulier / Entreprise
+  .quote__contact-type-legend,
+  .quote__contact-type-title,
+  .quote__contact-type-icon {
+    color: var(--fg);
+  }
+
+  .quote__contact-type-desc {
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .quote__contact-type-option {
+    background-color: transparent;
+    border-color: var(--line);
+    border-left-color: var(--pink-stroke);
+
+    &:hover {
+      border-left-color: var(--yellow);
+    }
+
+    &:has(.quote__contact-type-input:checked) {
+      background-color: var(--tint);
+    }
+
+    &:has(.quote__contact-type-input:focus-visible) {
+      outline-color: var(--fg);
+    }
+  }
+
+  // Bouton d'envoi
+  .quote__submit {
+    background-color: var(--fg);
+    color: var(--dark);
+
+    &:hover {
+      background-color: $antique-gold;
+      color: var(--dark);
+    }
+
+    &:focus-visible {
+      outline-color: var(--fg);
+    }
+  }
+
+  // Résumé
+  .quote__summary {
+    background-color: var(--surface);
+    border-color: var(--line);
+    color: var(--fg);
+  }
+
+  .quote__summary-days strong {
+    color: var(--fg);
+  }
+
+  .quote__summary-empty {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .quote__summary-note {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* ---------- Page de remerciement ---------- */
+
+  .main__header--thank .thank-icon {
+    color: var(--yellow);
+  }
+
+  .thank-actions .main__button--thank {
+    background-color: var(--fg);
+    border-color: var(--fg);
+    color: var(--dark);
+  }
+
+  /* ---------- Page Nos engagements (frise) ----------
+     La ligne, les points et le point "Maintenant" sont déjà gérés plus haut (.timeline). */
+
+  // Boîtes de texte (la règle d'origine n'existe qu'à partir de 769px)
+  @media (min-width: 769px) {
+    .engagement-box {
+      background-color: var(--surface);
+      box-shadow:
+              0 0.5rem 1.25rem rgba(0, 0, 0, 0.5),
+              0 0.2rem 0.5rem rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  /* ---------- Page Contact ----------
+     Sous 901px : pas de décor, le formulaire suit le thème sombre.
+     À partir de 901px : le décor "carte" (contactCard.svg) reste beige,
+     donc le texte reste sombre et les fonds du main doivent rester transparents. */
+
+  @media screen and (max-width: 900px) {
+    .main--contact .main__section--contact {
+      color: var(--fg);
+
+      a {
+        color: var(--fg);
+      }
+    }
+
+    .contact__field {
+      label {
+        color: var(--fg);
+
+        abbr {
+          color: var(--accent-ink);
+        }
+      }
+
+      input,
+      textarea {
+        background-color: var(--surface);
+        border-color: var(--line);
+        color: var(--fg);
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.45);
+        }
+
+        &:focus-visible {
+          border-color: var(--fg);
+          box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+        }
+      }
+    }
+
+    .contact__contact-type-legend {
+      color: var(--fg);
+    }
+
+    .contact__contact-type-option {
+      background-color: var(--surface);
+      color: var(--fg);
+
+      &:has(.contact__contact-type-input:checked) {
+        background-color: var(--fg);
+        color: var(--dark);
+      }
+
+      &:has(.contact__contact-type-input:focus-visible) {
+        outline-color: var(--fg);
+      }
+    }
+
+    .contact__submit {
+      background-color: var(--fg);
+      color: var(--dark);
+
+      &:focus-visible {
+        outline-color: var(--fg);
+      }
+    }
+  }
+
+  @media screen and (min-width: 901px) {
+    // Sans ça, la règle générale ".main" (fond --dark) recouvrirait le décor
+    .main.main--contact,
+    .main--contact .main__header,
+    .main--contact .main__section {
+      background: transparent;
+    }
+
+    // Le titre est posé sur la carte beige
+    .main--contact .main__title {
+      color: var(--dark);
+    }
   }
 }

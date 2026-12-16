@@ -20,7 +20,7 @@ try {
     $handler = new ContactFormHandler(new DbManager(DbConnection::create()));
     $handler->handle();
 
-    header('Location:'. BASE_URL .'/contactMerci.php');
+    header('Location:'. BASE_URL .'contactMerci.php');
     exit;
 
 } catch (FormValidationException $e) {
@@ -31,14 +31,14 @@ try {
     // est restituée pour éviter à l'utilisateur de tout retaper.
     $_SESSION['contact_errors'] = $e->getErrors();
     $_SESSION['contact_old_input'] = $_POST;
-    header('Location:'. BASE_URL .'/contact.php');
+    header('Location:'. BASE_URL .'contact.php');
     exit;
 
 } catch (InvalidArgumentException $e) {
     // Erreur de saisie utilisateur hors validation de champ (méthode
     // HTTP invalide...) : message explicite, retour au formulaire.
     $_SESSION['contact_error'] = $e->getMessage();
-    header('Location:'. BASE_URL .'/contact.php');
+    header('Location:'. BASE_URL .'contact.php');
     exit;
 
 } catch (DatabaseException $e) {
@@ -47,7 +47,7 @@ try {
     // client, toujours loguée côté serveur.
     error_log('[traitementContact] ' . $e->getMessage());
     $_SESSION['contact_error'] = 'Une erreur technique est survenue, merci de réessayer plus tard.';
-    header('Location:'. BASE_URL .'/contact.php');
+    header('Location:'. BASE_URL .'contact.php');
     exit;
 
 } catch (\Throwable $e) {
@@ -56,6 +56,6 @@ try {
     // normalement jamais se produire).
     error_log('[traitementContact] Erreur inattendue : ' . $e->getMessage());
     $_SESSION['contact_error'] = 'Une erreur est survenue, merci de réessayer plus tard.';
-    header('Location:'. BASE_URL .'/contact.php');
+    header('Location:'. BASE_URL .'contact.php');
     exit;
 }
