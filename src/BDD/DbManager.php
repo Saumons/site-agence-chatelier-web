@@ -945,7 +945,7 @@ final class DbManager
                     'nom' => $personne->getNom(),
                     'prenom' => $personne->getPrenom(),         // nullable
                     'tel' => $personne->getTel(),               // nullable
-                    'estMorale' => $personne->isEstMorale(),
+                    'estMorale' => $personne->isEstMorale() ? 1 : 0,
                 ]);
 
         } catch (PDOException $e) {
