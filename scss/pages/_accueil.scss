@@ -183,6 +183,27 @@
     overflow-wrap: anywhere;
   }
 
+  .card-member__role {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    &--back {
+      background-color: $color-dark;
+      color: $grey-4;
+    }
+
+    &--front {
+      background-color: $golden-yellow;
+      color: $color-dark;
+    }
+  }
+
   .card-member__texts {
     min-width: 0;
   }

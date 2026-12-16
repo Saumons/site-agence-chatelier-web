@@ -7,7 +7,10 @@ $pageTitle = "Nos Services";
 require __DIR__ . '/../templates/header.php';
 
 ?>
-<img class="page-background page-background--engagements" src="./assets/images/svg/fonds/nosServices.svg" alt="">
+<img class="page-background page-background--services page-background--jour"
+     src="./assets/images/svg/fonds/nosServices.svg" alt="">
+<img class="page-background page-background--services page-background--nuit"
+     src="./assets/images/svg/fonds/NosServices-nuit.svg" alt="" loading="lazy">
 
 
 <main class="main">

@@ -9,8 +9,10 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
 <!-- background -->
-<img class="page-background page-background--accueil" src="assets/images/svg/fonds/nosRealisations.svg" alt="">
-
+    <img class="page-background page-background--realisations page-background--jour"
+         src="./assets/images/svg/fonds/nosRealisations.svg" alt="">
+    <img class="page-background page-background--realisations page-background--nuit"
+         src="./assets/images/svg/fonds/NosRealisations-nuit.svg" alt="" loading="lazy">
 <main class="main  main--clipboard">
 
     <!-- pince du clipboard (purement décorative) -->
