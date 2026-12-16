@@ -8,8 +8,10 @@ require __DIR__ . '/../templates/header.php';
 
 ?>
 
-    <img class="page-background page-background--contact-merci" src="./assets/images/svg/fonds/nosServices.svg" alt="">
-
+<img class="page-background page-background--services page-background--jour"
+     src="./assets/images/svg/fonds/nosServices.svg" alt="">
+<img class="page-background page-background--services page-background--nuit"
+     src="./assets/images/svg/fonds/NosServices-nuit.svg" alt="" loading="lazy">
     <main class="main">
         <header class="main__header main__header--thank">
 
