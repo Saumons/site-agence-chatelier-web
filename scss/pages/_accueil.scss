@@ -44,7 +44,7 @@
   padding-top: 2rem;
   padding-bottom: 1rem;
   font-family: $font-sora;
-  font-size: 3rem;
+  font-size: clamp(2.5rem, 5vw, 3rem);
   font-weight: 400;
 }
 
