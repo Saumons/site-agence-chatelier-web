@@ -10,8 +10,7 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
     <img class="page-background page-background--accueil page-background--jour"
-    <img class="page-background page-background--accueil page-background--nuit"
-         src="./assets/images/svg/fonds/Accueil-nuit.svg" alt="" loading="lazy">
+         src="./assets/images/svg/fonds/Accueil.svg" alt="fond page La Rochelle jour" loading="lazy">
     <img class="page-background page-background--accueil page-background--nuit"
          src="./assets/images/svg/fonds/Accueil-nuit.svg" alt="fond page La Rochelle nuit" width="1920" height="970" loading="lazy">
 
