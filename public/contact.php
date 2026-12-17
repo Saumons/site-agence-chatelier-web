@@ -39,12 +39,12 @@ unset($_SESSION['contact_errors'], $_SESSION['contact_old_input']);
     <picture>
         <source media="(min-width: 901px)" srcset="./assets/images/svg/fonds/contactDesktop.svg">
         <img class="page-background page-background--contact page-background--jour"
-             src="./assets/images/svg/fonds/contactMobile.svg" alt="">
+             src="./assets/images/svg/fonds/contactMobile.svg" alt="image fond contact mode mobile jour">
     </picture>
     <picture>
         <source media="(min-width: 901px)" srcset="./assets/images/svg/fonds/contactDesktopNuit.svg">
         <img class="page-background page-background--contact page-background--nuit"
-             src="./assets/images/svg/fonds/contactMobileNuit.svg" alt="" loading="lazy">
+             src="./assets/images/svg/fonds/contactMobileNuit.svg" alt="image fond contact mode mobile nuit" loading="lazy">
     </picture>
 
     <main class="main main--contact">
@@ -55,9 +55,9 @@ unset($_SESSION['contact_errors'], $_SESSION['contact_old_input']);
              comme pour .page-background plus haut, masqué en CSS sous
              901px (voir .contact-background). -->
         <img class="contact-background contact-background--jour"
-             src="./assets/images/svg/ressources/contactCard.svg" alt="">
+             src="./assets/images/svg/ressources/contactCard.svg" alt="image fond contact mode desktop jour">
         <img class="contact-background contact-background--nuit"
-             src="./assets/images/svg/ressources/contactCardNuit.svg" alt="">
+             src="./assets/images/svg/ressources/contactCardNuit.svg" alt="image fond contact mode desktop nuit" loading="lazy">
 
         <header class="main__header">
             <h1 class="main__title">Nous contacter</h1>

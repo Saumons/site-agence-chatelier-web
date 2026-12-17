@@ -32,9 +32,6 @@
     margin: 1.5rem -1rem;
     border-top: 2px solid $color-dark;
 
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   &__slogan {
@@ -43,15 +40,11 @@
     margin-bottom: 1rem;
     font-size: 2rem;
 
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   &__slogan-highlight {
     margin-top: 0.75rem;
     font-size: 1rem;
-    // color: $color-accent; TODO : trouver couleur bien
 
     @media (width >= #{map.get($breakpoints, md)}) {
       margin-left: 1em;
@@ -145,29 +138,17 @@
   &__logo {
     width: 3rem;
     flex-shrink: 0;
-
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   &__brand-name {
     @include font($font-montserrat, 800);
     font-size: 1.75rem;
-
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   &__service-description {
     margin: 1rem 0;
     font-size: 1.125rem;
     line-height: 1.4;
-
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   &__socials {
@@ -191,10 +172,6 @@
   &__social-icon {
     width: 3rem;
     height: 3rem;
-
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   .footer__company{
@@ -220,10 +197,6 @@
     @include font($font-montserrat, 800);
     margin-bottom: 1rem;
     font-size: 2rem;
-
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   &__list,
@@ -232,10 +205,6 @@
     flex-direction: column;
     gap: 0.75rem;
     font-size: 1.125rem;
-
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   // ---------- Mentions légales ----------
@@ -282,10 +251,6 @@
 
   &__copyright {
     font-size: 0.95rem;
-
-    @media (width >= #{map.get($breakpoints, md)}) {
-
-    }
   }
 
   &__legal-links {

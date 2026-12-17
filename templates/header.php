@@ -3,14 +3,14 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
 $canonicalPath = $currentPage === 'index' ? BASE_URL : BASE_URL . $currentPage;
 $canonicalUrl = rtrim(SITE_URL, '/') . $canonicalPath;
 $ogImage = rtrim(SITE_URL, '/') . BASE_URL . 'assets/images/favicon/android-chrome-512x512.png';
+$faviconBase = rtrim(BASE_URL, '/') . '/assets/images/favicon/';
 ?>
 <!doctype html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title><?= $pageTitle ?></title>
     <?php if (!empty($metaDescription)): ?>
@@ -31,16 +31,29 @@ $ogImage = rtrim(SITE_URL, '/') . BASE_URL . 'assets/images/favicon/android-chro
     <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>">
     <meta property="og:image" content="<?= htmlspecialchars($ogImage) ?>">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400&family=Montserrat:wght@300;800&family=Sora:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 
-    <link rel="icon" href="assets/images/favicon/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon/android-chrome-192x192.png">
-    <link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
+    <!-- Favicon navigateur -->
+    <link
+            rel="icon"
+            href="<?= htmlspecialchars($faviconBase . 'favicon.ico', ENT_QUOTES, 'UTF-8') ?>"
+            sizes="any"
+    >
+
+    <!-- Favicon principal pour Google -->
+    <link
+            rel="icon"
+            type="image/png"
+            sizes="192x192"
+            href="<?= htmlspecialchars($faviconBase . 'android-chrome-192x192.png', ENT_QUOTES, 'UTF-8') ?>"
+    >
+
+    <!-- Apple -->
+    <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="<?= htmlspecialchars($faviconBase . 'apple-touch-icon.png', ENT_QUOTES, 'UTF-8') ?>"
+    >
 
     <?php if ($currentPage === 'index'): ?>
         <script type="application/ld+json">

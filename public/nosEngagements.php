@@ -10,9 +10,9 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
     <img class="page-background page-background--engagements page-background--jour"
-         src="./assets/images/svg/fonds/nosEngagements.svg" alt="">
+         src="./assets/images/svg/fonds/nosEngagements.svg" alt="fond page parc jour" width="1920" height="1080">
     <img class="page-background page-background--engagements page-background--nuit"
-         src="./assets/images/svg/fonds/nosEngagementsNuit.svg" alt="" loading="lazy">
+         src="./assets/images/svg/fonds/nosEngagementsNuit.svg" alt="fond page parc nuit" width="1920" height="1080" loading="lazy">
 
 
     <main class="main main--engagements">
