@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Politique de confidentialité - Chat'elier Web";
+$metaDescription = "Politique de confidentialité de Chat'elier Web : collecte, utilisation et protection de vos données personnelles conformément au RGPD.";
 
 require __DIR__ . '/../templates/header.php';
 

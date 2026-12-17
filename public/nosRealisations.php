@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Nos Realisations";
+$metaDescription = "Découvrez les réalisations de Chat'elier Web : base de données pour Eau'Ryzon, thème WordPress sur mesure, site vitrine de l'agence et autres projets.";
 
 require __DIR__ . '/../templates/header.php';
 
@@ -43,44 +44,44 @@ require __DIR__ . '/../templates/header.php';
             </div>
         </section>
 
-    <section class="main__section">
-        <div class="main__projet">
-            <article class="main__article card-realisation card-realisation--reverse">
-                <img class="card-realisation__image card-realisation__image--Lorgnette"
-                     src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Site vitrine de la lorgnette">
-                <div class="card-realisation__texte">
-                    <h3 class="card-realisation__name">Site vitrine de la lorgnette</h3>
-                    <p class="card-realisation__description">
-                        Développement d'un <strong>thème wordpress sur mesure</strong>
-                    </p>
-                    <!-- <div class="card-realisation__btn">
-                        <button class="card-realisation__voir-plus">Voir plus</button>
-                    </div> -->
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <section class="main__section">
-        <div class="main__projet">
-            <article class="main__article card-realisation card-realisation">
-                <img class="card-realisation__image card-realisation__image--Agence"
-                     src="./assets/images/svg/logos/noir/Logo_Complet.svg"
-                     alt="Site vitrine de Chat'elier Web">
-                <div class="card-realisation__texte">
-                    <h3 class="card-realisation__name">Site vitrine de l'agence Chat'elier Web</h3>
-                    <p class="card-realisation__description">
-                        Développement d'un <strong>site vitrine</strong> afin de présenter l'agence, ses services, ses engagements ainsi
-                        que ses réalisations
-                    </p>
-                    <div class="card-realisation__btn">
-                        <a href="ficheRealisationAgence" class="card-realisation__voir-plus">Voir plus</a>
+        <section class="main__section">
+            <div class="main__projet">
+                <article class="main__article card-realisation card-realisation--reverse">
+                    <img class="card-realisation__image card-realisation__image--Lorgnette"
+                         src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Site vitrine de la lorgnette">
+                    <div class="card-realisation__texte">
+                        <h3 class="card-realisation__name">Site vitrine de la lorgnette</h3>
+                        <p class="card-realisation__description">
+                            Développement d'un <strong>thème wordpress sur mesure</strong>
+                        </p>
+                        <!-- <div class="card-realisation__btn">
+                            <button class="card-realisation__voir-plus">Voir plus</button>
+                        </div> -->
                     </div>
-                </div>
-            </article>
-        </div>
-    </section>
-</main>
+                </article>
+            </div>
+        </section>
+
+        <section class="main__section">
+            <div class="main__projet">
+                <article class="main__article card-realisation card-realisation">
+                    <img class="card-realisation__image card-realisation__image--Agence"
+                         src="./assets/images/svg/logos/noir/Logo_Complet.svg"
+                         alt="Site vitrine de Chat'elier Web">
+                    <div class="card-realisation__texte">
+                        <h3 class="card-realisation__name">Site vitrine de l'agence Chat'elier Web</h3>
+                        <p class="card-realisation__description">
+                            Développement d'un <strong>site vitrine</strong> afin de présenter l'agence, ses services, ses engagements ainsi
+                            que ses réalisations
+                        </p>
+                        <div class="card-realisation__btn">
+                            <a href="ficheRealisationAgence" class="card-realisation__voir-plus">Voir plus</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
 
 
 <?php

@@ -12,6 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $pageTitle = "Nous contacter";
+$metaDescription = "Contactez l'équipe de Chat'elier Web : un formulaire dédié pour échanger sur votre projet web et recevoir une réponse rapide de nos développeurs.";
 require_once __DIR__ . '/../templates/header.php';
 
 /*

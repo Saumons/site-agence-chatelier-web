@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Conditions générales d'utilisation - Chat'elier Web";
+$metaDescription = "Conditions générales d'utilisation du site de Chat'elier Web : développement d'applications sur-mesure et conseil en stratégie digitale.";
 
 require __DIR__ . '/../templates/header.php';
 

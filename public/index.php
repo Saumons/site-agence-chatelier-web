@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Accueil";
+$metaDescription = "Chat'elier Web, agence web indépendante à La Rochelle : sites vitrines, e-commerce et applications sur-mesure conçus par une équipe de 4 développeurs.";
 
 require __DIR__ . '/../templates/header.php';
 

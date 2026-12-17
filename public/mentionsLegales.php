@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Mentions légales - Chat'elier Web";
+$metaDescription = "Mentions légales du site de Chat'elier Web, SARL basée à La Rochelle : éditeur, hébergeur et informations légales de l'agence.";
 
 require __DIR__ . '/../templates/header.php';
 

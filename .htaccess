@@ -15,7 +15,7 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /
+#    RewriteBase /
 
     # --- 1. Dossiers/fichiers jamais accessibles publiquement -------------
     RewriteRule ^(src|templates|scss|vendor|tests|node_modules)(/|$) - [F,L]

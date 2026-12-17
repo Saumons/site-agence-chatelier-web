@@ -1,5 +1,8 @@
 <?php
 $currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
+$canonicalPath = $currentPage === 'index' ? BASE_URL : BASE_URL . $currentPage;
+$canonicalUrl = rtrim(SITE_URL, '/') . $canonicalPath;
+$ogImage = rtrim(SITE_URL, '/') . BASE_URL . 'assets/images/favicon/android-chrome-512x512.png';
 ?>
 <!doctype html>
 <html lang="fr">
@@ -13,21 +16,79 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
     <?php if (!empty($metaDescription)): ?>
         <meta name="description" content="<?= htmlspecialchars($metaDescription) ?>">
     <?php endif; ?>
+    <?php if (!empty($metaRobots)): ?>
+        <meta name="robots" content="<?= htmlspecialchars($metaRobots) ?>">
+    <?php endif; ?>
+    <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>">
+
+    <meta property="og:site_name" content="Chat'elier Web">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="<?= htmlspecialchars($pageTitle) ?>">
+    <?php if (!empty($metaDescription)): ?>
+        <meta property="og:description" content="<?= htmlspecialchars($metaDescription) ?>">
+    <?php endif; ?>
+    <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($ogImage) ?>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400&family=Montserrat:wght@300;800&family=Sora:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="icon" href="/site-agence/assets/images/favicon/favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/site-agence/assets/images/favicon/favicon.svg">
-    <link rel="apple-touch-icon" href="/site-agence/assets/images/favicon/apple-touch-icon.png">
+
+    <link rel="icon" href="assets/images/favicon/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon/android-chrome-192x192.png">
+    <link rel="apple-touch-icon" href="/assets/images/favicon/apple-touch-icon.png">
+
+    <?php if ($currentPage === 'index'): ?>
+        <script type="application/ld+json">
+    <?= json_encode([
+                    "@context" => "https://schema.org",
+                    "@graph" => [
+                            [
+                                    "@type" => "Organization",
+                                    "@id" => rtrim(SITE_URL, '/') . BASE_URL . "#organization",
+                                    "name" => "Chat'elier Web",
+                                    "url" => rtrim(SITE_URL, '/') . BASE_URL,
+                                    "logo" => rtrim(SITE_URL, '/') . BASE_URL . "assets/images/ChatelierLogoSeul.svg",
+                                    "email" => "chatelier-web@outlook.fr",
+                                    "address" => [
+                                            "@type" => "PostalAddress",
+                                            "streetAddress" => "44 av. Albert Einstein",
+                                            "postalCode" => "17000",
+                                            "addressLocality" => "La Rochelle",
+                                            "addressCountry" => "FR",
+                                    ],
+                                    "sameAs" => [
+                                            "https://www.linkedin.com/company/chat-elier-web/home/",
+                                            "https://www.instagram.com/chatelierweb/",
+                                            "https://www.facebook.com/profile.php?id=61594531187848",
+                                    ],
+                            ],
+                            [
+                                    "@type" => "WebSite",
+                                    "@id" => rtrim(SITE_URL, '/') . BASE_URL . "#website",
+                                    "name" => "Chat'elier Web",
+                                    "url" => rtrim(SITE_URL, '/') . BASE_URL,
+                                    "publisher" => ["@id" => rtrim(SITE_URL, '/') . BASE_URL . "#organization"],
+                                    "inLanguage" => "fr-FR",
+                            ],
+                    ],
+            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
+    </script>
+    <?php endif ?>
+
     <script defer src="assets/js/nuit.js"></script>
-    <?php if($pageTitle === "Formulaire de devis"): ?>
+    <?php if($currentPage === "devis"): ?>
         <script defer type="module" src="assets/js/devis.js"></script>
-    <?php elseif($pageTitle === "Nous contacter"): ?>
+    <?php elseif($currentPage === "contact"): ?>
         <script defer type="module" src="assets/js/contact.js"></script>
     <?php endif ?>
 </head>
-</head>
 
-<body <?php if($pageTitle === "Nos Realisations") : ?>class="body-background" <?php elseif(str_starts_with($pageTitle, "Réalisation : ")): ?>class="body-background" <?php endif ?> >
+<body <?php if($currentPage === "nosRealisations") : ?>class="body-background" <?php elseif($currentPage === "ficheRealisationAgence"): ?>class="body-background" <?php endif ?> >
 <header class="header">
     <a class="header__brand" href="<?= BASE_URL ?>" aria-label="Chat'elier Web, accueil">
         <svg class="header__logo" viewBox="0 0 64.532997 90.939003" aria-hidden="true">

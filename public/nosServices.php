@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Nos Services";
+$metaDescription = "Site vitrine, e-commerce ou application web : découvrez les formules et tarifs de Chat'elier Web, à partir de 900 €, avec options de maintenance.";
 
 require __DIR__ . '/../templates/header.php';
 

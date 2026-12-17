@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Cookies - Chat'elier Web";
+$metaDescription = "Informations sur l'utilisation des cookies et traceurs par Chat'elier Web, et sur les moyens dont vous disposez pour les gérer.";
 
 require __DIR__ . '/../templates/header.php';
 
