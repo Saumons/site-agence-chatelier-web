@@ -11,9 +11,9 @@ require __DIR__ . '/../templates/header.php';
 
     <!-- background -->
     <img class="page-background page-background--realisations page-background--jour"
-         src="./assets/images/svg/fonds/nosRealisations.svg" alt="">
+         src="./assets/images/svg/fonds/nosRealisations.svg" alt="fond page atelier jour" width="1920" height="965">
     <img class="page-background page-background--realisations page-background--nuit"
-         src="./assets/images/svg/fonds/NosRealisations-nuit.svg" alt="" loading="lazy">
+         src="./assets/images/svg/fonds/NosRealisations-nuit.svg" alt="fond page atelier nuit" width="1920" height="965" loading="lazy">
     <main class="main  main--clipboard">
 
         <!-- pince du clipboard (purement décorative) -->
@@ -28,7 +28,10 @@ require __DIR__ . '/../templates/header.php';
         <section class="main__section">
             <div class="main__projet">
                 <article class="main__article card-realisation">
-                    <img class="card-realisation__image card-realisation__image--DDTM" src="./assets/images/placeholders/DDTM.png" alt="Projet de la DDTM">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/DDTM.webp" type="image/webp">
+                        <img class="card-realisation__image card-realisation__image--DDTM" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet" width="653" height="565">
+                    </picture>
                     <div class="card-realisation__texte">
                         <h3 class="card-realisation__name">Projet Eau'Ryzon</h3>
                         <p class="card-realisation__description">
