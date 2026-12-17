@@ -1,67 +1,143 @@
-# SA — Site vitrine (squelette de démo)
+# Chat'elier Web — Site vitrine de l'agence
 
-Squelette fonctionnel de site vitrine (2 pages placeholder) pour une agence web,
-en **HTML / SCSS / JS / PHP** (PHP utilisé uniquement pour le formulaire de
-contact), avec autoload **PSR-4**.
+Site vitrine de **Chat'elier Web**, agence web indépendante basée à La Rochelle, développé en PHP natif par l'équipe elle-même.
 
-## Arborescence
+## Présentation
+
+Ce dépôt contient le site public de l'agence Chat'elier Web. Il présente l'équipe, les engagements et les réalisations de l'agence, et propose à ses visiteurs deux parcours principaux : un formulaire de contact classique et un simulateur de devis interactif qui calcule une estimation tarifaire en fonction du type de projet et des options choisies.
+
+Le site est entièrement écrit en **PHP natif** (sans framework), avec une base de données MySQL pour la persistance des demandes, et un front-end en HTML / SCSS / JavaScript vanilla.
+
+## Fonctionnalités
+
+- **Pages vitrine** : accueil, présentation de l'équipe, nos engagements, nos services et nos réalisations (dont une fiche détaillée consacrée au site lui-même).
+- **Simulateur de devis** (`devis.php`) : formulaire multi-étapes qui calcule en temps réel, côté client, une estimation de prix à partir du type de projet (vitrine, e-commerce, application web), du nombre de pages et des options sélectionnées (catalogue chargé depuis la base de données). La soumission est revalidée et recalculée côté serveur avant tout enregistrement.
+- **Formulaire de contact** (`contact.php`) : saisie d'une demande (particulier ou entreprise), avec validation serveur complète.
+- **Gestion particulier / entreprise** : les deux formulaires s'adaptent dynamiquement (nom/prénom ou raison sociale) selon le type de contact choisi.
+- **Envoi d'e-mails transactionnels** : un accusé de réception est envoyé au client via SMTP (PHPMailer) ; la demande n'est enregistrée en base que si cet envoi réussit. Une notification interne est ensuite envoyée en meilleur effort à l'agence.
+- **Persistance en base de données** : les contacts, devis, options et types de projet sont stockés via une couche d'accès aux données dédiée (`DbManager`), avec entités et énumérations typées.
+- **Mode nuit** : bascule de thème clair/sombre, mémorisée dans le navigateur du visiteur.
+- **Pages légales** : mentions légales, CGU, politique de confidentialité, gestion des cookies.
+- **Référencement** : balises meta, Open Graph, données structurées JSON-LD (schema.org) sur la page d'accueil, `sitemap.xml` et `robots.txt`.
+
+## Technologies utilisées
+
+### Front-end
+- HTML5 et PHP natif pour le gabarit des pages (templates `header.php` / `footer.php` partagés).
+- **SCSS** (architecture en partials : `abstracts`, `base`, `pages`, `themes`), compilé en CSS via `sass`.
+- **JavaScript** natif (ES modules), notamment un module dédié au simulateur de devis (`public/assets/js/devis/`) découpé en sous-modules (configuration, DOM, rendu, calcul, événements, accès aux données).
+
+### Back-end
+- **PHP 8.1+**, organisé en namespaces PSR-4 sous `App\` (`src/`).
+- Architecture en couches : `Forms` (validation et traitement des formulaires), `Manager` (logique métier), `BDD` (accès aux données et entités), `Mail` (templates et envoi SMTP), `DTO` et `enums`.
+- **PHPMailer** pour l'envoi d'e-mails via SMTP.
+- **vlucas/phpdotenv** pour le chargement des variables d'environnement.
+
+### Base de données
+- **MySQL**, via **PDO** (extension `pdo_mysql`).
+- Tables principales : `personne`, `contact_form`, `devis_form`, `option`, `devis_option`, `type_projet`.
+
+### Outils et environnement
+- **Composer** pour la gestion des dépendances PHP et l'autoload PSR-4.
+- **npm** pour la compilation SCSS.
+- **PHPUnit 10** pour les tests (unitaires et d'intégration).
+- **GitLab CI/CD** (`.gitlab-ci.yml`) : pipeline en quatre étapes (installation des dépendances, tests PHPUnit, build des assets SCSS et du vendor de production, déploiement par rsync/SSH sur push vers `main`).
+
+## Architecture du projet
 
 ```
-SA/
-├── public/              ← racine web (document root à pointer sur un vhost/Apache)
-│   ├── index.php        ← page d'accueil
-│   ├── contact.php      ← page + traitement du formulaire de contact
-│   ├── .htaccess
-│   └── assets/
-│       ├── css/style.css   ← généré depuis scss/ (ne pas éditer à la main)
-│       ├── js/main.js
-│       └── images/
-├── src/                 ← code PHP non accessible publiquement
-│   ├── BDD/Database.php     ← connexion PDO (prête, non utilisée par défaut)
-│   ├── Forms/ContactForm.php ← validation du formulaire
-│   └── Env.php              ← chargeur de .env
-├── templates/           ← vues PHP (header/footer/home/contact)
-├── scss/                ← sources SCSS (partials)
-├── vendor/              ← autoload PSR-4 (voir note ci-dessous)
-├── tests/               ← tests PHPUnit (namespace Tests\)
-├── .env / .env.example
-├── composer.json        ← autoload PSR-4 : App\ → src/, Tests\ → tests/
-└── package.json         ← compilation SCSS
+├── public/                  # Racine web (document root)
+│   ├── index.php            # Page d'accueil
+│   ├── contact.php / traitementContact.php
+│   ├── devis.php / traitementDevis.php   # Simulateur de devis
+│   ├── nosServices.php, nosRealisations.php, nosEngagements.php
+│   ├── ficheRealisationAgence.php
+│   ├── mentionsLegales.php, nosCGU.php, cookies.php, politiqueDeConfidentialite.php
+│   └── assets/               # CSS compilé, JS, images
+├── src/                     # Code PHP (namespace App\)
+│   ├── BDD/                  # Connexion PDO, DbManager, entités, exceptions
+│   ├── Forms/                 # Extraction et validation des formulaires
+│   ├── Manager/               # Logique métier (options, types de projet)
+│   ├── Mail/                  # Rendu des templates et envoi SMTP
+│   ├── DTO/                   # Objets de transfert de données
+│   ├── Bootstrap/              # Construction des services du module devis
+│   └── enums/                 # Statuts et types métier
+├── templates/                # Vues PHP partagées (header, footer)
+├── resources/mail/            # Templates JSON des e-mails transactionnels
+├── scss/                     # Sources SCSS (non versionnées en CSS)
+├── tests/                    # Tests PHPUnit (Unit / Integration)
+├── config.php                # Constantes globales et chargement de l'environnement
+├── composer.json / package.json
+└── .gitlab-ci.yml            # Pipeline CI/CD
 ```
 
 ## Installation
 
-### 1. Dépendances JS (compilation SCSS)
+### 1. Cloner le dépôt
 
 ```bash
-npm install
-npm run build:css     # compile scss/style.scss → public/assets/css/style.css
-npm run watch:css      # recompile automatiquement pendant le dev
+git clone <url-du-depot>
+cd site-agence
 ```
 
-### 2. Dépendances PHP (autoload / tests)
+### 2. Installer les dépendances PHP
 
 ```bash
 composer install
 ```
 
-> **Note** : cet environnement de génération n'avait pas accès à Packagist.
-> Un `vendor/autoload.php` **autoloader PSR-4 fait main** est donc fourni
-> (mapping `App\` → `src/` et `Tests\` → `tests/`), pour que le site
-> fonctionne tout de suite sans dépendance externe. Dès que vous lancez
-> `composer install` dans un environnement avec accès internet, Composer
-> régénère proprement ce fichier et installe `phpunit/phpunit` (listé en
-> `require-dev`) — rien ne casse, les mêmes namespaces sont utilisés.
+### 3. Installer les dépendances JS et compiler le SCSS
 
-### 3. Lancer le site en local
+```bash
+npm install
+npm run build:css
+```
+
+### 4. Configurer l'environnement
+
+Créer un fichier `.env` à la racine du projet avec les variables suivantes :
+
+```
+DB_HOST=
+DB_NAME=
+DB_USER=
+DB_PASSWORD=
+
+MAIL_HOST=
+MAIL_PORT=
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_ENCRYPTION=
+
+MAIL_ADDRESS=
+```
+
+- Les variables `DB_*` configurent la connexion PDO/MySQL (`src/BDD/DbConnection.php`).
+- Les variables `MAIL_*` configurent l'envoi SMTP via PHPMailer (`src/Mail/SmtpMailerFactory.php`), et `MAIL_ADDRESS` est l'adresse d'expédition/réception utilisée par les formulaires.
+
+### 5. Préparer la base de données
+
+Créer une base MySQL correspondant aux tables utilisées par `DbManager` (`personne`, `contact_form`, `devis_form`, `option`, `devis_option`, `type_projet`). Le schéma SQL n'est pas fourni dans ce dépôt.
+
+## Lancement du projet
+
+En local, avec le serveur intégré de PHP, en pointant sur le dossier `public/` :
 
 ```bash
 php -S 127.0.0.1:8000 -t public
 ```
 
-Puis ouvrir http://127.0.0.1:8000/index.php et http://127.0.0.1:8000/contact.php
+Le site est alors accessible sur `http://127.0.0.1:8000/`.
 
-### 4. Lancer les tests
+Pendant le développement, pour recompiler le SCSS automatiquement :
+
+```bash
+npm run watch:css
+```
+
+> En production, le document root doit être pointé sur `public/`. Si l'hébergeur ne le permet pas, un `.htaccess` à la racine se charge de rediriger les requêtes vers `public/` et de retirer l'extension `.php` des URLs.
+
+## Tests
 
 ```bash
 composer test
@@ -69,20 +145,15 @@ composer test
 vendor/bin/phpunit
 ```
 
-## Formulaire de contact
+Les tests sont répartis entre `tests/Unit` (entités, énumérations, validation des formulaires) et `tests/Integration` (accès base de données, requiert une configuration dédiée dans `tests/Integration/configIntegration.php`).
 
-- Validation côté serveur dans `src/Forms/ContactForm.php` (nom, email, sujet,
-  message + champ honeypot anti-spam caché en CSS).
-- `public/contact.php` traite le POST, réaffiche les erreurs/valeurs saisies,
-  et envoie un email via `mail()` en cas de succès.
-- En local, `mail()` échoue silencieusement sans serveur SMTP configuré
-  (c'est normal) : le message "envoyé avec succès" s'affiche quand même pour
-  la démo. En production, configurez `sendmail`/SMTP, ou remplacez l'appel
-  `mail()` par un enregistrement en base via `src/BDD/Database.php`.
+## Utilisation
 
-## À personnaliser avant mise en prod
+- La page d'accueil (`/`) présente l'agence et redirige vers les autres sections.
+- `/devis` permet de simuler un devis : choisir un type de projet, ajuster les options et le nombre de pages met à jour le prix estimé en direct, puis soumettre le formulaire enregistre la demande et envoie un e-mail de confirmation.
+- `/contact` permet d'envoyer une demande de contact libre (objet + message), avec les mêmes informations de coordonnées que le devis.
+- Le bouton de bascule jour/nuit change l'apparence du site et mémorise le choix du visiteur.
 
-- Contenu réel des pages (`templates/home.php`, `templates/contact.php`)
-- Variables SCSS (`scss/_variables.scss`) : couleurs, typographie
-- `.env` : adresses email, identifiants BDD
-- Ajout d'un vrai middleware CSRF si besoin (non inclus dans ce squelette)
+## Licence
+
+Projet sous licence **propriétaire** (voir `composer.json`), tous droits réservés à Chat'elier Web.
