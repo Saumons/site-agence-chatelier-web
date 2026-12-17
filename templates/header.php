@@ -3,7 +3,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME'], '.php');
 $canonicalPath = $currentPage === 'index' ? BASE_URL : BASE_URL . $currentPage;
 $canonicalUrl = rtrim(SITE_URL, '/') . $canonicalPath;
 $ogImage = rtrim(SITE_URL, '/') . BASE_URL . 'assets/images/favicon/android-chrome-512x512.png';
-$faviconBase = rtrim(BASE_URL, '/') . '/assets/images/favicon/';
+$faviconBase = rtrim(BASE_URL, '/') . 'assets/images/favicon/';
 ?>
 <!doctype html>
 <html lang="fr">
