@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../config.php';
 
-$pageTitle = "Accueil";
+$pageTitle = "Agence web La Rochelle | Sites internet sur mesure – Chat'elier Web";
 $metaDescription = "Chat'elier Web, agence web indépendante à La Rochelle : sites vitrines, e-commerce et applications sur-mesure conçus par une équipe de 4 développeurs.";
 
 require __DIR__ . '/../templates/header.php';
@@ -186,7 +186,7 @@ require __DIR__ . '/../templates/header.php';
                         <img class="card-project__image" src="./assets/images/placeholders/ecommerce.jpg" width="800" height="383" alt="Exemple E-Commerce" loading="lazy">
                     </picture>
                     <h3 class="card-project__name">E-commerce</h3>
-                    <p class="card-project__description">A partir <strong>3200€ HT</strong></p>
+                    <p class="card-project__description">A partir <strong>1 600€ HT</strong></p>
                 </article>
                 <article class="main__article card-project">
                     <picture>
@@ -194,7 +194,7 @@ require __DIR__ . '/../templates/header.php';
                         <img class="card-project__image" src="./assets/images/placeholders/ubereats-web-app.jpg" alt="Exemple WebApp" width="800" height="383" loading="lazy">
                     </picture>
                     <h3 class="card-project__name">Application Web</h3>
-                    <p class="card-project__description">A partir de <strong>6 900€ HT</strong></p>
+                    <p class="card-project__description">A partir de <strong>2 720€ HT</strong></p>
                 </article>
             </div>
             <a href="nosServices" class="main__button main__button--projects">Faire un devis</a>
