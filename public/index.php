@@ -2,7 +2,7 @@
 
 require __DIR__ . '/../config.php';
 
-$pageTitle = "Accueil";
+$pageTitle = "Agence web La Rochelle | Sites internet sur mesure – Chat'elier Web";
 $metaDescription = "Chat'elier Web, agence web indépendante à La Rochelle : sites vitrines, e-commerce et applications sur-mesure conçus par une équipe de 4 développeurs.";
 
 require __DIR__ . '/../templates/header.php';
@@ -10,9 +10,9 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
     <img class="page-background page-background--accueil page-background--jour"
-         src="./assets/images/svg/fonds/accueil.svg" alt="">
+         src="./assets/images/svg/fonds/accueil.svg" alt="fond la rochelle en mode jour">
     <img class="page-background page-background--accueil page-background--nuit"
-         src="./assets/images/svg/fonds/Accueil-nuit.svg" alt="" loading="lazy">
+         src="./assets/images/svg/fonds/Accueil-nuit.svg" alt="fond la rochelle en mode nuit" loading="lazy">
 
     <main class="main main--home">
         <header class="main__header">
@@ -114,12 +114,12 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="main__cards ">
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet" loading="lazy">
+                    <img class="card-project__image" src="./assets/images/placeholders/DDTM.png" alt="Logo DDTM 17" loading="lazy">
                     <h3 class="card-project__name">Application Web de la Direction Départementale des Territoires et de la Mer de la Rochelle</h3>
                     <p class="card-project__description"><strong>Application de gestion de données</strong> réalisées en <strong>React.js</strong> et en <strong>Symfony</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Photo de projet" loading="lazy">
+                    <img class="card-project__image" src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Logo association théatre de la Lorgnette" loading="lazy">
                     <h3 class="card-project__name">Site vitrine du théâtre de la Lorgnette</h3>
                     <p class="card-project__description">Thème sur mesure <strong>wordpress</strong></p>
                 </article>
@@ -155,19 +155,19 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="main__cards">
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/siteVitrine.jpg" alt="Photo de projet" loading="lazy">
+                    <img class="card-project__image" src="./assets/images/placeholders/siteVitrine.jpg" alt="Exemple site vitrine" loading="lazy">
                     <h3 class="card-project__name">Site vitrine</h3>
                     <p class="card-project__description">A partir de <strong>900€ HT</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/ecommerce.jpg" alt="Photo de projet" loading="lazy">
+                    <img class="card-project__image" src="./assets/images/placeholders/ecommerce.jpg" alt="Exemple site e-commerce" loading="lazy">
                     <h3 class="card-project__name">E-commerce</h3>
-                    <p class="card-project__description">A partir <strong>3200€ HT</strong></p>
+                    <p class="card-project__description">A partir <strong>1 600€ HT</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/ubereats-web-app.jpg" alt="Photo de projet" loading="lazy">
+                    <img class="card-project__image" src="./assets/images/placeholders/ubereats-web-app.jpg" alt="Exemple webApp" loading="lazy">
                     <h3 class="card-project__name">Application Web</h3>
-                    <p class="card-project__description">A partir de <strong>6 900€ HT</strong></p>
+                    <p class="card-project__description">A partir de <strong>2 720€ HT</strong></p>
                 </article>
             </div>
             <a href="nosServices" class="main__button main__button--projects">Faire un devis</a>
