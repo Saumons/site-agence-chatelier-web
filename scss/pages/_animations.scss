@@ -206,75 +206,6 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     }
   }
 
-  // --- Fiche réalisation ---
-  .projet-galerie__image {
-    transition: scale 0.5s ease;
-  }
-
-  .projet-galerie__item:hover .projet-galerie__image {
-    scale: 1.05;
-  }
-
-  .badge-tech,
-  .projet-objectifs__item,
-  .projet-fonctionnalites__item,
-  .projet-reponse__bloc {
-    transition: translate 0.25s ease, box-shadow 0.25s ease;
-
-    &:hover {
-      translate: 0 -3px;
-    }
-  }
-
-  .projet-objectifs__icone {
-    transition: scale 0.3s ease;
-  }
-
-  .projet-objectifs__item:hover .projet-objectifs__icone {
-    scale: 1.25;
-  }
-
-  .projet-nav-realisations__image {
-    transition: scale 0.3s ease;
-  }
-
-  .projet-nav-realisations__lien:hover .projet-nav-realisations__image {
-    scale: 1.08;
-  }
-
-  // --- Contact ---
-  .contact__field input,
-  .contact__field textarea {
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .contact__contact-type-option {
-    transition: background-color 0.2s ease, color 0.2s ease, translate 0.2s ease;
-
-    &:hover {
-      translate: 0 -3px;
-    }
-  }
-
-  // Le choix Particulier / Entreprise "pop" quand il est sélectionné
-  // (sur le <span> : l'option elle-même porte déjà l'animation d'apparition)
-  .contact__contact-type-option:has(.contact__contact-type-input:checked) span {
-    animation: anim-pop-soft 0.3s ease;
-  }
-
-  .contact__submit {
-    transition: opacity 0.2s ease, translate 0.2s ease, box-shadow 0.2s ease;
-
-    &:hover {
-      translate: 0 -2px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
-    }
-
-    &:active {
-      translate: 0 0;
-    }
-  }
-
   // ==========================================================================
   // 4. Timeline (Nos engagements) + clipboard (Nos réalisations)
   // ==========================================================================
@@ -296,11 +227,6 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 
   .quote__field-error {
     animation: anim-fade-up 0.3s ease;
-  }
-
-  // Bandeau d'erreur générique du formulaire de contact
-  .form-error-banner {
-    animation: anim-shake 0.45s ease;
   }
 
   // Onglet qui vient d'être activé
@@ -428,15 +354,15 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     @include reveal(anim-reveal-left, 0.35s, 16%, 60%);
   }
 
-  // puces une par une (le <h4> est le 1er enfant, les <li> suivent)
+  // puces une par une
   .card-service__features li {
-    @for $i from 2 through 8 {
+    @for $i from 1 through 7 {
       &:nth-child(#{$i}) {
         @include reveal(
                 anim-reveal-left,
-                0.3s + $i * 0.08s,
-                10% + $i * 4%,
-                50% + $i * 4%
+                0.3s + ($i + 1) * 0.08s,
+                10% + ($i + 1) * 4%,
+                50% + ($i + 1) * 4%
         );
       }
     }
@@ -526,139 +452,6 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     @include reveal(anim-reveal-zoom, 0.3s, 0%, 50%, 0.9s);
   }
 
-  // --- 6.10 Fiche réalisation ---
-  // (les .main__subtitle, .main__paragraph et .main__button héritent déjà
-  //  de leur apparition via 6.1 ; la pince du clipboard via la section 4)
-
-  // Hero : l'image se pose, puis catégorie -> titre -> résumé -> badges
-  .hero-projet__image {
-    @include reveal(anim-reveal-zoom, 0s, 0%, 45%, 0.9s);
-  }
-
-  .hero-projet__categorie {
-    @include reveal(anim-reveal-left, 0.2s, 0%, 40%);
-  }
-
-  .hero-projet__titre {
-    @include reveal(anim-reveal-up, 0.3s, 0%, 45%);
-  }
-
-  .hero-projet__resume {
-    @include reveal(anim-reveal-blur, 0.4s, 0%, 50%);
-  }
-
-  .badge-tech {
-    @include cascade(anim-reveal-pop, 7, 0.06s, 3%);
-  }
-
-  // Galerie : cartes en cascade, image qui "se révèle", légende en fondu
-  .projet-galerie__item {
-    @include cascade(anim-reveal-zoom, 6, 0.1s, 5%);
-  }
-
-  .projet-galerie__image {
-    @include reveal(anim-reveal-img, 0.2s, 5%, 55%, 1s);
-  }
-
-  .projet-galerie__legende {
-    @include reveal(anim-reveal-blur, 0.35s, 12%, 60%);
-  }
-
-  // Informations clés
-  .projet-infos__item {
-    @include cascade(anim-reveal-up, 6, 0.1s, 5%);
-
-    dt {
-      @include reveal(anim-reveal-left, 0.25s, 5%, 50%);
-    }
-  }
-
-  .projet-infos__liste {
-    @include reveal(anim-reveal-blur, 0.4s, 10%, 58%);
-  }
-
-  // Objectifs : coches qui "pop" + cartes en cascade
-  .projet-objectifs__item {
-    @include cascade(anim-reveal-left, 12, 0.05s, 2%);
-  }
-
-  .projet-objectifs__icone {
-    @include reveal(anim-reveal-pop, 0.25s, 5%, 50%);
-  }
-
-  // Notre réponse
-  .projet-reponse__bloc {
-    @include cascade(anim-reveal-up, 2, 0.15s, 8%);
-  }
-
-  .projet-reponse__titre {
-    @include reveal(anim-reveal-left, 0.25s, 5%, 50%);
-  }
-
-  .projet-fonctionnalites__item {
-    @include cascade(anim-reveal-left, 11, 0.05s, 2%);
-  }
-
-  // Défis : carte, puis pastille, puis problème / solution
-  .defi-card {
-    @include reveal(anim-reveal-up, 0.1s, 0%, 50%);
-  }
-
-  .defi-card__numero {
-    @include reveal(anim-reveal-pop, 0.3s, 5%, 50%);
-  }
-
-  .defi-card__bloc--probleme {
-    @include reveal(anim-reveal-up, 0.4s, 10%, 58%);
-  }
-
-  .defi-card__bloc--solution {
-    @include reveal(anim-reveal-up, 0.55s, 14%, 62%);
-  }
-
-  // Navigation précédent / suivant
-  .projet-nav-realisations__lien--precedent {
-    @include reveal(anim-reveal-up, 0.1s, 0%, 45%);
-  }
-
-  .projet-nav-realisations__lien--suivant {
-    @include reveal(anim-reveal-up, 0.22s, 0%, 50%);
-  }
-
-  // CTA final
-  .cta-final {
-    @include reveal(anim-reveal-zoom, 0.1s, 0%, 50%, 0.9s);
-  }
-
-  .cta-final__actions .main__button {
-    @include cascade(anim-reveal-zoom, 2, 0.12s, 6%);
-  }
-
-  // --- 6.11 Contact ---
-  // Décor "carte" (visible dès 901px) : simple fondu / zoom au chargement.
-  // Pas de view timeline ici : l'élément couvre tout le .main.
-  .contact-background {
-    animation: anim-reveal-zoom 0.9s $anim-ease backwards;
-  }
-
-  .contact__contact-type-legend {
-    @include reveal(anim-reveal-left, 0.2s, 0%, 40%);
-  }
-
-  .contact__contact-type-option {
-    @include cascade(anim-reveal-zoom, 2, 0.1s, 6%);
-  }
-
-  // champs : cascade ; rejoue aussi quand le champ "Nom d'entreprise" est
-  // dé-masqué (Particulier <-> Entreprise) puisque l'animation repart à l'affichage
-  .contact__field {
-    @include cascade(anim-reveal-up, 8, 0.07s, 4%);
-  }
-
-  .contact__submit {
-    @include reveal(anim-reveal-zoom, 0.6s, 10%, 55%);
-  }
-
   // ==========================================================================
   // 7. Écran large : entrées latérales + parallaxe du fond
   //    (.main y a overflow hidden : aucun risque de scroll horizontal)
@@ -686,31 +479,6 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 
     .card-realisation--reverse {
       @include reveal(anim-reveal-right, 0.1s, 0%, 50%);
-    }
-
-    // Fiche réalisation : les paires arrivent chacune d'un côté
-    .projet-reponse__bloc:nth-child(1) {
-      @include reveal(anim-reveal-left, 0s, 0%, 45%);
-    }
-
-    .projet-reponse__bloc:nth-child(2) {
-      @include reveal(anim-reveal-right, 0.15s, 8%, 53%);
-    }
-
-    .defi-card__bloc--probleme {
-      @include reveal(anim-reveal-left, 0.4s, 10%, 58%);
-    }
-
-    .defi-card__bloc--solution {
-      @include reveal(anim-reveal-right, 0.55s, 14%, 62%);
-    }
-
-    .projet-nav-realisations__lien--precedent {
-      @include reveal(anim-reveal-left, 0.1s, 0%, 45%);
-    }
-
-    .projet-nav-realisations__lien--suivant {
-      @include reveal(anim-reveal-right, 0.22s, 0%, 50%);
     }
 
     // Fond fixe : légère parallaxe liée au scroll

@@ -31,7 +31,7 @@ require __DIR__ . '/../templates/header.php';
                     <dt class="legal__term">Email</dt>
                     <dd class="legal__description"><a class="legal__link" href="mailto:chatelier-web@outlook.fr">chatelier-web@outlook.fr</a></dd>
                 </dl>
-                <p class="legal__text">Pour plus de détails, se référer aux <a class="legal__link" href="mentions-legales.html">mentions légales</a> du site.</p>
+                <p class="legal__text">Pour plus de détails, se référer aux <a class="legal__link" href="mentionsLegales">mentions légales</a> du site.</p>
             </section>
 
             <section class="legal__section legal__section--access">
@@ -49,12 +49,12 @@ require __DIR__ . '/../templates/header.php';
             <section class="legal__section legal__section--form">
                 <h2 class="legal__heading">5. Formulaire de contact et demandes de devis</h2>
                 <p class="legal__text">Les informations transmises via le formulaire de contact du site sont utilisées exclusivement par Chat'elier Web pour répondre à votre demande. Le renseignement de ce formulaire ne constitue pas un engagement contractuel entre l'utilisateur et Chat'elier Web ; celui-ci n'intervient qu'à la signature d'un devis ou d'un contrat spécifique.</p>
-                <p class="legal__text">Pour plus de détails sur le traitement de vos données, se référer à la <a class="legal__link" href="politique-de-confidentialite.html">politique de confidentialité</a> du site.</p>
+                <p class="legal__text">Pour plus de détails sur le traitement de vos données, se référer à la <a class="legal__link" href="politiqueDeConfidentialite">politique de confidentialité</a> du site.</p>
             </section>
 
             <section class="legal__section legal__section--analytics">
                 <h2 class="legal__heading">6. Mesure d'audience et cookies</h2>
-                <p class="legal__text">Le site utilise un outil de mesure d'audience anonymisé et sans cookie (Umami). Aucun cookie n'est déposé sur votre appareil. Pour plus de détails, se référer à la <a class="legal__link" href="cookies.html">politique de gestion des cookies</a> du site.</p>
+                <p class="legal__text">Le site utilise un outil de mesure d'audience anonymisé et sans cookie (Umami). Aucun cookie n'est déposé sur votre appareil. Pour plus de détails, se référer à la <a class="legal__link" href="cookies">politique de gestion des cookies</a> du site.</p>
             </section>
 
             <section class="legal__section legal__section--liability">

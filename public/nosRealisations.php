@@ -48,7 +48,7 @@ require __DIR__ . '/../templates/header.php';
             <div class="main__projet">
                 <article class="main__article card-realisation card-realisation--reverse">
                     <img class="card-realisation__image card-realisation__image--Lorgnette"
-                         src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Site vitrine de la lorgnette">
+                         src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Site vitrine de la lorgnette" loading="lazy">
                     <div class="card-realisation__texte">
                         <h3 class="card-realisation__name">Site vitrine de la lorgnette</h3>
                         <p class="card-realisation__description">
@@ -67,7 +67,7 @@ require __DIR__ . '/../templates/header.php';
                 <article class="main__article card-realisation card-realisation">
                     <img class="card-realisation__image card-realisation__image--Agence"
                          src="./assets/images/svg/logos/noir/Logo_Complet.svg"
-                         alt="Site vitrine de Chat'elier Web">
+                         alt="Site vitrine de Chat'elier Web" loading="lazy">
                     <div class="card-realisation__texte">
                         <h3 class="card-realisation__name">Site vitrine de l'agence Chat'elier Web</h3>
                         <p class="card-realisation__description">
@@ -75,7 +75,7 @@ require __DIR__ . '/../templates/header.php';
                             que ses réalisations
                         </p>
                         <div class="card-realisation__btn">
-                            <a href="ficheRealisationAgence" class="card-realisation__voir-plus">Voir plus</a>
+                            <a href="ficheRealisationAgence" class="card-realisation__voir-plus">Voir la réalisation : site vitrine Chat'elier Web</a>
                         </div>
                     </div>
                 </article>

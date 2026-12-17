@@ -36,8 +36,8 @@ require __DIR__ . '/../templates/header.php';
 
     <section class="main__section">
         <div class="thank-actions">
-            <a href="index.php" class="main__button main__button--thank">Retour à l'accueil</a>
-            <a href="devis.php" class="main__button main__button--thank">Faire une nouvelle demande</a>
+            <a href="<?= BASE_URL ?>" class="main__button main__button--thank">Retour à l'accueil</a>
+            <a href="devis" class="main__button main__button--thank">Faire une nouvelle demande</a>
         </div>
     </section>
 </main>

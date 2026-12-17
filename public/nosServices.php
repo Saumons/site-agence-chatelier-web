@@ -40,8 +40,8 @@ require __DIR__ . '/../templates/header.php';
                     Idéal pour présenter votre activité en ligne : une vitrine claire et professionnelle
                     pour les indépendants, artisans et TPE qui veulent être visibles sur le web.
                 </p>
+                <h4 class="card-service__subtitle">Cette offre contient :</h4>
                 <ul class="card-service__features">
-                    <h4 class="card-service__subtitle">Cette offre contient :</h4>
                     <li>3 pages incluses</li>
                     <li>Design responsive (mobile / tablette / desktop)</li>
                     <li>Formulaire de contact</li>
@@ -59,8 +59,8 @@ require __DIR__ . '/../templates/header.php';
                     Pour vendre vos produits en ligne : une boutique complète, sécurisée et prête
                     à encaisser vos premières commandes.
                 </p>
+                <h4 class="card-service__subtitle">Cette offre contient :</h4>
                 <ul class="card-service__features">
-                    <h4 class="card-service__subtitle">Cette offre contient :</h4>
                     <li>Catalogue produits</li>
                     <li>Panier et tunnel de paiement sécurisé</li>
                     <li>Gestion des stocks / commandes</li>
@@ -78,8 +78,8 @@ require __DIR__ . '/../templates/header.php';
                     Pour les projets qui ont besoin de fonctionnalités sur-mesure : espace client,
                     outil interne, plateforme métier ou application web interactive.
                 </p>
+                <h4 class="card-service__subtitle">Cette offre contient :</h4>
                 <ul class="card-service__features">
-                    <h4 class="card-service__subtitle">Cette offre contient :</h4>
                     <li>Cahier des charges / étude des besoins</li>
                     <li>Interface sur-mesure</li>
                     <li>Base de données</li>
