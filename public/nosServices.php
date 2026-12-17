@@ -9,9 +9,9 @@ require __DIR__ . '/../templates/header.php';
 
 ?>
 <img class="page-background page-background--services page-background--jour"
-     src="./assets/images/svg/fonds/nosServices.svg" alt="">
+     src="./assets/images/svg/fonds/nosServices.svg" alt="fond page café jour" width="1920" height="965">
 <img class="page-background page-background--services page-background--nuit"
-     src="./assets/images/svg/fonds/NosServices-nuit.svg" alt="" loading="lazy">
+     src="./assets/images/svg/fonds/NosServices-nuit.svg" alt="fond page café nuit" width="1920" height="965" loading="lazy">
 
 
 <main class="main">

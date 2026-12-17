@@ -233,8 +233,10 @@
   .card-project__image {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    object-fit: contain;
+    height: 180px;
+    padding: 1rem;
+    justify-self: center;
   }
 
   .card-project__name {

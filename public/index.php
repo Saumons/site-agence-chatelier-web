@@ -10,9 +10,10 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
     <img class="page-background page-background--accueil page-background--jour"
-         src="./assets/images/svg/fonds/accueil.svg" alt="">
     <img class="page-background page-background--accueil page-background--nuit"
          src="./assets/images/svg/fonds/Accueil-nuit.svg" alt="" loading="lazy">
+    <img class="page-background page-background--accueil page-background--nuit"
+         src="./assets/images/svg/fonds/Accueil-nuit.svg" alt="fond page La Rochelle nuit" width="1920" height="970" loading="lazy">
 
     <main class="main main--home">
         <header class="main__header">
@@ -43,7 +44,10 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="card-member__container">
                 <article class="main__article card-member card-member--1">
-                    <img class="card-member__image" src="./assets/images/placeholders/raph1.jpg" alt="Raphael Girard" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/raph1.webp" type="image/webp">
+                        <img class="card-member__image" src="./assets/images/placeholders/raph1.jpg" alt="Raphael Girard" width="320" height="320" loading="lazy">
+                    </picture>
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--back">Dév. back-end</span>
                         <h3 class="card-member__name">Raphael Girard</h3>
@@ -52,7 +56,10 @@ require __DIR__ . '/../templates/header.php';
                 </article>
 
                 <article class="main__article card-member card-member--inverted card-member--2">
-                    <img class="card-member__image" src="./assets/images/placeholders/clovis.jpg" alt="Clovis Jouanneau" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/clovis.webp" type="image/webp">
+                        <img class="card-member__image" src="./assets/images/placeholders/clovis.jpg" alt="Clovis Jouanneau" width="320" height="320" loading="lazy">
+                    </picture>
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--back">Dév. back-end</span>
                         <h3 class="card-member__name">Clovis Jouanneau</h3>
@@ -61,7 +68,10 @@ require __DIR__ . '/../templates/header.php';
                 </article>
 
                 <article class="main__article card-member card-member--3">
-                    <img class="card-member__image" src="./assets/images/placeholders/eydan.jpg" alt="Eydan Gannot" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/eydan.webp" type="image/webp">
+                        <img class="card-member__image" src="./assets/images/placeholders/eydan.jpg" alt="Eydan Gannot" width="320" height="320" loading="lazy">
+                    </picture>
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--front">Dév. front-end</span>
                         <h3 class="card-member__name">Eydan Gannot</h3>
@@ -70,7 +80,10 @@ require __DIR__ . '/../templates/header.php';
                 </article>
 
                 <article class="main__article card-member card-member--inverted card-member--4">
-                    <img class="card-member__image" src="./assets/images/placeholders/dorian.jpg" alt="Dorian Adam" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/dorian.webp" type="image/webp">
+                        <img class="card-member__image" src="./assets/images/placeholders/dorian.jpg" alt="Dorian Adam" width="320" height="320" loading="lazy">
+                    </picture>
                     <div class="card-member__texts">
                         <span class="card-member__role card-member__role--front">Dév. front-end</span>
                         <h3 class="card-member__name">Dorian Adam</h3>
@@ -114,12 +127,15 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="main__cards ">
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/DDTM.webp" type="image/webp">
+                        <img class="card-project__image" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet" width="653" height="565" loading="lazy">
+                    </picture>
                     <h3 class="card-project__name">Application Web de la Direction Départementale des Territoires et de la Mer de la Rochelle</h3>
                     <p class="card-project__description"><strong>Application de gestion de données</strong> réalisées en <strong>React.js</strong> et en <strong>Symfony</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Photo de projet" loading="lazy">
+                    <img class="card-project__image" src="./assets/images/placeholders/Logo-lorgnette.svg" alt="Photo de projet" width="400" height="260" loading="lazy">
                     <h3 class="card-project__name">Site vitrine du théâtre de la Lorgnette</h3>
                     <p class="card-project__description">Thème sur mesure <strong>wordpress</strong></p>
                 </article>
@@ -130,6 +146,8 @@ require __DIR__ . '/../templates/header.php';
                                 src="./assets/images/svg/logos/noir/Chatelier Logo Seul.svg"
                                 alt="Logo Chat'elier Web"
                                 loading="lazy"
+                                width="400"
+                                height="260"
                         >
                     </a>
 
@@ -155,17 +173,26 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="main__cards">
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/siteVitrine.jpg" alt="Photo de projet" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/siteVitrine.webp" type="image/webp">
+                        <img class="card-project__image" src="./assets/images/placeholders/siteVitrine.jpg" width="800" height="383" alt="Exemple site Vitrine" loading="lazy">
+                    </picture>
                     <h3 class="card-project__name">Site vitrine</h3>
                     <p class="card-project__description">A partir de <strong>900€ HT</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/ecommerce.jpg" alt="Photo de projet" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/ecommerce.webp" type="image/webp">
+                        <img class="card-project__image" src="./assets/images/placeholders/ecommerce.jpg" width="800" height="383" alt="Exemple E-Commerce" loading="lazy">
+                    </picture>
                     <h3 class="card-project__name">E-commerce</h3>
                     <p class="card-project__description">A partir <strong>3200€ HT</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <img class="card-project__image" src="./assets/images/placeholders/ubereats-web-app.jpg" alt="Photo de projet" loading="lazy">
+                    <picture>
+                        <source srcset="./assets/images/placeholders/ubereats-web-app.webp" type="image/webp">
+                        <img class="card-project__image" src="./assets/images/placeholders/ubereats-web-app.jpg" alt="Exemple WebApp" width="800" height="383" loading="lazy">
+                    </picture>
                     <h3 class="card-project__name">Application Web</h3>
                     <p class="card-project__description">A partir de <strong>6 900€ HT</strong></p>
                 </article>

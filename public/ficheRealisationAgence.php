@@ -172,7 +172,7 @@ require __DIR__ . '/../templates/header.php';
 ?>
 
 <!-- background : même visuel que la page "Nos réalisations" -->
-<img class="page-background page-background--accueil" src="assets/images/svg/fonds/nosRealisations.svg" alt="">
+<img class="page-background page-background--accueil" src="assets/images/svg/fonds/nosRealisations.svg" alt="fond page atelier jour" width="1920" height="965">
 
 <main class="main main--clipboard main--clipboard-fiche">
 
@@ -386,7 +386,7 @@ require __DIR__ . '/../templates/header.php';
     <nav class="projet-nav-realisations" aria-label="Navigation entre réalisations">
         <?php if ($projetPrecedent): ?>
             <a class="projet-nav-realisations__lien projet-nav-realisations__lien--precedent" href="<?= htmlspecialchars($projetPrecedent['url']) ?>">
-                <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetPrecedent['image']) ?>" alt="" loading="lazy">
+                <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetPrecedent['image']) ?>" alt="image projet précédent" loading="lazy">
                 <span class="projet-nav-realisations__texte">
                         <span class="projet-nav-realisations__label">&larr; Projet précédent</span>
                         <span class="projet-nav-realisations__nom"><?= htmlspecialchars($projetPrecedent['nom']) ?></span>
@@ -407,7 +407,7 @@ require __DIR__ . '/../templates/header.php';
                         <span class="projet-nav-realisations__label">Projet suivant &rarr;</span>
                         <span class="projet-nav-realisations__nom"><?= htmlspecialchars($projetSuivant['nom']) ?></span>
                     </span>
-                <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetSuivant['image']) ?>" alt="" loading="lazy">
+                <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetSuivant['image']) ?>" alt="image projet suivant" loading="lazy">
             </a>
         <?php else: ?>
             <span class="projet-nav-realisations__lien projet-nav-realisations__lien--suivant projet-nav-realisations__lien--inactif" aria-disabled="true">
