@@ -171,278 +171,272 @@ $metaDescription = $projet['resume'];
 require __DIR__ . '/../templates/header.php';
 ?>
 
-    <!-- background : même visuel que la page "Nos réalisations" -->
-<!-- background -->
-<img class="page-background page-background--realisations page-background--jour"
-     src="./assets/images/svg/fonds/nosRealisations.svg" alt="">
-<img class="page-background page-background--realisations page-background--nuit"
-     src="./assets/images/svg/fonds/NosRealisations-nuit.svg" alt="" loading="lazy">
+<!-- background : même visuel que la page "Nos réalisations" -->
+<img class="page-background page-background--accueil" src="assets/images/svg/fonds/nosRealisations.svg" alt="">
 
+<main class="main main--clipboard main--clipboard-fiche">
 
-    <main class="main main--clipboard main--clipboard-fiche">
+    <!-- pince du clipboard (purement décorative) -->
+    <div class="clipboard__clip" aria-hidden="true"></div>
 
-        <!-- pince du clipboard (purement décorative) -->
-        <div class="clipboard__clip" aria-hidden="true"></div>
+    <!-- ============================================================
+         1. HERO DU PROJET
+    ============================================================= -->
+    <section class="hero-projet">
+        <img
+                class="hero-projet__image"
+                src="<?= htmlspecialchars($projet['image_hero']) ?>"
+                alt="Capture d'écran représentative du projet <?= htmlspecialchars($projet['nom']) ?>"
+        >
 
-        <!-- ============================================================
-             1. HERO DU PROJET
-        ============================================================= -->
-        <section class="hero-projet">
-            <img
-                    class="hero-projet__image"
-                    src="<?= htmlspecialchars($projet['image_hero']) ?>"
-                    alt="Capture d'écran représentative du projet <?= htmlspecialchars($projet['nom']) ?>"
+        <div class="hero-projet__contenu">
+            <p class="hero-projet__categorie"><?= htmlspecialchars($projet['categorie']) ?></p>
+
+            <h1 class="hero-projet__titre"><?= htmlspecialchars($projet['nom']) ?></h1>
+
+            <p class="hero-projet__resume"><?= htmlspecialchars($projet['resume']) ?></p>
+
+            <ul class="hero-projet__badges" aria-label="Technologies utilisées sur ce projet">
+                <?php foreach ($projet['technologies'] as $tech): ?>
+                    <li class="badge-tech"><?= htmlspecialchars($tech) ?></li>
+                <?php endforeach; ?>
+            </ul>
+
+            <?php $urlSiteExterne = str_starts_with($projet['url_site'], 'http'); ?>
+            <a
+                    class="hero-projet__cta main__button"
+                    href="<?= htmlspecialchars($projet['url_site']) ?>"
+                    <?php if ($urlSiteExterne): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
             >
+                Visiter le site &rarr;
+            </a>
+        </div>
+    </section>
 
-            <div class="hero-projet__contenu">
-                <p class="hero-projet__categorie"><?= htmlspecialchars($projet['categorie']) ?></p>
+    <!-- ============================================================
+         2. GALERIE DU PROJET
+         Structure extensible : chaque entrée du tableau $projet['galerie']
+         devient une <figure>. Ajouter une capture = ajouter une entrée.
+    ============================================================= -->
+    <section class="main__section main__section--fiche-projet main__section--galerie-projet">
+        <h2 class="main__subtitle">Galerie du projet</h2>
 
-                <h1 class="hero-projet__titre"><?= htmlspecialchars($projet['nom']) ?></h1>
+        <div class="projet-galerie">
+            <?php foreach ($projet['galerie'] as $visuel): ?>
+                <figure class="projet-galerie__item">
+                    <img
+                            class="projet-galerie__image"
+                            src="<?= htmlspecialchars($visuel['src']) ?>"
+                            alt="<?= htmlspecialchars($visuel['alt']) ?>"
+                            loading="lazy"
+                    >
+                    <figcaption class="projet-galerie__legende">
+                        <span class="projet-galerie__type"><?= htmlspecialchars($visuel['type']) ?></span>
+                        <?= htmlspecialchars($visuel['legende']) ?>
+                    </figcaption>
+                </figure>
+            <?php endforeach; ?>
+        </div>
+    </section>
 
-                <p class="hero-projet__resume"><?= htmlspecialchars($projet['resume']) ?></p>
+    <!-- ============================================================
+         3. INFORMATIONS CLÉS
+    ============================================================= -->
+    <section class="main__section main__section--fiche-projet main__section--infos-projet">
+        <h2 class="main__subtitle">Informations clés</h2>
 
-                <ul class="hero-projet__badges" aria-label="Technologies utilisées sur ce projet">
-                    <?php foreach ($projet['technologies'] as $tech): ?>
-                        <li class="badge-tech"><?= htmlspecialchars($tech) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-
-                <?php $urlSiteExterne = str_starts_with($projet['url_site'], 'http'); ?>
-                <a
-                        class="hero-projet__cta main__button"
-                        href="<?= htmlspecialchars($projet['url_site']) ?>"
-                        <?php if ($urlSiteExterne): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
-                >
-                    Visiter le site &rarr;
-                </a>
+        <dl class="projet-infos">
+            <div class="projet-infos__item">
+                <dt>Client</dt>
+                <dd><?= htmlspecialchars($projet['client']) ?></dd>
             </div>
-        </section>
-
-        <!-- ============================================================
-             2. GALERIE DU PROJET
-             Structure extensible : chaque entrée du tableau $projet['galerie']
-             devient une <figure>. Ajouter une capture = ajouter une entrée.
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--galerie-projet">
-            <h2 class="main__subtitle">Galerie du projet</h2>
-
-            <div class="projet-galerie">
-                <?php foreach ($projet['galerie'] as $visuel): ?>
-                    <figure class="projet-galerie__item">
-                        <img
-                                class="projet-galerie__image"
-                                src="<?= htmlspecialchars($visuel['src']) ?>"
-                                alt="<?= htmlspecialchars($visuel['alt']) ?>"
-                                loading="lazy"
-                        >
-                        <figcaption class="projet-galerie__legende">
-                            <span class="projet-galerie__type"><?= htmlspecialchars($visuel['type']) ?></span>
-                            <?= htmlspecialchars($visuel['legende']) ?>
-                        </figcaption>
-                    </figure>
-                <?php endforeach; ?>
+            <div class="projet-infos__item">
+                <dt>Secteur</dt>
+                <dd><?= htmlspecialchars($projet['secteur']) ?></dd>
             </div>
-        </section>
-
-        <!-- ============================================================
-             3. INFORMATIONS CLÉS
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--infos-projet">
-            <h2 class="main__subtitle">Informations clés</h2>
-
-            <dl class="projet-infos">
-                <div class="projet-infos__item">
-                    <dt>Client</dt>
-                    <dd><?= htmlspecialchars($projet['client']) ?></dd>
-                </div>
-                <div class="projet-infos__item">
-                    <dt>Secteur</dt>
-                    <dd><?= htmlspecialchars($projet['secteur']) ?></dd>
-                </div>
-                <div class="projet-infos__item">
-                    <dt>Année</dt>
-                    <dd><?= htmlspecialchars($projet['annee']) ?></dd>
-                </div>
-                <div class="projet-infos__item">
-                    <dt>Durée</dt>
-                    <dd><?= htmlspecialchars($projet['duree']) ?></dd>
-                </div>
-                <div class="projet-infos__item">
-                    <dt>Technologies</dt>
-                    <dd>
-                        <ul class="projet-infos__liste">
-                            <?php foreach ($projet['technologies'] as $tech): ?>
-                                <li><?= htmlspecialchars($tech) ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </dd>
-                </div>
-                <div class="projet-infos__item">
-                    <dt>Prestations réalisées</dt>
-                    <dd>
-                        <ul class="projet-infos__liste">
-                            <?php foreach ($projet['prestations'] as $prestation): ?>
-                                <li><?= htmlspecialchars($prestation) ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </dd>
-                </div>
-            </dl>
-        </section>
-
-        <!-- ============================================================
-             4. CONTEXTE DU PROJET
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--contexte-projet">
-            <h2 class="main__subtitle">Contexte du projet</h2>
-
-            <p class="main__paragraph">
-                <strong>Le client : </strong><?= htmlspecialchars($projet['contexte_client']) ?>
-            </p>
-            <p class="main__paragraph">
-                <strong>La situation initiale : </strong><?= $projet['contexte_situation_html'] ?>
-            </p>
-            <p class="main__paragraph">
-                <strong>Le besoin exprimé : </strong><?= $projet['contexte_besoin_html'] ?>
-            </p>
-        </section>
-
-        <!-- ============================================================
-             5. OBJECTIFS DU PROJET
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--objectifs-projet">
-            <h2 class="main__subtitle">Objectifs du projet</h2>
-
-            <ul class="projet-objectifs">
-                <?php foreach ($projet['objectifs'] as $objectif): ?>
-                    <li class="projet-objectifs__item">
-                        <svg class="projet-objectifs__icone" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" fill="currentColor"/>
-                        </svg>
-                        <span><?= htmlspecialchars($objectif) ?></span>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-        </section>
-
-        <!-- ============================================================
-             6. NOTRE RÉPONSE
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--reponse-projet">
-            <h2 class="main__subtitle">Notre réponse</h2>
-
-            <div class="projet-reponse">
-                <article class="projet-reponse__bloc">
-                    <h3 class="projet-reponse__titre">Nos choix UX</h3>
-                    <p class="main__paragraph"><?= $projet['reponse_ux_html'] ?></p>
-                </article>
-
-                <article class="projet-reponse__bloc">
-                    <h3 class="projet-reponse__titre">Nos choix techniques</h3>
-                    <p class="main__paragraph"><?= $projet['reponse_tech_html'] ?></p>
-                </article>
+            <div class="projet-infos__item">
+                <dt>Année</dt>
+                <dd><?= htmlspecialchars($projet['annee']) ?></dd>
             </div>
+            <div class="projet-infos__item">
+                <dt>Durée</dt>
+                <dd><?= htmlspecialchars($projet['duree']) ?></dd>
+            </div>
+            <div class="projet-infos__item">
+                <dt>Technologies</dt>
+                <dd>
+                    <ul class="projet-infos__liste">
+                        <?php foreach ($projet['technologies'] as $tech): ?>
+                            <li><?= htmlspecialchars($tech) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </dd>
+            </div>
+            <div class="projet-infos__item">
+                <dt>Prestations réalisées</dt>
+                <dd>
+                    <ul class="projet-infos__liste">
+                        <?php foreach ($projet['prestations'] as $prestation): ?>
+                            <li><?= htmlspecialchars($prestation) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </dd>
+            </div>
+        </dl>
+    </section>
 
-            <h3 class="projet-reponse__titre projet-reponse__titre--fonctionnalites">Fonctionnalités principales</h3>
-            <ul class="projet-fonctionnalites">
-                <?php foreach ($projet['fonctionnalites'] as $fonctionnalite): ?>
-                    <li class="projet-fonctionnalites__item"><?= htmlspecialchars($fonctionnalite) ?></li>
-                <?php endforeach; ?>
-            </ul>
-        </section>
+    <!-- ============================================================
+         4. CONTEXTE DU PROJET
+    ============================================================= -->
+    <section class="main__section main__section--fiche-projet main__section--contexte-projet">
+        <h2 class="main__subtitle">Contexte du projet</h2>
 
-        <!-- ============================================================
-             7. DÉFIS RENCONTRÉS
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--defis-projet">
-            <h2 class="main__subtitle">Défis rencontrés</h2>
+        <p class="main__paragraph">
+            <strong>Le client : </strong><?= htmlspecialchars($projet['contexte_client']) ?>
+        </p>
+        <p class="main__paragraph">
+            <strong>La situation initiale : </strong><?= $projet['contexte_situation_html'] ?>
+        </p>
+        <p class="main__paragraph">
+            <strong>Le besoin exprimé : </strong><?= $projet['contexte_besoin_html'] ?>
+        </p>
+    </section>
 
-            <div class="projet-defis">
-                <?php foreach ($projet['defis'] as $i => $defi): ?>
-                    <article class="defi-card">
-                        <h3 class="defi-card__titre">
-                            <span class="defi-card__numero">Défi <?= $i + 1 ?></span>
-                            <?= htmlspecialchars($defi['titre']) ?>
-                        </h3>
-                        <div class="defi-card__contenu">
-                            <div class="defi-card__bloc defi-card__bloc--probleme">
-                                <h4>Le problème</h4>
-                                <p><?= htmlspecialchars($defi['probleme']) ?></p>
-                            </div>
-                            <div class="defi-card__bloc defi-card__bloc--solution">
-                                <h4>Notre solution</h4>
-                                <p><?= htmlspecialchars($defi['solution']) ?></p>
-                            </div>
+    <!-- ============================================================
+         5. OBJECTIFS DU PROJET
+    ============================================================= -->
+    <section class="main__section main__section--fiche-projet main__section--objectifs-projet">
+        <h2 class="main__subtitle">Objectifs du projet</h2>
+
+        <ul class="projet-objectifs">
+            <?php foreach ($projet['objectifs'] as $objectif): ?>
+                <li class="projet-objectifs__item">
+                    <svg class="projet-objectifs__icone" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" fill="currentColor"/>
+                    </svg>
+                    <span><?= htmlspecialchars($objectif) ?></span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+
+    <!-- ============================================================
+         6. NOTRE RÉPONSE
+    ============================================================= -->
+    <section class="main__section main__section--fiche-projet main__section--reponse-projet">
+        <h2 class="main__subtitle">Notre réponse</h2>
+
+        <div class="projet-reponse">
+            <article class="projet-reponse__bloc">
+                <h3 class="projet-reponse__titre">Nos choix UX</h3>
+                <p class="main__paragraph"><?= $projet['reponse_ux_html'] ?></p>
+            </article>
+
+            <article class="projet-reponse__bloc">
+                <h3 class="projet-reponse__titre">Nos choix techniques</h3>
+                <p class="main__paragraph"><?= $projet['reponse_tech_html'] ?></p>
+            </article>
+        </div>
+
+        <h3 class="projet-reponse__titre projet-reponse__titre--fonctionnalites">Fonctionnalités principales</h3>
+        <ul class="projet-fonctionnalites">
+            <?php foreach ($projet['fonctionnalites'] as $fonctionnalite): ?>
+                <li class="projet-fonctionnalites__item"><?= htmlspecialchars($fonctionnalite) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
+
+    <!-- ============================================================
+         7. DÉFIS RENCONTRÉS
+    ============================================================= -->
+    <section class="main__section main__section--fiche-projet main__section--defis-projet">
+        <h2 class="main__subtitle">Défis rencontrés</h2>
+
+        <div class="projet-defis">
+            <?php foreach ($projet['defis'] as $i => $defi): ?>
+                <article class="defi-card">
+                    <h3 class="defi-card__titre">
+                        <span class="defi-card__numero">Défi <?= $i + 1 ?></span>
+                        <?= htmlspecialchars($defi['titre']) ?>
+                    </h3>
+                    <div class="defi-card__contenu">
+                        <div class="defi-card__bloc defi-card__bloc--probleme">
+                            <h4>Le problème</h4>
+                            <p><?= htmlspecialchars($defi['probleme']) ?></p>
                         </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        </section>
+                        <div class="defi-card__bloc defi-card__bloc--solution">
+                            <h4>Notre solution</h4>
+                            <p><?= htmlspecialchars($defi['solution']) ?></p>
+                        </div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </section>
 
-        <!-- ============================================================
-             8. NAVIGATION ENTRE RÉALISATIONS
-             Pas de projet précédent/suivant réel pour le moment : la nav
-             reste dans le DOM (composant conservé) mais s'affiche à l'état
-             inactif, sans lien ni nom de projet inventé. Dès que
-             $projetPrecedent / $projetSuivant seront renseignés plus haut
-             (mêmes clés : nom / url / image), les vrais liens reprendront
-             automatiquement le dessus.
-        ============================================================= -->
-        <nav class="projet-nav-realisations" aria-label="Navigation entre réalisations">
-            <?php if ($projetPrecedent): ?>
-                <a class="projet-nav-realisations__lien projet-nav-realisations__lien--precedent" href="<?= htmlspecialchars($projetPrecedent['url']) ?>">
-                    <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetPrecedent['image']) ?>" alt="">
-                    <span class="projet-nav-realisations__texte">
+    <!-- ============================================================
+         8. NAVIGATION ENTRE RÉALISATIONS
+         Pas de projet précédent/suivant réel pour le moment : la nav
+         reste dans le DOM (composant conservé) mais s'affiche à l'état
+         inactif, sans lien ni nom de projet inventé. Dès que
+         $projetPrecedent / $projetSuivant seront renseignés plus haut
+         (mêmes clés : nom / url / image), les vrais liens reprendront
+         automatiquement le dessus.
+    ============================================================= -->
+    <nav class="projet-nav-realisations" aria-label="Navigation entre réalisations">
+        <?php if ($projetPrecedent): ?>
+            <a class="projet-nav-realisations__lien projet-nav-realisations__lien--precedent" href="<?= htmlspecialchars($projetPrecedent['url']) ?>">
+                <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetPrecedent['image']) ?>" alt="" loading="lazy">
+                <span class="projet-nav-realisations__texte">
                         <span class="projet-nav-realisations__label">&larr; Projet précédent</span>
                         <span class="projet-nav-realisations__nom"><?= htmlspecialchars($projetPrecedent['nom']) ?></span>
                     </span>
-                </a>
-            <?php else: ?>
-                <span class="projet-nav-realisations__lien projet-nav-realisations__lien--precedent projet-nav-realisations__lien--inactif" aria-disabled="true">
+            </a>
+        <?php else: ?>
+            <span class="projet-nav-realisations__lien projet-nav-realisations__lien--precedent projet-nav-realisations__lien--inactif" aria-disabled="true">
                     <span class="projet-nav-realisations__texte">
                         <span class="projet-nav-realisations__label">&larr; Projet précédent</span>
                         <span class="projet-nav-realisations__nom">Bientôt disponible</span>
                     </span>
                 </span>
-            <?php endif; ?>
+        <?php endif; ?>
 
-            <?php if ($projetSuivant): ?>
-                <a class="projet-nav-realisations__lien projet-nav-realisations__lien--suivant" href="<?= htmlspecialchars($projetSuivant['url']) ?>">
+        <?php if ($projetSuivant): ?>
+            <a class="projet-nav-realisations__lien projet-nav-realisations__lien--suivant" href="<?= htmlspecialchars($projetSuivant['url']) ?>">
                     <span class="projet-nav-realisations__texte">
                         <span class="projet-nav-realisations__label">Projet suivant &rarr;</span>
                         <span class="projet-nav-realisations__nom"><?= htmlspecialchars($projetSuivant['nom']) ?></span>
                     </span>
-                    <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetSuivant['image']) ?>" alt="">
-                </a>
-            <?php else: ?>
-                <span class="projet-nav-realisations__lien projet-nav-realisations__lien--suivant projet-nav-realisations__lien--inactif" aria-disabled="true">
+                <img class="projet-nav-realisations__image" src="<?= htmlspecialchars($projetSuivant['image']) ?>" alt="" loading="lazy">
+            </a>
+        <?php else: ?>
+            <span class="projet-nav-realisations__lien projet-nav-realisations__lien--suivant projet-nav-realisations__lien--inactif" aria-disabled="true">
                     <span class="projet-nav-realisations__texte">
                         <span class="projet-nav-realisations__label">Projet suivant &rarr;</span>
                         <span class="projet-nav-realisations__nom">Bientôt disponible</span>
                     </span>
                 </span>
-            <?php endif; ?>
-        </nav>
+        <?php endif; ?>
+    </nav>
 
-        <!-- ============================================================
-             9. CALL TO ACTION FINAL
-        ============================================================= -->
-        <section class="main__section main__section--fiche-projet main__section--cta-final">
-            <div class="cta-final">
-                <h2 class="main__subtitle">Un projet similaire en tête ?</h2>
-                <p class="main__paragraph">
-                    Parlons-en autour d'un café (virtuel ou non) : nous serons ravis d'échanger sur vos besoins et de voir comment nous pouvons vous accompagner.
-                </p>
-                <div class="cta-final__actions">
-                    <a class="main__button cta-final__btn" href="contact">Contacter l'équipe</a>
-                    <a class="main__button cta-final__btn cta-final__btn--devis" href="devis">Demander un devis</a>
-                </div>
+    <!-- ============================================================
+         9. CALL TO ACTION FINAL
+    ============================================================= -->
+    <section class="main__section main__section--fiche-projet main__section--cta-final">
+        <div class="cta-final">
+            <h2 class="main__subtitle">Un projet similaire en tête ?</h2>
+            <p class="main__paragraph">
+                Parlons-en autour d'un café (virtuel ou non) : nous serons ravis d'échanger sur vos besoins et de voir comment nous pouvons vous accompagner.
+            </p>
+            <div class="cta-final__actions">
+                <a class="main__button cta-final__btn" href="contact">Contacter l'équipe</a>
+                <a class="main__button cta-final__btn cta-final__btn--devis" href="devis">Demander un devis</a>
             </div>
-        </section>
+        </div>
+    </section>
 
-    </main>
+</main>
 
 <?php
 require __DIR__ . '/../templates/footer.php';
 ?>
-

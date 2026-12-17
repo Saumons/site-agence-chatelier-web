@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /traitementContact
+Disallow: /traitementDevis
+
+Sitemap: https://agence-chatelier-web.lpmiaw.univ-lr.fr/sitemap.xml

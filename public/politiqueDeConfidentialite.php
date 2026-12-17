@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Politique de confidentialité - Chat'elier Web";
+$metaDescription = "Politique de confidentialité de Chat'elier Web : collecte, utilisation et protection de vos données personnelles conformément au RGPD.";
 
 require __DIR__ . '/../templates/header.php';
 
@@ -72,7 +73,7 @@ require __DIR__ . '/../templates/header.php';
 
             <section class="legal__section legal__section--cookies">
                 <h2 class="legal__heading">6. Cookies</h2>
-                <p class="legal__text">Le site ne dépose aucun cookie sur votre appareil. La mesure d'audience est réalisée avec Umami, sans cookie ni identifiant persistant, et ne nécessite donc pas de bandeau de consentement. Pour plus de détails, consultez notre <a class="legal__link" href="cookies.html">politique de gestion des cookies</a>.</p>
+                <p class="legal__text">Le site ne dépose aucun cookie sur votre appareil. La mesure d'audience est réalisée avec Umami, sans cookie ni identifiant persistant, et ne nécessite donc pas de bandeau de consentement. Pour plus de détails, consultez notre <a class="legal__link" href="cookies">politique de gestion des cookies</a>.</p>
             </section>
 
             <section class="legal__section legal__section--rights">

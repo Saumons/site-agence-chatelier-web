@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Cookies - Chat'elier Web";
+$metaDescription = "Informations sur l'utilisation des cookies et traceurs par Chat'elier Web, et sur les moyens dont vous disposez pour les gérer.";
 
 require __DIR__ . '/../templates/header.php';
 
@@ -76,7 +77,7 @@ require __DIR__ . '/../templates/header.php';
 
             <section class="legal__section legal__section--rights">
                 <h2 class="legal__heading">6. Vos droits</h2>
-                <p class="legal__text">Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition concernant vos données personnelles. Pour plus de détails, consultez notre <a class="legal__link" href="politique-de-confidentialite.html">politique de confidentialité</a>, ou contactez-nous à <a class="legal__link" href="mailto:chatelier-web@outlook.fr">chatelier-web@outlook.fr</a>.</p>
+                <p class="legal__text">Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition concernant vos données personnelles. Pour plus de détails, consultez notre <a class="legal__link" href="politiqueDeConfidentialite">politique de confidentialité</a>, ou contactez-nous à <a class="legal__link" href="mailto:chatelier-web@outlook.fr">chatelier-web@outlook.fr</a>.</p>
                 <p class="legal__text">Vous disposez également du droit d'introduire une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés), sur <a class="legal__link" href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</p>
             </section>
 

@@ -3,6 +3,7 @@
 require __DIR__ . '/../config.php';
 
 $pageTitle = "Nos Engagements";
+$metaDescription = "Les engagements de Chat'elier Web : un usage raisonné de l'IA, une démarche web éco-responsable et la transmission des savoirs du numérique.";
 
 require __DIR__ . '/../templates/header.php';
 
