@@ -131,6 +131,11 @@ $maintenance-table-min-width: 440px;
       text-align: center;
     }
 
+    .card-service__subtitle {
+      margin: 0 0 0.5rem;
+      font-weight: 700;
+    }
+
     .card-service__features {
       // flex-grow : pousse prix + CTA en bas de carte même si les listes
       // n'ont pas toutes le même nombre d'éléments
@@ -143,14 +148,6 @@ $maintenance-table-min-width: 440px;
 
       li::marker {
         color: $services-accent;
-      }
-
-      .card-service__subtitle {
-        // Le <h4> est un enfant direct du <ul> (pas un <li>) : il n'hérite
-        // d'aucune puce, mais hérite du padding-left du <ul>. On le
-        // recale donc à gauche pour qu'il ne paraisse pas indenté.
-        margin: 0 0 0.5rem -1.1rem;
-        font-weight: 700;
       }
     }
 

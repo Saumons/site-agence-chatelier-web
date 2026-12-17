@@ -354,15 +354,15 @@ $anim-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     @include reveal(anim-reveal-left, 0.35s, 16%, 60%);
   }
 
-  // puces une par une (le <h4> est le 1er enfant, les <li> suivent)
+  // puces une par une
   .card-service__features li {
-    @for $i from 2 through 8 {
+    @for $i from 1 through 7 {
       &:nth-child(#{$i}) {
         @include reveal(
                 anim-reveal-left,
-                0.3s + $i * 0.08s,
-                10% + $i * 4%,
-                50% + $i * 4%
+                0.3s + ($i + 1) * 0.08s,
+                10% + ($i + 1) * 4%,
+                50% + ($i + 1) * 4%
         );
       }
     }

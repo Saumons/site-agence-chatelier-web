@@ -12,6 +12,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $pageTitle = "Nous contacter";
+$metaDescription = "Contactez l'équipe de Chat'elier Web : un formulaire dédié pour échanger sur votre projet web et recevoir une réponse rapide de nos développeurs.";
 require_once __DIR__ . '/../templates/header.php';
 
 /*
@@ -39,6 +40,9 @@ unset($_SESSION['contact_errors'], $_SESSION['contact_old_input']);
         <source media="(min-width: 901px)" srcset="./assets/images/svg/fonds/contactDesktop.svg">
         <img class="page-background page-background--contact page-background--jour"
              src="./assets/images/svg/fonds/contactMobile.svg" alt="">
+    </picture>
+    <picture>
+        <source media="(min-width: 901px)" srcset="./assets/images/svg/fonds/contactDesktopNuit.svg">
         <img class="page-background page-background--contact page-background--nuit"
              src="./assets/images/svg/fonds/contactMobileNuit.svg" alt="" loading="lazy">
     </picture>
@@ -50,9 +54,10 @@ unset($_SESSION['contact_errors'], $_SESSION['contact_old_input']);
              bien le titre que le formulaire. Purement visuel : alt="",
              comme pour .page-background plus haut, masqué en CSS sous
              901px (voir .contact-background). -->
-        <img class="contact-background"
-             src="./assets/images/svg/ressources/contactCard.svg"
-             alt="">
+        <img class="contact-background contact-background--jour"
+             src="./assets/images/svg/ressources/contactCard.svg" alt="">
+        <img class="contact-background contact-background--nuit"
+             src="./assets/images/svg/ressources/contactCardNuit.svg" alt="">
 
         <header class="main__header">
             <h1 class="main__title">Nous contacter</h1>

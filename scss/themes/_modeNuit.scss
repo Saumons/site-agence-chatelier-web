@@ -87,6 +87,8 @@
 
 /* Par défaut : jour visible, nuit cachée */
 .page-background--nuit {
+  background-color: $navy-blue;
+
   display: none;
 }
 
@@ -95,6 +97,11 @@
 .body-background.body-nuit,
 .body-nuit .body-background {
   background: var(--wood-bg);
+}
+
+/* Page Contact : décor carte nuit caché par défaut (affiché en mode nuit dès 901px) */
+.main--contact .contact-background--nuit {
+  display: none;
 }
 
 /* En mode nuit : on inverse */
@@ -266,6 +273,247 @@
     &__voir-plus {
       background-color: var(--fg);
       color: var(--dark);
+    }
+  }
+
+  /* ---------- Page Fiche réalisation (étude de cas) ----------
+     Même hiérarchie que "Nos réalisations" : la feuille (.main--clipboard) est déjà gérée plus haut.
+     Ici : textes, accents (bois -> jaune, le bois est illisible sur fond sombre) et cartes. */
+
+  .main--clipboard-fiche {
+    .main__subtitle,
+    .main__paragraph {
+      color: var(--fg);
+    }
+  }
+
+  // 1. Hero
+  .hero-projet {
+    &__image {
+      border-color: var(--wood);
+    }
+
+    &__contenu,
+    &__titre,
+    &__resume {
+      color: var(--fg);
+    }
+
+    &__categorie {
+      color: var(--yellow);
+    }
+
+    // Bouton noir sur fond sombre = invisible : on inverse
+    &__cta.main__button {
+      background-color: var(--fg);
+      color: var(--dark);
+
+      &:hover {
+        background-color: $antique-gold;
+        color: var(--dark);
+      }
+
+      &:focus-visible {
+        outline-color: var(--fg);
+      }
+    }
+  }
+
+  .badge-tech {
+    border-color: var(--yellow);
+    background-color: var(--tint);
+    color: var(--yellow);
+  }
+
+  // 2. Informations clés
+  .projet-infos__item {
+    background-color: var(--surface);
+    border-bottom-color: var(--yellow);
+    box-shadow:
+            0 0.65rem 1.5rem rgba(0, 0, 0, 0.5),
+            0 0.2rem 0.5rem rgba(0, 0, 0, 0.35);
+
+    &:hover {
+      box-shadow:
+              0 1rem 2rem rgba(0, 0, 0, 0.6),
+              0 0.3rem 0.75rem rgba(0, 0, 0, 0.4);
+    }
+
+    dt {
+      color: var(--yellow);
+    }
+
+    dd {
+      color: var(--fg);
+    }
+  }
+
+  .projet-infos__liste li::marker {
+    color: var(--yellow);
+  }
+
+  // 4. Objectifs
+  .projet-objectifs__item {
+    background-color: var(--surface);
+    color: var(--fg);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+  }
+
+  // 5. Notre réponse
+  .projet-reponse__bloc {
+    background-color: var(--surface);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+  }
+
+  .projet-reponse__titre {
+    color: var(--fg);
+  }
+
+  .projet-fonctionnalites__item {
+    border-left-color: var(--yellow);
+    background-color: var(--tint);
+    color: var(--fg);
+  }
+
+  // 6. Galerie
+  .projet-galerie__item {
+    background-color: var(--surface);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+
+    &:hover {
+      box-shadow: 0 0.6rem 1.25rem rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .projet-galerie__legende {
+    color: var(--fg);
+  }
+
+  .projet-galerie__type {
+    color: var(--yellow);
+  }
+
+  // 7. Défis
+  .defi-card {
+    background-color: var(--surface);
+    border-bottom-color: var(--yellow);
+    box-shadow:
+            0 0.65rem 1.5rem rgba(0, 0, 0, 0.5),
+            0 0.2rem 0.5rem rgba(0, 0, 0, 0.35);
+
+    &:hover {
+      box-shadow:
+              0 1rem 2rem rgba(0, 0, 0, 0.6),
+              0 0.3rem 0.75rem rgba(0, 0, 0, 0.4);
+    }
+
+    &__titre {
+      color: var(--fg);
+    }
+
+    &__numero {
+      background-color: var(--yellow);
+      color: var(--dark);
+    }
+
+    &__bloc {
+      p {
+        color: var(--fg);
+      }
+
+      // Rouge / vert plus clairs pour rester lisibles sur fond sombre
+      &--probleme {
+        background-color: rgba($bright-red, 0.15);
+
+        h4 {
+          color: lighten($bright-red, 15%);
+        }
+      }
+
+      &--solution {
+        background-color: rgba($sage-green, 0.18);
+
+        h4 {
+          color: lighten($sage-green, 15%);
+        }
+      }
+    }
+  }
+
+  // Technologies (styles conservés même si la section n'est plus dans le HTML)
+  .projet-technologies__item {
+    background-color: var(--surface);
+    border-color: var(--line);
+    color: var(--fg);
+    box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.45);
+  }
+
+  // 8. Navigation entre réalisations
+  .projet-nav-realisations {
+    &__lien {
+      background-color: var(--surface);
+      color: var(--fg);
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+
+      &:hover {
+        box-shadow: 0 0.5rem 1.1rem rgba(0, 0, 0, 0.6);
+      }
+
+      &:focus-visible {
+        outline-color: var(--yellow);
+      }
+    }
+
+    &__lien--inactif:hover {
+      box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.45);
+    }
+
+    &__image {
+      background-color: var(--tint);
+    }
+
+    &__label {
+      color: var(--yellow);
+    }
+  }
+
+  // 9. Call to action final
+  // (la boîte était "encre" : elle devient une carte "surface" pour se détacher de la feuille)
+  .cta-final {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--fg);
+
+    .main__subtitle,
+    .main__paragraph {
+      color: var(--fg);
+    }
+
+    &__btn.main__button {
+      background-color: var(--fg);
+      color: var(--dark);
+
+      &:hover {
+        background-color: $antique-gold;
+        color: var(--dark);
+      }
+
+      &:focus-visible {
+        outline-color: var(--fg);
+      }
+    }
+  }
+
+  // Bouton "devis" : version contour pour garder la différence entre les deux
+  // (sélecteur écrit à part : imbriqué dans &__btn.main__button, il aurait donné .main__button--devis)
+  .cta-final__btn.cta-final__btn--devis.main__button {
+    background-color: transparent;
+    border: 1px solid var(--fg);
+    color: var(--fg);
+
+    &:hover {
+      background-color: var(--tint);
+      color: var(--fg);
     }
   }
 
@@ -505,70 +753,74 @@
   }
 
   /* ---------- Page Contact ----------
-     Sous 901px : pas de décor, le formulaire suit le thème sombre.
-     À partir de 901px : le décor "carte" (contactCard.svg) reste beige,
-     donc le texte reste sombre et les fonds du main doivent rester transparents. */
+     Le décor "carte" existe maintenant en version nuit (contactCardNuit.svg) :
+     le formulaire suit donc le thème sombre à toutes les largeurs.
+     À partir de 901px, les fonds du main restent transparents pour laisser voir le décor. */
 
-  @media screen and (max-width: 900px) {
-    .main--contact .main__section--contact {
-      color: var(--fg);
+  .main--contact .main__section--contact {
+    color: var(--fg);
 
-      a {
-        color: var(--fg);
-      }
-    }
-
-    .contact__field {
-      label {
-        color: var(--fg);
-
-        abbr {
-          color: var(--accent-ink);
-        }
-      }
-
-      input,
-      textarea {
-        background-color: var(--surface);
-        border-color: var(--line);
-        color: var(--fg);
-
-        &::placeholder {
-          color: rgba(255, 255, 255, 0.45);
-        }
-
-        &:focus-visible {
-          border-color: var(--fg);
-          box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
-        }
-      }
-    }
-
-    .contact__contact-type-legend {
+    a {
       color: var(--fg);
     }
+  }
 
-    .contact__contact-type-option {
+  .contact__field {
+    label {
+      color: var(--fg);
+
+      abbr {
+        color: var(--accent-ink);
+      }
+    }
+
+    input,
+    textarea {
       background-color: var(--surface);
+      border-color: var(--line);
       color: var(--fg);
 
-      &:has(.contact__contact-type-input:checked) {
-        background-color: var(--fg);
-        color: var(--dark);
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.45);
       }
-
-      &:has(.contact__contact-type-input:focus-visible) {
-        outline-color: var(--fg);
-      }
-    }
-
-    .contact__submit {
-      background-color: var(--fg);
-      color: var(--dark);
 
       &:focus-visible {
-        outline-color: var(--fg);
+        border-color: var(--fg);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
       }
+    }
+  }
+
+  .contact__contact-type-legend {
+    color: var(--fg);
+  }
+
+  .contact__contact-type-option {
+    background-color: var(--surface);
+    color: var(--fg);
+
+    &:has(.contact__contact-type-input:checked) {
+      background-color: var(--fg);
+      color: var(--dark);
+    }
+
+    &:has(.contact__contact-type-input:focus-visible) {
+      outline-color: var(--fg);
+    }
+  }
+
+  .contact__submit {
+    background-color: var(--fg);
+    color: var(--dark);
+
+    &:hover {
+      background-color: $antique-gold;
+      color: var(--dark);
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline-color: var(--fg);
     }
   }
 
@@ -580,9 +832,17 @@
       background: transparent;
     }
 
-    // Le titre est posé sur la carte beige
     .main--contact .main__title {
-      color: var(--dark);
+      color: var(--fg);
+    }
+
+    // Décor carte : on échange jour / nuit
+    .main--contact .contact-background--jour {
+      display: none;
+    }
+
+    .main--contact .contact-background--nuit {
+      display: block;
     }
   }
 }

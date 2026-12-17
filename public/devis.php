@@ -16,6 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $pageTitle = "Formulaire de devis";
+$metaDescription = "Demandez un devis en ligne à Chat'elier Web : décrivez votre projet, choisissez vos options et recevez une première estimation sous 72h ouvrées.";
 require_once __DIR__ . '/../templates/header.php';
 
 $jsonFlags = JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
