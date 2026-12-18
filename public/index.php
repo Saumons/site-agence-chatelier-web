@@ -43,7 +43,7 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="card-member__container">
                 <article class="main__article card-member card-member--1">
-                    <picture>
+                    <picture class="card-member__picture">
                         <source srcset="./assets/images/placeholders/raph1.webp" type="image/webp">
                         <img class="card-member__image" src="./assets/images/placeholders/raph1.jpg" alt="Raphael Girard" width="320" height="320" loading="lazy">
                     </picture>
@@ -55,7 +55,7 @@ require __DIR__ . '/../templates/header.php';
                 </article>
 
                 <article class="main__article card-member card-member--inverted card-member--2">
-                    <picture>
+                    <picture class="card-member__picture">
                         <source srcset="./assets/images/placeholders/clovis.webp" type="image/webp">
                         <img class="card-member__image" src="./assets/images/placeholders/clovis.jpg" alt="Clovis Jouanneau" width="320" height="320" loading="lazy">
                     </picture>
@@ -67,7 +67,7 @@ require __DIR__ . '/../templates/header.php';
                 </article>
 
                 <article class="main__article card-member card-member--3">
-                    <picture>
+                    <picture class="card-member__picture">
                         <source srcset="./assets/images/placeholders/eydan.webp" type="image/webp">
                         <img class="card-member__image" src="./assets/images/placeholders/eydan.jpg" alt="Eydan Gannot" width="320" height="320" loading="lazy">
                     </picture>
@@ -79,7 +79,7 @@ require __DIR__ . '/../templates/header.php';
                 </article>
 
                 <article class="main__article card-member card-member--inverted card-member--4">
-                    <picture>
+                    <picture class="card-member__picture">
                         <source srcset="./assets/images/placeholders/dorian.webp" type="image/webp">
                         <img class="card-member__image" src="./assets/images/placeholders/dorian.jpg" alt="Dorian Adam" width="320" height="320" loading="lazy">
                     </picture>
@@ -126,7 +126,7 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="main__cards ">
                 <article class="main__article card-project">
-                    <picture>
+                    <picture class="card-project__picture">
                         <source srcset="./assets/images/placeholders/DDTM.webp" type="image/webp">
                         <img class="card-project__image" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet" width="653" height="565" loading="lazy">
                     </picture>
@@ -172,7 +172,7 @@ require __DIR__ . '/../templates/header.php';
             </h2>
             <div class="main__cards">
                 <article class="main__article card-project">
-                    <picture>
+                    <picture class="card-project__picture">
                         <source srcset="./assets/images/placeholders/siteVitrine.webp" type="image/webp">
                         <img class="card-project__image" src="./assets/images/placeholders/siteVitrine.jpg" width="800" height="383" alt="Exemple site Vitrine" loading="lazy">
                     </picture>
@@ -180,7 +180,7 @@ require __DIR__ . '/../templates/header.php';
                     <p class="card-project__description">A partir de <strong>900€ HT</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <picture>
+                    <picture class="card-project__picture">
                         <source srcset="./assets/images/placeholders/ecommerce.webp" type="image/webp">
                         <img class="card-project__image" src="./assets/images/placeholders/ecommerce.jpg" width="800" height="383" alt="Exemple E-Commerce" loading="lazy">
                     </picture>
@@ -188,7 +188,7 @@ require __DIR__ . '/../templates/header.php';
                     <p class="card-project__description">A partir <strong>1 600€ HT</strong></p>
                 </article>
                 <article class="main__article card-project">
-                    <picture>
+                    <picture class="card-project__picture">
                         <source srcset="./assets/images/placeholders/ubereats-web-app.webp" type="image/webp">
                         <img class="card-project__image" src="./assets/images/placeholders/ubereats-web-app.jpg" alt="Exemple WebApp" width="800" height="383" loading="lazy">
                     </picture>
