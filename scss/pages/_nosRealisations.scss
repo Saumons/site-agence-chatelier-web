@@ -91,17 +91,17 @@ $encre: #1a1a1a;
         transform: translateY(-2px);
     }
 
-    &__image {
+    &__image, &__image-picture {
         display: block;
-        object-fit: cover;
+        object-fit: contain;
         height: 100%;
         overflow: hidden;
+
+    }
+
+    &__image {
         border: 0.4rem solid $bois-planche;
         box-sizing: border-box;
-
-        &--DDTM {
-            translate: in;
-        }
     }
 
     &__texte {
@@ -158,6 +158,9 @@ $encre: #1a1a1a;
 
         &__image {
             max-width: 35%;
+        }
+        &__image-picture {
+            max-width: 100%;
         }
 
         &__texte {

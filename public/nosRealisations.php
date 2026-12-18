@@ -28,9 +28,9 @@ require __DIR__ . '/../templates/header.php';
         <section class="main__section">
             <div class="main__projet">
                 <article class="main__article card-realisation">
-                    <picture>
+                    <picture class="card-realisation__image">
                         <source srcset="./assets/images/placeholders/DDTM.webp" type="image/webp">
-                        <img class="card-realisation__image card-realisation__image--DDTM" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet" width="653" height="565">
+                        <img class="card-realisation__image-picture" src="./assets/images/placeholders/DDTM.png" alt="Photo de projet" width="653" height="565">
                     </picture>
                     <div class="card-realisation__texte">
                         <h3 class="card-realisation__name">Projet Eau'Ryzon</h3>
